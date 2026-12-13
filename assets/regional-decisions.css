@@ -1,0 +1,13 @@
+.ss-place-answer { font-size: 1.05rem; border-left: 3px solid #216449; padding-left: 1rem; }
+.ss-place-route { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 1.3rem 0; padding: 0; list-style-position: inside; }
+.ss-place-route li { border-top: 2px solid #a8bdb2; padding-top: .65rem; min-width: 0; font-size: .93rem; overflow-wrap: anywhere; }
+.ss-place-route strong { display: block; margin: .3rem 0; color: #20543d; }
+.ss-place-route span { display: block; font-size: .85rem; color: #4c5c54; }
+.ss-place-table { max-width: 100%; overflow-x: auto; }
+.ss-place-table table { width: 100%; border-collapse: collapse; font-size: .94rem; }
+.ss-place-table caption { text-align: left; padding-bottom: .6rem; font-size: .85rem; color: #4c5c54; }
+.ss-place-table th, .ss-place-table td { text-align: left; padding: .75rem .45rem; vertical-align: top; border-bottom: 1px solid #d3ded6; overflow-wrap: anywhere; }
+.ss-place-table thead { background: #edf6ef; color: #234b33; }
+#ss-home-regional-decisions li { margin: .6rem 0; }
+@media (max-width: 700px) { .ss-place-route { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .ss-place-route { grid-template-columns: minmax(0, 1fr); gap: .65rem; } .ss-place-table th, .ss-place-table td { font-size: .82rem; padding: .65rem .3rem; } }

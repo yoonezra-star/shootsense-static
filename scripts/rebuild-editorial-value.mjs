@@ -272,3 +272,5 @@ const { finalizeTokyoStayEvidence } = await import('./finalize-tokyo-stay-eviden
 await finalizeTokyoStayEvidence();
 const { finalizeBangkokCost } = await import('./finalize-bangkok-cost.mjs');
 await finalizeBangkokCost();
+const { finalizeRegionalDecisions } = await import('./finalize-regional-decisions.mjs');
+await finalizeRegionalDecisions();

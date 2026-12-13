@@ -10,6 +10,7 @@ import { EVIDENCE_MODIFIED } from '../assets/tokyo-stay-evidence.js';
 import { RECHECKS } from './november-recovery.mjs';
 import { HELD_SAFETY_GUIDES } from './held-safety.mjs';
 import { REGIONAL_GUIDES, REGIONAL_MODIFIED } from './regional-access-content.mjs';
+import { REGIONAL_DECISION_MODIFIED } from './regional-decisions-content.mjs';
 import { TUYHOA_KODAI_GUIDES, TUYHOA_KODAI_MODIFIED } from './tuyhoa-kodai-content.mjs';
 import { SAFI_MLEIHA_GUIDES, SAFI_MLEIHA_MODIFIED } from './safi-mleiha-content.mjs';
 
@@ -123,7 +124,7 @@ test('partial rechecks remain scoped and do not claim whole-article new verifica
     if (revised) {
       assert.equal($('#ss-november-recheck').length, 0);
       assert.equal($('.ss-source-review').length, 1);
-      assert.equal($('meta[property="article:modified_time"]').attr('content'), revised[1]);
+      assert.equal($('meta[property="article:modified_time"]').attr('content'), REGIONAL_GUIDES.some(g => g.slug === check.slug) ? REGIONAL_DECISION_MODIFIED : revised[1]);
       assert.ok($('.ss-source-review a').toArray().some(node => $(node).attr('href') === check.href));
       continue;
     }

@@ -60,10 +60,12 @@ test('fare analysis precedes Grab details, preserving six sections and one compl
 test('review dates advance narrowly and original publication and Tokyo source dates survive', async () => {
   for (const route of BANGKOK_COST_ROUTES) {
     const page = await read(`.${route}index.html`);
-    assert.equal(page('meta[property="og:updated_time"]').attr('content'), BANGKOK_COST_MODIFIED);
-    for (const node of JSON.parse(page('script.rank-math-schema').text())['@graph'].filter(n => n.dateModified)) assert.equal(node.dateModified, BANGKOK_COST_MODIFIED);
+    const modified = ['/', '/guides/'].includes(route) ? page('meta[property="og:updated_time"]').attr('content') : BANGKOK_COST_MODIFIED;
+    assert.ok(Date.parse(modified) >= Date.parse(BANGKOK_COST_MODIFIED));
+    assert.equal(page('meta[property="og:updated_time"]').attr('content'), modified);
+    for (const node of JSON.parse(page('script.rank-math-schema').text())['@graph'].filter(n => n.dateModified)) assert.equal(node.dateModified, modified);
     const map = load(await fs.readFile(route === BANGKOK_COST_ROUTES[0] ? 'post-sitemap.xml' : 'page-sitemap.xml', 'utf8'), { xml: true });
-    assert.equal(map('url').filter((_, n) => map(n).find('loc').text() === 'https://shootsense.com' + route).find('lastmod').text(), BANGKOK_COST_MODIFIED);
+    assert.equal(map('url').filter((_, n) => map(n).find('loc').text() === 'https://shootsense.com' + route).find('lastmod').text(), modified);
   }
   const p = await read('honja-southeast-asia-safety/index.html');
   const graph = JSON.parse(p('script.rank-math-schema').text())['@graph'];

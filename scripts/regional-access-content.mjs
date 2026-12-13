@@ -1,3 +1,4 @@
+import { ARTA_DECISION_SUMMARY, CIVITA_DECISION_SUMMARY } from './regional-decisions-content.mjs';
 export const ARTA_SLUG = '관광객이-적어-현지의-속도를-느낀-아르타';
 export const CIVITA_SLUG = '이탈리아-치비타-디-반뇨레조-근처-마을';
 export const REGIONAL_MODIFIED = '2026-11-24T15:17:00+09:00';
@@ -12,7 +13,7 @@ export const REGIONAL_HOME_UPDATE = `<li id="regional-access-update"><time datet
 export const REGIONAL_GUIDES = [
   {
     slug: ARTA_SLUG,
-    summary: '이오아니나 왕복 버스의 평일·주말 출발표와 유적 휴관 공지를 대조합니다. 재개관 미확인 상태, 고고학 박물관 화요일 휴관, 실제 체류시간 계산의 빠진 항목을 구분합니다.',
+    summary: ARTA_DECISION_SUMMARY,
     body: `
 <p>아르타를 석교만 잠깐 보고 떠날 도시로 볼지, 박물관까지 보는 도시로 볼지는 방문 요일과 실내 유산의 운영 상태에 따라 달라집니다. 이 글은 이오아니나(Ioannina)에서 버스로 들어와 돌아가는 경우를 중심으로 공식 자료를 교차 확인한 준비 가이드입니다. 직접 방문 후기나 현장 보행시간 측정 기록이 아닙니다.</p>
 <p><strong>자료 재검토일: 2026-11-24.</strong> 문화부 박물관·조각 전시 안내와 관리기관 영문 소개를 다시 읽었습니다. KTEL 버스표·문의처와 파리고리티사 휴관 공지는 직접 조회 지연·접속 확인 화면으로 인해 공식 페이지의 검색 색인을 대조했습니다. 색인 수집 시점과 현재 원문은 다를 수 있습니다. 아래 버스 시각은 2026-10-15 확인 기록과 이번 색인 내용이 일치한 것이며 예약 확정표가 아닙니다. 공휴일·임시 운행과 정확한 정류장, 방문일 운행은 결제 전에 운영사에 재확인해야 합니다.</p>
@@ -53,7 +54,7 @@ export const REGIONAL_GUIDES = [
   },
   {
     slug: CIVITA_SLUG,
-    summary: '반뇨레조 매표소와 치비타 보행교를 분리해 비교합니다. 운영사 게시 입장료·매표소별 시간·내부 숙박객 면제 안내와 이동 지원 예약 조건을 대조하고 확인할 구간을 남깁니다.',
+    summary: CIVITA_DECISION_SUMMARY,
     body: `
 <p>치비타 디 반뇨레조(Civita di Bagnoregio)에 간다는 계획은 반뇨레조 본 마을 도착으로 끝나지 않습니다. 실제 하차 지점에서 안내 창구·보행교 입구·마을 안 목적지까지 이어져야 합니다. 입장권을 샀다는 사실도 시외버스나 야간 체크인을 확보했다는 뜻은 아닙니다.</p>
 <p>이 글은 현장 방문·숙박 후기가 아니라, 관광청·시청·운영사 자료를 대조한 접근 가이드입니다. <strong>자료 재검토일은 2026-11-24</strong>입니다. 공식 안내 6개를 다시 읽었지만 날짜별 버스 검색·표 구매·지원 예약은 실행하지 않았으며 게시 가격·시간을 방문일의 확정 조건으로 보장하지 않습니다.</p>
