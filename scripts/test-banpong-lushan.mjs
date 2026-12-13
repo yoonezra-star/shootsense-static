@@ -5,9 +5,10 @@ import { load } from 'cheerio';
 import { BANPONG_LUSHAN_GUIDES, BANPONG_LUSHAN_MODIFIED, BANPONG_SLUG, LUSHAN_SLUG, BANPONG_EVENT_URL, LUSHAN_ACCESS_URL, LUSHAN_TICKET_URL } from './banpong-lushan-content.mjs';
 import { TUYHOA_KODAI_GUIDES, TUYHOA_KODAI_MODIFIED } from './tuyhoa-kodai-content.mjs';
 import { ASIA_DECISION_MODIFIED } from './tuyhoa-kodai-decisions-content.mjs';
+import { BAN_LU_DECISION_MODIFIED } from './banpong-lushan-decisions-content.mjs';
 
 for (const guide of BANPONG_LUSHAN_GUIDES) {
-  test(`${guide.slug}: single TOC, six sections, aligned title and private worksheet`, async () => {
+  test(`${guide.slug}: single TOC, distinct sections, aligned title and private worksheet`, async () => {
     const $ = load(await fs.readFile(`${guide.slug}/index.html`, 'utf8'));
     assert.equal($('h1').length, 1);
     assert.equal($('h1').text(), guide.title);
@@ -16,8 +17,8 @@ for (const guide of BANPONG_LUSHAN_GUIDES) {
     assert.equal($('link#ss-regional-style').length, 1);
     assert.equal($('.ss-post-summary p').text(), guide.summary);
     const ids = $('.ss-post-body h2').toArray().map(node => $(node).attr('id'));
-    assert.equal(ids.length, 6);
-    assert.equal(new Set(ids).size, 6);
+    assert.equal(ids.length, guide.slug === BANPONG_SLUG ? 4 : 5);
+    assert.equal(new Set(ids).size, ids.length);
     assert.ok(ids.every(Boolean));
     assert.equal($('.ss-toc').length, 1);
     assert.deepEqual($('.ss-toc a').toArray().map(node => $(node).attr('href')), ids.map(id => `#${id}`));
@@ -26,17 +27,17 @@ for (const guide of BANPONG_LUSHAN_GUIDES) {
     assert.equal(downloads.length, 1);
     const sheet = await fs.readFile(`.${downloads.attr('href')}`, 'utf8');
     assert.ok(sheet.includes(`https://shootsense.com/${guide.slug}/`));
-    assert.match(sheet, /자료 검토: 2026-11-24/);
+    assert.match(sheet, /자료 검토: 2026-12-14/);
     assert.match(sheet, /비공개/);
     assert.ok(!sheet.includes('\ufffd'));
     const allowed = new Set(['www.banpong.go.th', 'petfriendly.tourismthailand.org', 'www.tourismthailand.org', 'dticket.railway.co.th', 'ttsview.railway.co.th', 'whc.unesco.org', 'www.lushan.gov.cn']);
     const sources = $('.ss-post-body a[href^="https:"]').toArray().map(node => new URL($(node).attr('href')));
     assert.ok(sources.length >= 3);
     assert.ok(sources.every(url => allowed.has(url.hostname)));
-    assert.equal($('meta[property="article:modified_time"]').attr('content'), BANPONG_LUSHAN_MODIFIED);
+    assert.equal($('meta[property="article:modified_time"]').attr('content'), BAN_LU_DECISION_MODIFIED);
     const graph = JSON.parse($('script.rank-math-schema').text())['@graph'];
     for (const node of graph.filter(node => ['WebPage', 'BlogPosting'].includes(node['@type']))) {
-      assert.equal(node.dateModified, BANPONG_LUSHAN_MODIFIED);
+      assert.equal(node.dateModified, BAN_LU_DECISION_MODIFIED);
       assert.equal(node.name, guide.title);
       assert.equal(node.description, guide.summary);
       assert.ok(Date.parse(node.datePublished) < Date.parse(BANPONG_LUSHAN_MODIFIED));
@@ -52,11 +53,11 @@ test('Ban Pong dates the Saturday claim and never upgrades the archive into curr
   assert.equal($('#banpong-event-date').next().find('a').attr('href'), BANPONG_EVENT_URL);
   assert.match(body, /25 ก.พ.66/);
   assert.match(body, /2023년 2월 25일/);
-  assert.match(body, /현재의 취소|오늘의 취소/);
+  assert.match(body, /2023년 3월 5일 일요일/);
   assert.match(body, /방문 주 개최 미확인/);
-  assert.match(body, /영구 폐쇄됐다고 단정하지도 않습니다/);
-  assert.match(body, /동적 시간표의 실제 열차 행과 특정 날짜 판매 결과를 확정하지 못했습니다/);
-  assert.match(body, /이 사이트는 이 연락처에 문의를 발송하지 않았습니다/);
+  assert.match(body, /영구 폐쇄로 결론 내리지도 않습니다/);
+  assert.match(body, /실제 열차 행을 확보하지 못했고/);
+  assert.match(body, /이 사이트는 문의를 발송하지 않았습니다/);
   assert.ok(!body.includes('매주 열립니다'));
 });
 
@@ -66,8 +67,8 @@ test('Lushan separates stations, transport products, illustrative arithmetic and
   const urls = $('.ss-post-body a').toArray().map(node => $(node).attr('href'));
   assert.ok(urls.includes(LUSHAN_ACCESS_URL));
   assert.ok(urls.includes(LUSHAN_TICKET_URL));
-  assert.match(body, /庐山站 · 루산역/);
-  assert.match(body, /九江站 · 주장역/);
+  assert.match(body, /庐山站\(루산역\)/);
+  assert.match(body, /九江站\(주장역\)/);
   assert.match(body, /160 \+ 차량 90 = 250위안/);
   assert.match(body, /160 \+ 내부 차량 70 \+ 케이블카 120 = 350위안/);
   assert.equal(160 + 70 + 120 - (160 + 90), 100);
@@ -75,7 +76,7 @@ test('Lushan separates stations, transport products, illustrative arithmetic and
   assert.match(body, /正街站.*동선 방향/);
   assert.match(body, /慧远路口站.*서선 방향/);
   assert.match(body, /한국 여권 이용자의 입력·발권·현장 확인 절차를 검증하지 못했습니다/);
-  assert.match(body, /도로 차량이 자동으로 운영된다고 보장할 수도 없습니다/);
+  assert.match(body, /도로 차량이 자동 대체 운행한다는 확인도 없습니다/);
   assert.ok(!body.includes('리스크는 치안보다'));
   assert.ok(!body.includes('방식이 안전하다'));
 });
@@ -115,7 +116,7 @@ test('homepage and existing navigation use new titles without changing images', 
 test('sitemaps use this batch date and preserve the prior batch date', async () => {
   const xml = load(await fs.readFile('post-sitemap.xml', 'utf8'), { xml: true });
   assert.equal(xml('url').length, 18);
-  for (const [guides, modified] of [[BANPONG_LUSHAN_GUIDES, BANPONG_LUSHAN_MODIFIED], [TUYHOA_KODAI_GUIDES, ASIA_DECISION_MODIFIED]]) {
+  for (const [guides, modified] of [[BANPONG_LUSHAN_GUIDES, BAN_LU_DECISION_MODIFIED], [TUYHOA_KODAI_GUIDES, ASIA_DECISION_MODIFIED]]) {
     for (const guide of guides) {
       const item = xml('url').filter((_, node) => xml(node).find('loc').text() === `https://shootsense.com/${guide.slug}/`);
       assert.equal(item.length, 1);

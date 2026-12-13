@@ -5,6 +5,7 @@ import { load } from 'cheerio';
 import { DINING_GUIDES, DINING_MODIFIED, DINING_SLUG, DINING_SOURCES } from './dining-content.mjs';
 import { PREDEPARTURE_GUIDES, PREDEPARTURE_MODIFIED, PREDEPARTURE_REVIEW_DATES } from './predeparture-content.mjs';
 import { BANPONG_LUSHAN_GUIDES, BANPONG_LUSHAN_MODIFIED } from './banpong-lushan-content.mjs';
+import { BAN_LU_DECISION_MODIFIED } from './banpong-lushan-decisions-content.mjs';
 
 const guide = DINING_GUIDES[0];
 const read = async () => load(await fs.readFile(`${DINING_SLUG}/index.html`, 'utf8'));
@@ -105,7 +106,7 @@ test('home, category alt text, related titles and sitemap agree without redating
     const html = await fs.readFile(`${slug}/index.html`, 'utf8');
     assert.ok(!html.includes(guide.previousTitle));
   }
-  for (const [guides, modified] of [[PREDEPARTURE_GUIDES, PREDEPARTURE_MODIFIED], [BANPONG_LUSHAN_GUIDES, BANPONG_LUSHAN_MODIFIED]]) {
+  for (const [guides, modified] of [[PREDEPARTURE_GUIDES, PREDEPARTURE_MODIFIED], [BANPONG_LUSHAN_GUIDES, BAN_LU_DECISION_MODIFIED]]) {
     for (const previous of guides) {
       const $ = load(await fs.readFile(`${previous.slug}/index.html`, 'utf8'));
       assert.equal($('meta[property="article:modified_time"]').attr('content'), PREDEPARTURE_REVIEW_DATES[previous.slug] || modified);

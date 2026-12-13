@@ -63,10 +63,10 @@ test('only the two articles and discovery pages advance, preserving original pub
     }
     assert.match(p('.ss-trust-note').text(), /최종 검토일: 2026-12-14/);
   }
-  for (const file of ['index.html', 'guides/index.html']) assert.equal((await read(file))('meta[property="og:updated_time"]').attr('content'), ASIA_DECISION_MODIFIED);
+  for (const file of ['index.html', 'guides/index.html']) assert.ok(Date.parse((await read(file))('meta[property="og:updated_time"]').attr('content')) >= Date.parse(ASIA_DECISION_MODIFIED));
   assert.equal((await read('privacy-policy/index.html'))('meta[property="og:updated_time"]').attr('content'), '2026-12-13T23:22:00+09:00');
   assert.equal((await read('honja-southeast-asia-safety/index.html'))('meta[property="article:modified_time"]').attr('content'), '2026-12-13T23:22:00+09:00');
-  assert.equal((await read('index.html'))('#ss-home-regional-decisions a').length, 4);
+  assert.equal((await read('index.html'))('#ss-home-regional-decisions a').length, 6);
 });
 test('article rewrites, source panels and worksheets are idempotent in an isolated fixture', async () => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'shootsense-regional-decisions-'));

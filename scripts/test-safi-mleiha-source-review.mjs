@@ -7,6 +7,7 @@ import { load } from 'cheerio';
 import { SAFI_SLUG, MLEIHA_SLUG, SAFI_MLEIHA_GUIDES, SAFI_MLEIHA_MODIFIED, UAE_CAUTION, UAE_SAFETY_URL, UAE_ALERT_URL } from './safi-mleiha-content.mjs';
 import { SAFI_MLEIHA_SOURCE_REVIEWS } from './finalize-safi-mleiha-source-review.mjs';
 import { BANPONG_LUSHAN_GUIDES, BANPONG_LUSHAN_MODIFIED } from './banpong-lushan-content.mjs';
+import { BAN_LU_DECISION_MODIFIED } from './banpong-lushan-decisions-content.mjs';
 import { syncEditorialReferences } from './lib/editorial-references.mjs';
 const read = async file => load(await fs.readFile(file, 'utf8'));
 
@@ -115,5 +116,5 @@ test('current warning, worksheets, metadata and sitemaps agree without redating 
   }
   const pages = load(await fs.readFile('page-sitemap.xml', 'utf8'), { xml: true });
   assert.equal(pages('url').filter((_, node) => pages(node).find('loc').text() === 'https://shootsense.com/').find('lastmod').text(), homeModified);
-  for (const guide of BANPONG_LUSHAN_GUIDES) assert.equal((await read(`${guide.slug}/index.html`))('meta[property="article:modified_time"]').attr('content'), BANPONG_LUSHAN_MODIFIED);
+  for (const guide of BANPONG_LUSHAN_GUIDES) assert.equal((await read(`${guide.slug}/index.html`))('meta[property="article:modified_time"]').attr('content'), BAN_LU_DECISION_MODIFIED);
 });
