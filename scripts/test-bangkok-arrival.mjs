@@ -4,6 +4,7 @@ import fs from 'node:fs/promises';
 import { load } from 'cheerio';
 import { BANGKOK_ARRIVAL_GUIDES, BANGKOK_ARRIVAL_MODIFIED, BANGKOK_ARRIVAL_SLUG, BANGKOK_ARRIVAL_SOURCES } from './bangkok-arrival-content.mjs';
 import { DINING_GUIDES, DINING_MODIFIED } from './dining-content.mjs';
+import { BANGKOK_COST_MODIFIED, BANGKOK_FARE_SOURCE } from '../assets/bangkok-cost.js';
 
 const guide = BANGKOK_ARRIVAL_GUIDES[0];
 const read = async () => load(await fs.readFile(`${guide.slug}/index.html`, 'utf8'));
@@ -81,7 +82,7 @@ test('private worksheet retains sources, dates, unknowns and sensitive-data excl
   assert.match(sheet, /18일 00:10/);
   assert.ok(!sheet.includes('\ufffd'));
   const external = $('.ss-post-body a[href^="https:"]').toArray().map(node => $(node).attr('href'));
-  assert.deepEqual(new Set(external), new Set(Object.values(BANGKOK_ARRIVAL_SOURCES)));
+  assert.deepEqual(new Set(external), new Set([...Object.values(BANGKOK_ARRIVAL_SOURCES), BANGKOK_FARE_SOURCE]));
   const body = $('.ss-post-body').text();
   assert.match(body, /교통이 운행한다는 사실은 국가·지역의 여행경보 해제를 뜻하지 않습니다/);
   assert.match(body, /태국 국가정보에서 실제 방문 지역/);
@@ -96,13 +97,13 @@ test('original URL and publication date survive with matching metadata and fresh
   const $ = await read();
   assert.equal($('link[rel="canonical"]').attr('href'), `https://shootsense.com/${guide.slug}/`);
   for (const selector of ['meta[property="og:title"]', 'meta[name="twitter:title"]']) assert.equal($(selector).attr('content'), guide.title);
-  assert.equal($('meta[property="article:modified_time"]').attr('content'), BANGKOK_ARRIVAL_MODIFIED);
+  assert.equal($('meta[property="article:modified_time"]').attr('content'), BANGKOK_COST_MODIFIED);
   const graph = JSON.parse($('script.rank-math-schema').text())['@graph'];
   assert.ok(!graph.some(node => node['@type'] === 'FAQPage'));
   for (const node of graph.filter(node => ['WebPage', 'BlogPosting'].includes(node['@type']))) {
     assert.equal(node.name, guide.title);
     assert.equal(node.description, guide.summary);
-    assert.equal(node.dateModified, BANGKOK_ARRIVAL_MODIFIED);
+    assert.equal(node.dateModified, BANGKOK_COST_MODIFIED);
     assert.equal(node.datePublished, '2025-05-17T10:07:38+09:00');
   }
   const last = graph.find(node => node['@type'] === 'BreadcrumbList').itemListElement.at(-1);
@@ -111,7 +112,7 @@ test('original URL and publication date survive with matching metadata and fresh
   assert.equal(xml('url').length, 18);
   const item = xml('url').filter((_, node) => xml(node).find('loc').text() === `https://shootsense.com/${guide.slug}/`);
   assert.equal(item.length, 1);
-  assert.equal(item.find('lastmod').text(), BANGKOK_ARRIVAL_MODIFIED);
+  assert.equal(item.find('lastmod').text(), BANGKOK_COST_MODIFIED);
 });
 
 test('home and category references agree and earlier dining revision is not redated', async () => {

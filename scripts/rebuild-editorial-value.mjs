@@ -270,3 +270,5 @@ const { finalizeNaritaEvidence } = await import('./finalize-narita-evidence.mjs'
 await finalizeNaritaEvidence();
 const { finalizeTokyoStayEvidence } = await import('./finalize-tokyo-stay-evidence.mjs');
 await finalizeTokyoStayEvidence();
+const { finalizeBangkokCost } = await import('./finalize-bangkok-cost.mjs');
+await finalizeBangkokCost();

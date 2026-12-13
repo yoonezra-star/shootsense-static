@@ -66,7 +66,8 @@ test('dates advance only for five changed documents; source publication dates an
   const map = load(await fs.readFile('page-sitemap.xml', 'utf8'), { xml: true });
   for (const route of routes) {
     const page = await read(`.${route}index.html`);
-    const modified = ['/', '/privacy-policy/', '/guides/'].includes(route) ? EVIDENCE_MODIFIED : NARITA_MODIFIED;
+    const modified = ['/', '/privacy-policy/', '/guides/'].includes(route) ? page('meta[property="og:updated_time"]').attr('content') : NARITA_MODIFIED;
+    assert.ok(Date.parse(modified) >= Date.parse(NARITA_MODIFIED));
     assert.equal(page('meta[property="og:updated_time"]').attr('content'), modified);
     for (const node of JSON.parse(page('script.rank-math-schema').text())['@graph'].filter(node => node.dateModified)) assert.equal(node.dateModified, modified);
     assert.equal(map('url').filter((_, node) => map(node).find('loc').text() === 'https://shootsense.com' + route).find('lastmod').text(), modified);

@@ -73,8 +73,11 @@ test('four-counter download matches the curated data, including explicit sizes a
 test('changed documents match sitemaps while publication and unrelated transport review dates survive', async () => {
   const map = load(await fs.readFile('page-sitemap.xml', 'utf8'), { xml: true });
   for (const route of EVIDENCE_ROUTES) {
-    const p = await read(`.${route}index.html`); assert.equal(p('meta[property="og:updated_time"]').attr('content'), EVIDENCE_MODIFIED);
-    assert.equal(map('url').filter((_, node) => map(node).find('loc').text() === 'https://shootsense.com' + route).find('lastmod').text(), EVIDENCE_MODIFIED);
+    const p = await read(`.${route}index.html`);
+    const modified = EVIDENCE_ROUTES.slice(0, 2).includes(route) ? EVIDENCE_MODIFIED : p('meta[property="og:updated_time"]').attr('content');
+    assert.ok(Date.parse(modified) >= Date.parse(EVIDENCE_MODIFIED));
+    assert.equal(p('meta[property="og:updated_time"]').attr('content'), modified);
+    assert.equal(map('url').filter((_, node) => map(node).find('loc').text() === 'https://shootsense.com' + route).find('lastmod').text(), modified);
   }
   for (const [route, published] of [[EVIDENCE_ROUTES[0], '2026-11-22T22:15:00+09:00'], [EVIDENCE_ROUTES[1], '2026-11-24T00:46:00+09:00']]) {
     const graph = JSON.parse((await read(`.${route}index.html`))('script.rank-math-schema').text())['@graph'];

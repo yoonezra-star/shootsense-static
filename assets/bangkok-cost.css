@@ -1,0 +1,6 @@
+#bangkok-cost-form fieldset { margin: 1.2rem 0; padding: .8rem 0 0; border: 0; border-top: 1px solid #bdcfc3; min-width: 0; }
+#bangkok-cost-form legend { font-size: 1rem; font-weight: 700; padding-right: .5rem; max-width: 100%; }
+#bangkok-cost-form select { width: 100%; min-width: 0; min-height: 44px; box-sizing: border-box; padding: .55rem; border: 1px solid #869d92; border-radius: 4px; background: white; color: #163d2d; font: inherit; }
+#bangkok-cost-evidence h3 { scroll-margin-top: 6rem; }
+#bangkok-cost-evidence { margin: 1.2rem 0 2rem; }
+#ss-home-bangkok-cost { border-top: 3px solid #a16216; }

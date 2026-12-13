@@ -27,7 +27,7 @@ const META = [
   ['honja-sukso-anjeon-checklist', 'support', 'general', '객실 잠금 대피 체크인'],
   ['honja-yeohaeng-emergency-response', 'support', 'general', '분실 부상 사고 연락'],
   ['honja-yeohaeng-gamjeong-gwanri', 'support', 'general', '일정 변경 취소 연락 외로움'],
-  ['honja-southeast-asia-safety', 'prepare', 'thailand', '방콕 수완나품 공항 택시 철도 Grab'],
+  ['honja-southeast-asia-safety', 'prepare', 'thailand', '방콕 수완나품 공항 파야타이 Phaya Thai 택시 철도 Grab 인원 운임 비용'],
   ['honja-yeohaeng-achim-routine', 'prepare', 'japan', '도쿄 짐 보관 체크아웃 출발'],
   ['honja-yeohaeng-social-activity', 'life', 'japan', '도쿄 자원봉사 가이드 투어 교류'],
   ['구경-대신-산책이-전부였던-샤르자-외곽의-오후', 'regional', 'uae', '아랍에미리트 United Arab Emirates 샤르자 믈레이하 UAE 중동 경보 예약 보류'],

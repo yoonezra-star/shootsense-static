@@ -5,6 +5,7 @@ import { load } from 'cheerio';
 import { BANGKOK_ARRIVAL_MODIFIED, BANGKOK_ARRIVAL_SLUG, BANGKOK_ARRIVAL_SOURCES } from './bangkok-arrival-content.mjs';
 import { BANGKOK_REVIEW_GROUPS } from './finalize-bangkok-source-review.mjs';
 import { CHECKOUT_MORNING_MODIFIED } from './checkout-morning-content.mjs';
+import { BANGKOK_COST_MODIFIED } from '../assets/bangkok-cost.js';
 const read = async file => load(await fs.readFile(file, 'utf8'));
 
 test('nine official pages form four source groups with an explicit untested app boundary', async () => {
@@ -37,7 +38,7 @@ test('three Grab modes never turn a release quarter or an omitted airport into v
 
 test('article and home modification dates advance while checkout remains independently reviewed', async () => {
   const page = await read(`${BANGKOK_ARRIVAL_SLUG}/index.html`);
-  assert.equal(page('meta[property="article:modified_time"]').attr('content'), BANGKOK_ARRIVAL_MODIFIED);
+  assert.equal(page('meta[property="article:modified_time"]').attr('content'), BANGKOK_COST_MODIFIED);
   const graph = JSON.parse(page('script.rank-math-schema').text())['@graph'];
   assert.equal(graph.find(node => node['@type'] === 'BlogPosting').datePublished, '2025-05-17T10:07:38+09:00');
   const home = await read('index.html');
@@ -48,7 +49,7 @@ test('article and home modification dates advance while checkout remains indepen
   assert.equal(checkout('meta[property="article:modified_time"]').attr('content'), CHECKOUT_MORNING_MODIFIED);
   const map = load(await fs.readFile('post-sitemap.xml', 'utf8'), { xml: true });
   assert.equal(map('url').length, 18);
-  assert.equal(map('url').filter((_, node) => map(node).find('loc').text().endsWith(`/${BANGKOK_ARRIVAL_SLUG}/`)).find('lastmod').text(), BANGKOK_ARRIVAL_MODIFIED);
+  assert.equal(map('url').filter((_, node) => map(node).find('loc').text().endsWith(`/${BANGKOK_ARRIVAL_SLUG}/`)).find('lastmod').text(), BANGKOK_COST_MODIFIED);
 });
 
 test('worksheet separates original product names, flight linkage and notice validity without storing secrets', async () => {

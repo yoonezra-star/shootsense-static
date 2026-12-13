@@ -62,5 +62,5 @@ test('worksheet and current homepage note expose the review while other guides r
   assert.match(departure('.ss-source-note').text(), /14:10 게시 원문 재대조/);
   assert.ok(!departure('.ss-source-note').text().includes('현행 조건 미확인'));
   const arrival = await read('honja-southeast-asia-safety/index.html');
-  assert.equal(arrival('meta[property="article:modified_time"]').attr('content'), BANGKOK_ARRIVAL_MODIFIED);
+  assert.ok(Date.parse(arrival('meta[property="article:modified_time"]').attr('content')) >= Date.parse(BANGKOK_ARRIVAL_MODIFIED));
 });

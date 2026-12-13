@@ -67,7 +67,8 @@ test('scope distinguishes Japan-specific calculations and real help from a gener
 test('only navigation pages advance and metadata matches visible scope without redating source articles', async () => {
   for (const file of ['index.html', 'travel-tips/index.html']) {
     const page = await read(file);
-    const modified = file === 'index.html' ? EVIDENCE_MODIFIED : START_PAGES_MODIFIED;
+    const modified = file === 'index.html' ? page('meta[property="og:updated_time"]').attr('content') : START_PAGES_MODIFIED;
+    if (file === 'index.html') assert.ok(Date.parse(modified) >= Date.parse(EVIDENCE_MODIFIED));
     assert.equal(page('meta[property="og:updated_time"]').attr('content'), modified);
     assert.equal(page('#ss-travel-start-style').length, 1);
     const graph = JSON.parse(page('script.rank-math-schema').text())['@graph'];
@@ -78,8 +79,11 @@ test('only navigation pages advance and metadata matches visible scope without r
   }
   assert.equal((await read('honja-yeohaeng-junbimul-checklist/index.html'))('meta[property="article:modified_time"]').attr('content'), PACKING_REVIEW_MODIFIED);
   assert.equal((await read('honja-yeohaeng-sukso-goreuneun-beop/index.html'))('meta[property="article:modified_time"]').attr('content'), LODGING_REVIEW_MODIFIED);
-  assert.equal((await read('privacy-policy/index.html'))('meta[property="og:updated_time"]').attr('content'), EVIDENCE_MODIFIED);
+  assert.ok(Date.parse((await read('privacy-policy/index.html'))('meta[property="og:updated_time"]').attr('content')) >= Date.parse(EVIDENCE_MODIFIED));
   const map = load(await fs.readFile('page-sitemap.xml', 'utf8'), { xml: true });
-  for (const url of ['https://shootsense.com/', 'https://shootsense.com/travel-tips/']) assert.equal(map('url').filter((_, node) => map(node).find('loc').text() === url).find('lastmod').text(), url.endsWith('/travel-tips/') ? START_PAGES_MODIFIED : EVIDENCE_MODIFIED);
+  for (const url of ['https://shootsense.com/', 'https://shootsense.com/travel-tips/']) {
+    const modified = map('url').filter((_, node) => map(node).find('loc').text() === url).find('lastmod').text();
+    if (url.endsWith('/travel-tips/')) assert.equal(modified, START_PAGES_MODIFIED); else assert.ok(Date.parse(modified) >= Date.parse(EVIDENCE_MODIFIED));
+  }
   assert.equal(load(await fs.readFile('post-sitemap.xml', 'utf8'), { xml: true })('url').length, 18);
 });
