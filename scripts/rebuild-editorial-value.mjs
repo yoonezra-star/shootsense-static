@@ -274,3 +274,5 @@ const { finalizeBangkokCost } = await import('./finalize-bangkok-cost.mjs');
 await finalizeBangkokCost();
 const { finalizeRegionalDecisions } = await import('./finalize-regional-decisions.mjs');
 await finalizeRegionalDecisions();
+const { finalizeTuyhoaKodaiDecisions } = await import('./finalize-tuyhoa-kodai-decisions.mjs');
+await finalizeTuyhoaKodaiDecisions();

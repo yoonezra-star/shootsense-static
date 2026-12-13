@@ -4,6 +4,7 @@ import fs from 'node:fs/promises';
 import { load } from 'cheerio';
 import { BANPONG_LUSHAN_GUIDES, BANPONG_LUSHAN_MODIFIED, BANPONG_SLUG, LUSHAN_SLUG, BANPONG_EVENT_URL, LUSHAN_ACCESS_URL, LUSHAN_TICKET_URL } from './banpong-lushan-content.mjs';
 import { TUYHOA_KODAI_GUIDES, TUYHOA_KODAI_MODIFIED } from './tuyhoa-kodai-content.mjs';
+import { ASIA_DECISION_MODIFIED } from './tuyhoa-kodai-decisions-content.mjs';
 
 for (const guide of BANPONG_LUSHAN_GUIDES) {
   test(`${guide.slug}: single TOC, six sections, aligned title and private worksheet`, async () => {
@@ -92,7 +93,7 @@ test('homepage and existing navigation use new titles without changing images', 
   for (const guide of TUYHOA_KODAI_GUIDES) {
     const html = await fs.readFile(`${guide.slug}/index.html`, 'utf8');
     const $ = load(html);
-    assert.equal($('meta[property="article:modified_time"]').attr('content'), TUYHOA_KODAI_MODIFIED);
+    assert.equal($('meta[property="article:modified_time"]').attr('content'), ASIA_DECISION_MODIFIED);
   }
   const references = [
     [TUYHOA_KODAI_GUIDES[0].slug, BANPONG_LUSHAN_GUIDES[0]],
@@ -114,7 +115,7 @@ test('homepage and existing navigation use new titles without changing images', 
 test('sitemaps use this batch date and preserve the prior batch date', async () => {
   const xml = load(await fs.readFile('post-sitemap.xml', 'utf8'), { xml: true });
   assert.equal(xml('url').length, 18);
-  for (const [guides, modified] of [[BANPONG_LUSHAN_GUIDES, BANPONG_LUSHAN_MODIFIED], [TUYHOA_KODAI_GUIDES, TUYHOA_KODAI_MODIFIED]]) {
+  for (const [guides, modified] of [[BANPONG_LUSHAN_GUIDES, BANPONG_LUSHAN_MODIFIED], [TUYHOA_KODAI_GUIDES, ASIA_DECISION_MODIFIED]]) {
     for (const guide of guides) {
       const item = xml('url').filter((_, node) => xml(node).find('loc').text() === `https://shootsense.com/${guide.slug}/`);
       assert.equal(item.length, 1);

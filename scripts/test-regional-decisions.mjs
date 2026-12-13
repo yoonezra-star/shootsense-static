@@ -7,6 +7,7 @@ import { createHash } from 'node:crypto';
 import { load } from 'cheerio';
 import { finalizeRegionalDecisions, REGIONAL_DECISIONS } from './finalize-regional-decisions.mjs';
 import { REGIONAL_DECISION_MODIFIED } from './regional-decisions-content.mjs';
+import { ASIA_DECISION_MODIFIED } from './tuyhoa-kodai-decisions-content.mjs';
 const read = async file => load(await fs.readFile(file, 'utf8'));
 for (const [index, article] of REGIONAL_DECISIONS.entries()) {
   test(`${article.id}: shorter outcome-first content preserves URL, single TOC and source identity`, async () => {
@@ -62,10 +63,10 @@ test('only the two articles and discovery pages advance, preserving original pub
     }
     assert.match(p('.ss-trust-note').text(), /최종 검토일: 2026-12-14/);
   }
-  for (const file of ['index.html', 'guides/index.html']) assert.equal((await read(file))('meta[property="og:updated_time"]').attr('content'), REGIONAL_DECISION_MODIFIED);
+  for (const file of ['index.html', 'guides/index.html']) assert.equal((await read(file))('meta[property="og:updated_time"]').attr('content'), ASIA_DECISION_MODIFIED);
   assert.equal((await read('privacy-policy/index.html'))('meta[property="og:updated_time"]').attr('content'), '2026-12-13T23:22:00+09:00');
   assert.equal((await read('honja-southeast-asia-safety/index.html'))('meta[property="article:modified_time"]').attr('content'), '2026-12-13T23:22:00+09:00');
-  assert.equal((await read('index.html'))('#ss-home-regional-decisions a').length, 2);
+  assert.equal((await read('index.html'))('#ss-home-regional-decisions a').length, 4);
 });
 test('article rewrites, source panels and worksheets are idempotent in an isolated fixture', async () => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'shootsense-regional-decisions-'));

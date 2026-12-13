@@ -1,3 +1,4 @@
+import { TUYHOA_DECISION_SUMMARY, KODAI_DECISION_SUMMARY } from './tuyhoa-kodai-decisions-content.mjs';
 export const TUYHOA_SLUG = '여행자보다-주민이-더-많았던-투이호아의-분위기';
 export const KODAI_SLUG = '추천은-못-해도-기억에서-지워지지-않는-코다이카날';
 export const TUYHOA_KODAI_MODIFIED = '2026-11-24T15:36:00+09:00';
@@ -10,7 +11,7 @@ export const TUYHOA_KODAI_GUIDES = [
     previousTitle: '베트남 투이호아 혼자 여행: 해변 도심과 푸옌 광역 이동 구분',
     coverNote: '투이호아 · 주소와 이동 대조',
     homeTeaser: '닥락·옛 푸옌 지명, 공항·역 도착과 해안 왕복을 다른 항목으로 대조합니다.',
-    summary: '관광청의 닥락·푸옌 표기와 투이호아 예약 주소를 대조하고, 공항·역 도착과 도심·광역 해안 이동을 나눕니다. 비가 오는 날의 일정 선택 사례와 빈 확인표를 제공합니다.',
+    summary: TUYHOA_DECISION_SUMMARY,
     body: `
 <p>투이호아(Tuy Hoa)를 찾았는데 관광청 제목은 닥락(Dak Lak), 이전 여행 글은 푸옌(Phu Yen)이라고 쓰여 있다면 예약 주소부터 맞춰야 합니다. 이 글은 숙소·도착편·방문지를 같은 지역명 하나로 묶다가 생기는 계획 오류를 줄이는 자료 기반 가이드입니다. 직접 방문하거나 교통편을 이용한 후기가 아닙니다.</p>
 <p><strong>자료 재검토일: 2026-11-24.</strong> 성 정부·관광청·철도·기상기관의 공개 안내 5개를 재대조했습니다. 특정 날짜의 항공·열차·차량 판매나 개별 명소의 현재 입장을 확정하지 않았으며, 현재 경보와 운행 상태를 이 글에 고정해 제공하지 않습니다.</p>
@@ -65,7 +66,7 @@ export const TUYHOA_KODAI_GUIDES = [
     previousTitle: '인도 코다이카날 혼자 여행: 산악 숙소와 귀가 동선 점검',
     coverNote: '코다이카날 · 환승과 방문 신청',
     homeTeaser: 'Kodai Road 도착을 산 위 숙소 도착으로 보지 않고, 관측소 신청·방문 회신을 따로 확인합니다.',
-    summary: 'Kodai Road·마두라이 도착 뒤 산 위 숙소까지의 연결을 분리합니다. 2018년 관광 시간표와 관측소 운영기관의 신청 안내를 대조하고, 방문 회신 전후의 예약 순서를 정리합니다.',
+    summary: KODAI_DECISION_SUMMARY,
     body: `
 <p>코다이카날(Kodaikanal)에서 태양관측소를 보고 싶다면 역에 도착하는 일, 산 위 숙소에 들어가는 일, 연구시설 방문을 확인하는 일이 서로 맞아야 합니다. 이 글은 세 문제를 순서대로 연결하는 준비 자료이며 현장 이동·숙박·관측 후기가 아닙니다.</p>
 <p><strong>자료 재검토일: 2026-11-24.</strong> 이번에는 IIA 운영기관의 방문 안내 원문과 지구 정부·연구 아카이브를 읽었습니다. 신청 양식은 연결 주소까지 확인했으나 양식 내용을 열지 못했고, e-pass 포털은 조회 지연으로 조건을 확인하지 못했습니다. 실제 날짜의 차량·방문 승인·도로 통제·e-pass 발급 조건을 확정하거나 신청하지 않았습니다.</p>

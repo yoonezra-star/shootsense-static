@@ -4,9 +4,10 @@ import fs from 'node:fs/promises';
 import { load } from 'cheerio';
 import { TUYHOA_KODAI_GUIDES, TUYHOA_KODAI_MODIFIED, TUYHOA_SLUG, KODAI_SLUG } from './tuyhoa-kodai-content.mjs';
 import { SAFI_MLEIHA_GUIDES, SAFI_MLEIHA_MODIFIED } from './safi-mleiha-content.mjs';
+import { ASIA_DECISION_MODIFIED } from './tuyhoa-kodai-decisions-content.mjs';
 
 for (const guide of TUYHOA_KODAI_GUIDES) {
-  test(`${guide.slug}: six distinct sections, aligned title, source limits and private download`, async () => {
+  test(`${guide.slug}: four distinct sections, aligned title, source limits and private download`, async () => {
     const $ = load(await fs.readFile(`${guide.slug}/index.html`, 'utf8'));
     assert.equal($('h1').length, 1);
     assert.equal($('h1').text(), guide.title);
@@ -15,8 +16,8 @@ for (const guide of TUYHOA_KODAI_GUIDES) {
     assert.equal($('link#ss-regional-style').length, 1);
     assert.equal($('.ss-post-summary p').text(), guide.summary);
     const ids = $('.ss-post-body h2').toArray().map(node => $(node).attr('id'));
-    assert.equal(ids.length, 6);
-    assert.equal(new Set(ids).size, 6);
+    assert.equal(ids.length, 4);
+    assert.equal(new Set(ids).size, 4);
     assert.ok(ids.every(Boolean));
     assert.equal($('.ss-toc').length, 1);
     assert.deepEqual($('.ss-toc a').toArray().map(node => $(node).attr('href')), ids.map(id => `#${id}`));
@@ -25,17 +26,17 @@ for (const guide of TUYHOA_KODAI_GUIDES) {
     assert.equal(downloads.length, 1);
     const worksheet = await fs.readFile(`.${downloads.attr('href')}`, 'utf8');
     assert.ok(worksheet.includes(`https://shootsense.com/${guide.slug}/`));
-    assert.match(worksheet, /자료 검토: 2026-11-24/);
+    assert.match(worksheet, /자료 검토: 2026-12-14/);
     assert.match(worksheet, /비공개/);
     assert.ok(!worksheet.includes('\ufffd'));
     const allowed = new Set(['daklak.gov.vn', 'vietnam.travel', 'giavere.dsvn.vn', 'dsvn.vn', 'nchmf.gov.vn', 'dindigul.nic.in', 'www.iiap.res.in', 'kso.iiap.res.in', 'tnepass.tn.gov.in']);
     const external = $('.ss-post-body a[href^="https:"]').toArray().map(node => new URL($(node).attr('href')));
     assert.ok(external.length >= 4);
     assert.ok(external.every(url => allowed.has(url.hostname)));
-    assert.equal($('meta[property="article:modified_time"]').attr('content'), TUYHOA_KODAI_MODIFIED);
+    assert.equal($('meta[property="article:modified_time"]').attr('content'), ASIA_DECISION_MODIFIED);
     const schema = JSON.parse($('script.rank-math-schema').text());
     for (const node of schema['@graph'].filter(node => ['WebPage', 'BlogPosting'].includes(node['@type']))) {
-      assert.equal(node.dateModified, TUYHOA_KODAI_MODIFIED);
+      assert.equal(node.dateModified, ASIA_DECISION_MODIFIED);
       assert.equal(node.description, guide.summary);
       assert.equal(node.name, guide.title);
       assert.ok(Date.parse(node.datePublished) < Date.parse(TUYHOA_KODAI_MODIFIED));
@@ -48,25 +49,27 @@ for (const guide of TUYHOA_KODAI_GUIDES) {
 test('Tuy Hoa distinguishes province labels, arrival facilities and a hypothetical stay', async () => {
   const $ = load(await fs.readFile(`${TUYHOA_SLUG}/index.html`, 'utf8'));
   const text = $('.ss-post-body').text();
-  assert.match(text, /URL에는 phu-yen을 남긴 채 제목은 Dak Lak/);
-  assert.match(text, /내륙의 Dak Lak 기온 하나를 투이호아 해안/);
-  assert.match($('#tuyhoa-two-night-case').next().text(), /실제 예약이 아닌 편집상 비교 사례/);
-  assert.match(text, /편도 요금만 받고 현장에서 귀환을 다시 구한다면/);
-  assert.match(text, /특정 요일의 운항, 공항 셔틀, 역의 짐 보관이나 고정 택시비/);
+  assert.match(text, /현재 제목을 Phu Yen으로 표시/);
+  assert.match(text, /이전 글의 ‘현재 제목이 Dak Lak’이라는 문장은 이번에 바로잡았습니다/);
+  assert.match(text, /내륙 닥락의 기온 하나를 해안 바람·파도 상태로 바꾸지 않습니다/);
+  assert.match($('#tuyhoa-two-night-case').closest('p').text(), /편집 가정/);
+  assert.match(text, /편도, 현장에서 기다리는 차량/);
+  assert.match(text, /현재 차량비·입장료·소요시간은 조사하지 않았으므로/);
 });
 
 test('Kodaikanal exposes old-source conflict and does not equate application with approval', async () => {
   const $ = load(await fs.readFile(`${KODAI_SLUG}/index.html`, 'utf8'));
   const text = $('.ss-post-body').text();
-  assert.match(text, /2018년 7월 3일/);
-  assert.match(text, /2024-11-20 갱신 표기/);
-  assert.match(text, /공식 도메인의 검색 수집 본문/);
-  assert.match(text, /직접 원문 요청은 실패/);
+  assert.match(text, /2018-07-03/);
+  assert.match(text, /갱신 표시는 2024-11-20/);
+  assert.match(text, /연결 Google 양식의 본문을 열지 못했습니다/);
+  assert.match(text, /e-pass 포털은 이번 조회에서 본문을 확보하지 못했습니다/);
   assert.match(text, /적어도 15일 전/);
   assert.match(text, /Rs. 50/);
   assert.match(text, /최대 90분/);
-  assert.match(text, /현재 쿼터·면제·마감·수수료를 제시하지 않습니다/);
-  assert.match($('#kodai-late-arrival-case').next().text(), /실제 운행표가 아닌/);
+  assert.match(text, /현재 쿼터·면제·요금·발급을 제시하지 않으며/);
+  assert.equal($('.ss-place-route>li').length, 4);
+  assert.match($('#kodai-late-arrival-case').text(), /비공개 보관용/);
   assert.ok(!text.includes('입장 보장'));
 });
 
@@ -102,7 +105,7 @@ test('sitemaps change this batch while the previous batch retains its review dat
   for (const guide of TUYHOA_KODAI_GUIDES) {
     const item = xml('url').filter((_, node) => xml(node).find('loc').text() === `https://shootsense.com/${guide.slug}/`);
     assert.equal(item.length, 1);
-    assert.equal(item.find('lastmod').text(), TUYHOA_KODAI_MODIFIED);
+    assert.equal(item.find('lastmod').text(), ASIA_DECISION_MODIFIED);
   }
   for (const guide of SAFI_MLEIHA_GUIDES) {
     const $ = load(await fs.readFile(`${guide.slug}/index.html`, 'utf8'));

@@ -1,7 +1,7 @@
 export const REGIONAL_DECISION_MODIFIED = '2026-12-14T00:09:00+09:00';
 export const REGIONAL_DECISION_DATE = '2026-12-14';
-const table = (caption, headings, rows) => `<figure class="wp-block-table ss-place-table"><table><caption>${caption}</caption><thead><tr>${headings.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(row => `<tr><th scope="row">${row[0]}</th>${row.slice(1).map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody></table></figure>`;
-const route = stages => `<ol class="ss-place-route" aria-label="이동 구간">${stages.map(([title, note]) => `<li><strong>${title}</strong><span>${note}</span></li>`).join('')}</ol>`;
+export const table = (caption, headings, rows) => `<figure class="wp-block-table ss-place-table"><table><caption>${caption}</caption><thead><tr>${headings.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(row => `<tr><th scope="row">${row[0]}</th>${row.slice(1).map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody></table></figure>`;
+export const route = stages => `<ol class="ss-place-route" aria-label="이동 구간">${stages.map(([title, note]) => `<li><strong>${title}</strong><span>${note}</span></li>`).join('')}</ol>`;
 export const ARTA_DECISION_SUMMARY = '화요일·12월 공통 휴관일과 겨울 무료입장일을 나눠 아르타 방문 목적을 고릅니다. 박물관의 남은 관람 시간, 파리고리티사 공사 공지, 확보하지 못한 왕복 버스 조건을 구분합니다.';
 export const CIVITA_DECISION_SUMMARY = '치비타 당일 방문·본 마을 숙박·다리 안 숙박의 차이를 비교합니다. 5유로 기본권, 월요일 매표 창구, 다리까지의 접근과 내부 보행·짐 이동을 분리합니다.';
 export const ARTA_DECISION_SOURCES = [
