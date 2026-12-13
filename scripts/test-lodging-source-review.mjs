@@ -56,7 +56,7 @@ test('only the lodging article, affected tools and home advance review dates whi
     for (const node of graph.filter(node => ['WebPage', 'BlogPosting', 'WebApplication'].includes(node['@type']))) assert.equal(node.dateModified, LODGING_REVIEW_MODIFIED);
   }
   for (const [slug, date] of Object.entries(PREDEPARTURE_REVIEW_DATES)) assert.equal((await read(`${slug}/index.html`))('meta[property="article:modified_time"]').attr('content'), date);
-  assert.equal((await read('privacy-policy/index.html'))('meta[property="og:updated_time"]').attr('content'), '2026-11-24T13:06:00+09:00');
+  assert.ok(Date.parse((await read('privacy-policy/index.html'))('meta[property="og:updated_time"]').attr('content')) >= Date.parse('2026-11-24T13:06:00+09:00'));
   const home = await read('index.html');
   assert.ok(Date.parse(home('meta[property="og:updated_time"]').attr('content')) >= Date.parse(LODGING_REVIEW_MODIFIED));
   assert.equal(home('#ss-home-lodging-review').length, 1);

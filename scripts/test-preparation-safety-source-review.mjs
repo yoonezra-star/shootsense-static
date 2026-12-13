@@ -80,5 +80,5 @@ test('home and sitemaps reflect only the two refreshed guides without changing h
   assert.equal(map('url').length, 18);
   for (const review of PREPARATION_SAFETY_REVIEWS) assert.equal(map('url').filter((_, node) => map(node).find('loc').text() === `https://shootsense.com/${review.slug}/`).find('lastmod').text(), PREPARATION_SAFETY_MODIFIED);
   const privacy = await read('privacy-policy/index.html');
-  assert.equal(privacy('meta[property="og:updated_time"]').attr('content'), '2026-11-24T13:06:00+09:00');
+  assert.ok(Date.parse(privacy('meta[property="og:updated_time"]').attr('content')) >= Date.parse('2026-11-24T13:06:00+09:00'));
 });

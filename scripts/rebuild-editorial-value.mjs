@@ -266,3 +266,5 @@ const { finalizePackingSourceReview } = await import('./finalize-packing-source-
 await finalizePackingSourceReview();
 const { refreshStartPages } = await import('./refresh-start-pages.mjs');
 await refreshStartPages();
+const { finalizeNaritaEvidence } = await import('./finalize-narita-evidence.mjs');
+await finalizeNaritaEvidence();

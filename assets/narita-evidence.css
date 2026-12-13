@@ -1,0 +1,35 @@
+.ss-narita { margin: 2rem 0 3rem; border-bottom: 2px solid #d8dfe0; padding-bottom: 2rem; }
+.ss-narita h2 { scroll-margin-top: 7rem; }
+.ss-narita h3 { margin-top: 1.8rem; font-size: 1.15rem; }
+.ss-narita p, .ss-narita li { overflow-wrap: anywhere; }
+.ss-narita-table { max-width: 100%; overflow-x: auto; }
+.ss-narita-table table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.ss-narita-table caption { text-align: left; font-size: .88rem; padding-bottom: .6rem; color: #475450; }
+.ss-narita-table th, .ss-narita-table td { padding: .85rem .6rem; border-bottom: 1px solid #d8dfe0; vertical-align: top; text-align: left; }
+.ss-narita-table thead { background: #edf5f1; color: #193e32; }
+.ss-narita-table td:nth-child(2) { white-space: nowrap; font-weight: 700; }
+.ss-narita-citation { font-size: .88rem; color: #475450; }
+.ss-narita-examples { padding-left: 1.4rem; }
+.ss-narita-examples li { margin-bottom: .8rem; }
+#narita-form { padding: 1.1rem; border: 1px solid #a7bcb1; border-radius: 6px; background: #f8fbf9; }
+#narita-form fieldset { padding: 0; margin: 0 0 1.2rem; border: 0; min-width: 0; }
+#narita-form legend { font-weight: 700; margin-bottom: .7rem; }
+.ss-narita-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.ss-narita-fields label { display: flex; flex-direction: column; gap: .4rem; min-width: 0; font-weight: 600; font-size: .95rem; }
+.ss-narita-fields input, .ss-narita-fields select { box-sizing: border-box; width: 100%; min-width: 0; min-height: 44px; font: inherit; padding: .65rem .5rem; background: #fff; color: #172f28; border: 1px solid #8da399; border-radius: 4px; }
+.ss-narita-fields small { font-size: .8rem; font-weight: 400; line-height: 1.5; color: #475450; }
+.ss-narita-actions { display: flex; gap: .7rem; flex-wrap: wrap; }
+.ss-narita button { min-height: 44px; background: #205940; color: #fff; border: 0; border-radius: 4px; padding: .65rem 1rem; font: inherit; cursor: pointer; }
+.ss-narita button[type=reset] { background: #e5ebe7; color: #203e30; }
+.ss-narita :focus-visible { outline: 3px solid #b0790d; outline-offset: 3px; }
+.ss-narita button:disabled { opacity: .55; cursor: not-allowed; }
+#narita-error { color: #a31f27; margin-bottom: 0; }
+.ss-narita-result { margin-top: 1.2rem; border-top: 3px solid #205940; padding-top: .5rem; }
+.ss-narita-result[hidden] { display: none; }
+.ss-narita-result dl, .ss-narita-home dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.ss-narita-result dt, .ss-narita-home dt { font-size: .88rem; color: #475450; }
+.ss-narita-result dd, .ss-narita-home dd { margin: .3rem 0 0; }
+.ss-narita-result dd strong, .ss-narita-home dd { font-size: 1.4rem; font-weight: 700; color: #205940; }
+.ss-narita-result dd span { display: block; font-size: .85rem; }
+.ss-narita-home { border-top: 3px solid #205940; }
+@media (max-width: 600px) { .ss-narita-fields { grid-template-columns: minmax(0, 1fr); } .ss-narita-table th, .ss-narita-table td { padding: .65rem .35rem; font-size: .82rem; } .ss-narita-result dl, .ss-narita-home dl { grid-template-columns: minmax(0, 1fr); gap: .8rem; } }

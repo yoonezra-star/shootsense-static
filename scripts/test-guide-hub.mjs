@@ -4,6 +4,7 @@ import fs from 'node:fs/promises';
 import { load } from 'cheerio';
 import { matchesGuide, normalizeQuery, readGuideFilters, TOPICS, REGIONS } from '../assets/guide-search.js';
 import { readHubEntries, HUB_ROUTE, HUB_MODIFIED, HUB_PUBLISHED } from './build-guide-hub.mjs';
+import { NARITA_MODIFIED } from './narita-evidence-content.mjs';
 
 const read = async file => load(await fs.readFile(file, 'utf8'));
 
@@ -55,7 +56,7 @@ test('directory identity, canonical and structured list agree with its actual co
   const collection = graph.find(node => node['@type'] === 'CollectionPage');
   const list = graph.find(node => node['@type'] === 'ItemList');
   assert.equal(collection.datePublished, HUB_PUBLISHED);
-  assert.equal(collection.dateModified, HUB_MODIFIED);
+  assert.equal(collection.dateModified, NARITA_MODIFIED);
   assert.equal(list.numberOfItems, 26);
   assert.deepEqual(list.itemListElement.map(node => node.position), Array.from({ length: 26 }, (_, i) => i + 1));
 });
@@ -98,7 +99,7 @@ test('directory sitemap entry is unique and no indexed post dates are churned', 
   const page = load(await fs.readFile('page-sitemap.xml', 'utf8'), { xml: true });
   const item = page('url').filter((_, node) => page(node).find('loc').text() === `https://shootsense.com${HUB_ROUTE}`);
   assert.equal(item.length, 1);
-  assert.equal(item.find('lastmod').text(), HUB_MODIFIED);
+  assert.equal(item.find('lastmod').text(), NARITA_MODIFIED);
   const post = load(await fs.readFile('post-sitemap.xml', 'utf8'), { xml: true });
   assert.equal(post('loc').length, 18);
   assert.equal(post('lastmod').toArray().filter(node => post(node).text().startsWith('2026-11-23')).length, 0);

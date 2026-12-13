@@ -51,7 +51,7 @@ export async function readHubEntries(root = process.cwd()) {
     ['tools/arrival-check', 'prepare', 'japan', '일본 도쿄 Tokyo 공항 도착 체크인 입국 짐 수령 심야 교통 지연 시간 계산', '일정 도구'],
     ['tools/departure-check', 'prepare', 'japan', '도쿄 Tokyo 출발일 일정 짐 보관 회수 시간 계산 지연', '일정 도구'],
     ['tools/stay-compare', 'stay', 'general', '숙소 총비용 계산기 비교 도구', '비교 도구'],
-    ['analysis/tokyo-late-checkin', 'stay', 'japan', '도쿄 Tokyo 자정 늦은 체크인 24시 25시 날짜', '계산 분석'],
+    ['analysis/tokyo-late-checkin', 'stay', 'japan', '나리타 Narita NEX N’EX TYO-NRT 공항 버스 철도 운임 짐 도쿄 Tokyo 자정 늦은 체크인 24시 25시 날짜', '계산 분석'],
     ['analysis/room-extension-or-baggage', 'stay', 'japan', '도쿄 Tokyo 객실 연장 짐 보관 체크아웃 비용', '계산 분석'],
     ['analysis/tokyo-stay-cost', 'stay', 'japan', '도쿄 東京 Tokyo 숙박세 2박 가격 역전 분석', '계산 분석'],
     ...META.map(item => [...item, '가이드'])

@@ -1,4 +1,5 @@
 import { escapeHtml } from './lib/static-site-utils.mjs';
+import { NARITA_TITLE, NARITA_DESCRIPTION } from './narita-evidence-content.mjs';
 
 export const LAB_MODIFIED = '2026-11-24T00:46:00+09:00';
 export const PLANNER_ROUTE = '/tools/departure-check/';
@@ -23,8 +24,8 @@ export const PLANNER_CONTENT = `<div class="ss-trip-tool"><header><p class="ss-e
 
 export const LATE_PAGE = {
   route: LATE_ROUTE,
-  title: '도쿄 숙소 자정 도착: 24시·25시 체크인과 예약 날짜 구분',
-  summary: '23:35 도착이 늦어질 때 달라지는 날짜와 체크인 경계를 비교합니다. 일반 안내·지점 예외·취소 마감을 구분한 공개 규정 기반 분석입니다.',
+  title: NARITA_TITLE,
+  summary: NARITA_DESCRIPTION,
   body: `<p><strong>23:35에서 45분 늦어지면 다음 날 00:20입니다.</strong> 자정 전 체크인이 가능한 예약이라는 사실만으로 이 도착도 수용된다고 판단할 수는 없습니다. 먼저 내 지점의 마감과 예약 날짜를 확인한 뒤 교통·숙소 대안을 정합니다. 이 글은 2026-11-24 공개 규정 대조와 가상 시각 계산이며 실제 예약·방문 후기가 아닙니다.</p>
 <h2 id="late-rule">일반 안내와 특정 지점 예외를 구분하기</h2><p>Super Hotel FAQ의 일반 체크인은 15:00~24:00입니다. 같은 FAQ에는 프리미어 도쿄역 야에스 중앙구점은 25:00까지 가능하다는 예외가 있습니다. 한 지점의 예외를 전 지점에 적용하지 않으며, FAQ를 읽었다는 것이 해당 날짜의 객실·늦은 접수 승인을 확보했다는 뜻은 아닙니다.</p>${sourceNotes(['super'])}
 <h2 id="late-date">24:00과 25:00을 달력 날짜로 바꾸기</h2><p>12월 10일 체크인 예약을 가정하면 24:00은 12월 11일 00:00, 25:00은 12월 11일 01:00에 해당하는 시각 표기입니다. 숙박 예약 날짜 자체를 임의로 12월 11일로 바꾸지 않습니다. 자정 이후 도착이 어느 숙박일의 예약으로 처리되는지는 지점과 해당 상품에 확인해야 합니다.</p><figure class="wp-block-table"><table><caption>2026년 12월 10일 23:35 도착의 지연 가정 · 실제 항공·철도 시간표 아님</caption><thead><tr><th>도착 가정</th><th>달력 시각</th><th>일반 24:00 경계</th><th>지점 예외 25:00 경계</th></tr></thead><tbody><tr><td>지연 없음</td><td>12월 10일 23:35</td><td>25분 전</td><td>85분 전</td></tr><tr><td>45분 지연</td><td>12월 11일 00:20</td><td>20분 지남</td><td>40분 전</td></tr><tr><td>90분 지연</td><td>12월 11일 01:05</td><td>65분 지남</td><td>5분 지남</td></tr></tbody></table></figure><p>경계 전이라는 계산도 예약 유지·현장 대기·객실 출입을 보장하지 않습니다. ‘호텔 24시간 운영’과 ‘내 예약을 새벽에 접수’는 다른 조건입니다.</p>

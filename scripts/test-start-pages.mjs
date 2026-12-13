@@ -5,6 +5,7 @@ import { load } from 'cheerio';
 import { organizeHomeReviews, START_PAGES_MODIFIED, TRAVEL_START_ROUTES } from './refresh-start-pages.mjs';
 import { PACKING_REVIEW_MODIFIED } from './finalize-packing-source-review.mjs';
 import { LODGING_REVIEW_MODIFIED } from './finalize-lodging-source-review.mjs';
+import { NARITA_MODIFIED } from './narita-evidence-content.mjs';
 const read = async file => load(await fs.readFile(file, 'utf8'));
 
 test('review normalization preserves groups, dates and targets while becoming a closed native list exactly once', () => {
@@ -65,18 +66,19 @@ test('scope distinguishes Japan-specific calculations and real help from a gener
 test('only navigation pages advance and metadata matches visible scope without redating source articles', async () => {
   for (const file of ['index.html', 'travel-tips/index.html']) {
     const page = await read(file);
-    assert.equal(page('meta[property="og:updated_time"]').attr('content'), START_PAGES_MODIFIED);
+    const modified = file === 'index.html' ? NARITA_MODIFIED : START_PAGES_MODIFIED;
+    assert.equal(page('meta[property="og:updated_time"]').attr('content'), modified);
     assert.equal(page('#ss-travel-start-style').length, 1);
     const graph = JSON.parse(page('script.rank-math-schema').text())['@graph'];
     for (const node of graph.filter(node => ['WebPage', 'CollectionPage'].includes(node['@type']))) {
-      assert.equal(node.dateModified, START_PAGES_MODIFIED);
+      assert.equal(node.dateModified, modified);
       assert.equal(node.description, page('meta[name="description"]').attr('content'));
     }
   }
   assert.equal((await read('honja-yeohaeng-junbimul-checklist/index.html'))('meta[property="article:modified_time"]').attr('content'), PACKING_REVIEW_MODIFIED);
   assert.equal((await read('honja-yeohaeng-sukso-goreuneun-beop/index.html'))('meta[property="article:modified_time"]').attr('content'), LODGING_REVIEW_MODIFIED);
-  assert.equal((await read('privacy-policy/index.html'))('meta[property="og:updated_time"]').attr('content'), '2026-11-24T13:06:00+09:00');
+  assert.equal((await read('privacy-policy/index.html'))('meta[property="og:updated_time"]').attr('content'), NARITA_MODIFIED);
   const map = load(await fs.readFile('page-sitemap.xml', 'utf8'), { xml: true });
-  for (const url of ['https://shootsense.com/', 'https://shootsense.com/travel-tips/']) assert.equal(map('url').filter((_, node) => map(node).find('loc').text() === url).find('lastmod').text(), START_PAGES_MODIFIED);
+  for (const url of ['https://shootsense.com/', 'https://shootsense.com/travel-tips/']) assert.equal(map('url').filter((_, node) => map(node).find('loc').text() === url).find('lastmod').text(), url.endsWith('/travel-tips/') ? START_PAGES_MODIFIED : NARITA_MODIFIED);
   assert.equal(load(await fs.readFile('post-sitemap.xml', 'utf8'), { xml: true })('url').length, 18);
 });

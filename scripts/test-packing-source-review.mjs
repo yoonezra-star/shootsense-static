@@ -67,7 +67,7 @@ test('only packing and home dates advance while previous source reviews, tools a
   assert.equal(home('.ss-home-updates > li').first().attr('id'), 'november-recovery-update');
   for (const file of ['honja-yeohaeng-sukso-goreuneun-beop/index.html', 'tools/stay-compare/index.html', 'tools/trip-board/index.html']) assert.equal((await read(file))('meta[property="og:updated_time"]').attr('content'), LODGING_REVIEW_MODIFIED);
   for (const [slug, date] of Object.entries(PREDEPARTURE_REVIEW_DATES)) assert.equal((await read(`${slug}/index.html`))('meta[property="article:modified_time"]').attr('content'), date);
-  assert.equal((await read('privacy-policy/index.html'))('meta[property="og:updated_time"]').attr('content'), '2026-11-24T13:06:00+09:00');
+  assert.ok(Date.parse((await read('privacy-policy/index.html'))('meta[property="og:updated_time"]').attr('content')) >= Date.parse('2026-11-24T13:06:00+09:00'));
   const map = load(await fs.readFile('post-sitemap.xml', 'utf8'), { xml: true });
   assert.equal(map('url').length, 18);
   assert.equal(map('url').filter((_, node) => map(node).find('loc').text() === `https://shootsense.com/${PACKING_SLUG}/`).find('lastmod').text(), PACKING_REVIEW_MODIFIED);
