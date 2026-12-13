@@ -268,3 +268,5 @@ const { refreshStartPages } = await import('./refresh-start-pages.mjs');
 await refreshStartPages();
 const { finalizeNaritaEvidence } = await import('./finalize-narita-evidence.mjs');
 await finalizeNaritaEvidence();
+const { finalizeTokyoStayEvidence } = await import('./finalize-tokyo-stay-evidence.mjs');
+await finalizeTokyoStayEvidence();

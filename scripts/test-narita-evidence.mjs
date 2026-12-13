@@ -6,6 +6,7 @@ import { compareNarita, NARITA_DATA } from '../assets/narita-fares.js';
 import { finalizeNaritaEvidence } from './finalize-narita-evidence.mjs';
 import { NARITA_MODIFIED, NARITA_ROUTE } from './narita-evidence-content.mjs';
 import { readHubEntries } from './build-guide-hub.mjs';
+import { EVIDENCE_MODIFIED } from '../assets/tokyo-stay-evidence.js';
 const checked = changes => ({ category: 'normal', baggage: 'meets', busStatus: 'checked', railStatus: 'checked', busExtra: '0', railExtra: '0', ...changes });
 const read = async file => load(await fs.readFile(file, 'utf8'));
 
@@ -65,9 +66,10 @@ test('dates advance only for five changed documents; source publication dates an
   const map = load(await fs.readFile('page-sitemap.xml', 'utf8'), { xml: true });
   for (const route of routes) {
     const page = await read(`.${route}index.html`);
-    assert.equal(page('meta[property="og:updated_time"]').attr('content'), NARITA_MODIFIED);
-    for (const node of JSON.parse(page('script.rank-math-schema').text())['@graph'].filter(node => node.dateModified)) assert.equal(node.dateModified, NARITA_MODIFIED);
-    assert.equal(map('url').filter((_, node) => map(node).find('loc').text() === 'https://shootsense.com' + route).find('lastmod').text(), NARITA_MODIFIED);
+    const modified = ['/', '/privacy-policy/', '/guides/'].includes(route) ? EVIDENCE_MODIFIED : NARITA_MODIFIED;
+    assert.equal(page('meta[property="og:updated_time"]').attr('content'), modified);
+    for (const node of JSON.parse(page('script.rank-math-schema').text())['@graph'].filter(node => node.dateModified)) assert.equal(node.dateModified, modified);
+    assert.equal(map('url').filter((_, node) => map(node).find('loc').text() === 'https://shootsense.com' + route).find('lastmod').text(), modified);
   }
   const article = await read('analysis/tokyo-late-checkin/index.html');
   assert.equal(JSON.parse(article('script.rank-math-schema').text())['@graph'][0].datePublished, '2026-11-24T00:46:00+09:00');

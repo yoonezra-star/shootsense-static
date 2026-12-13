@@ -1,5 +1,6 @@
 import { escapeHtml } from './lib/static-site-utils.mjs';
 import { NARITA_TITLE, NARITA_DESCRIPTION } from './narita-evidence-content.mjs';
+import { STORAGE_DESCRIPTION } from './tokyo-stay-evidence-content.mjs';
 
 export const LAB_MODIFIED = '2026-11-24T00:46:00+09:00';
 export const PLANNER_ROUTE = '/tools/departure-check/';
@@ -36,7 +37,7 @@ export const LATE_PAGE = {
 export const STORAGE_PAGE = {
   route: STORAGE_ROUTE,
   title: '체크아웃 뒤 객실 연장·짐 보관: 필요한 공간과 비용 비교',
-  summary: '방을 더 쓰는 일과 짐만 맡기는 일을 구분합니다. 시간당 객실 연장 규정, 당일 보관의 회수 경계와 가상 비용 차이를 출발일 계획에 적용합니다.',
+  summary: STORAGE_DESCRIPTION,
   body: `<p>체크아웃 뒤 필요한 것이 <strong>방 안에서 쉬거나 짐을 여는 시간</strong>인지, <strong>가방을 맡겨 둘 장소</strong>인지부터 구분합니다. 두 서비스는 가격이 같아도 대체재가 아닐 수 있습니다. 아래는 2026-11-24 운영자의 공개 조건을 대조한 자료이며 직접 숙박·보관하거나 개별 이용 승인을 받은 기록은 아닙니다.</p>
 <h2 id="storage-purpose">객실 이용과 가방 보관의 목적을 먼저 정하기</h2><figure class="wp-block-table"><table><thead><tr><th>필요한 일</th><th>검토할 서비스</th><th>추가로 확인할 조건</th></tr></thead><tbody><tr><td>방에서 휴식·업무·짐 정리</td><td>객실 연장 또는 해당 시간을 포함한 숙박 상품</td><td>연장 승인·객실 유지·비용·허용 시각</td></tr><tr><td>외출 중 가방만 맡김</td><td>호텔·역 등의 짐 보관</td><td>물품·개수·크기·회수 장소·반환 마감·비용</td></tr><tr><td>짐을 다른 장소로 이동</td><td>별도 배송 상품</td><td>접수 마감·도착 예상·수령 창구와 다음 출발의 연결</td></tr></tbody></table></figure><p>가방만 맡기면 객실 출입·샤워·휴식까지 허용된다고 보지 않습니다. 배송의 ‘당일’도 원하는 출발 시각 전에 수령한다는 뜻은 아닙니다.</p>
 <h2 id="storage-extension">10:00 퇴실에서 12:00까지 객실을 쓰는 계산</h2><p>토요코인 공식 안내는 체크아웃 10:00, 빈 객실이 있는 경우 14:00까지 시간당 1,000엔의 연장요금을 게시합니다. 일반 안내대로 10:00에서 12:00까지 두 시간의 연장이 승인됐다고 가정하면 <strong>1,000 × 2 = 2,000엔</strong>입니다. 실제 연장 승인이나 해당 상품의 최종 청구액을 확인한 견적은 아닙니다. 14:00 이후에는 안내의 과금 방식이 달라지므로 시간당 금액을 계속 곱하지 않습니다.</p>${sourceNotes(['toyoko'])}

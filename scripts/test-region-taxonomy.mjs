@@ -8,7 +8,7 @@ import { readHubEntries, REGION_LABELS, HUB_MODIFIED } from './build-guide-hub.m
 import { CATEGORY_MAP } from './lib/site-config.mjs';
 import { normalizeRegionIdentity, REGION_TAXONOMY_MODIFIED } from './sync-region-taxonomy.mjs';
 import { SAFI_SLUG, MLEIHA_SLUG, SAFI_MLEIHA_MODIFIED, UAE_CAUTION } from './safi-mleiha-content.mjs';
-import { NARITA_MODIFIED } from './narita-evidence-content.mjs';
+import { EVIDENCE_MODIFIED } from '../assets/tokyo-stay-evidence.js';
 const read = async file => load(await fs.readFile(file, 'utf8'));
 const records = entries => entries.map(entry => ({ ...entry, text: `${entry.title} ${entry.summary} ${entry.keywords}` }));
 
@@ -117,7 +117,7 @@ test('home and directory dates advance but source review and privacy dates remai
   const privacy = await read('privacy-policy/index.html');
   assert.ok(Date.parse(privacy('meta[property="og:updated_time"]').attr('content')) >= Date.parse('2026-11-24T13:06:00+09:00'));
   const pageMap = load(await fs.readFile('page-sitemap.xml', 'utf8'), { xml: true });
-  assert.equal(pageMap('url').filter((_, node) => pageMap(node).find('loc').text() === 'https://shootsense.com/guides/').find('lastmod').text(), NARITA_MODIFIED);
+  assert.equal(pageMap('url').filter((_, node) => pageMap(node).find('loc').text() === 'https://shootsense.com/guides/').find('lastmod').text(), EVIDENCE_MODIFIED);
   const postMap = load(await fs.readFile('post-sitemap.xml', 'utf8'), { xml: true });
   assert.equal(postMap('url').length, 18);
   assert.ok(postMap('lastmod').toArray().every(node => postMap(node).text() !== REGION_TAXONOMY_MODIFIED));

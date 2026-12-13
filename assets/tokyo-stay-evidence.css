@@ -1,0 +1,19 @@
+.ss-evidence-form { padding: 1rem; border: 1px solid #a8bbb3; border-radius: 6px; background: #f5faf7; margin: 1rem 0; }
+.ss-evidence-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.ss-evidence-fields label { display: flex; flex-direction: column; gap: .4rem; font-size: .95rem; min-width: 0; font-weight: 600; }
+.ss-evidence-fields input { width: 100%; min-width: 0; min-height: 44px; box-sizing: border-box; padding: .55rem; border: 1px solid #869d92; border-radius: 4px; background: white; color: #163d2d; font: inherit; }
+.ss-evidence-fields small, .ss-evidence-note { font-size: .85rem; line-height: 1.6; font-weight: 400; color: #495b53; }
+.ss-evidence-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+.ss-evidence-actions button { min-height: 44px; padding: .6rem .9rem; font: inherit; border: 0; border-radius: 4px; background: #205940; color: white; cursor: pointer; }
+.ss-evidence-actions button[type=reset] { color: #234534; background: #e0eae3; }
+.ss-evidence-actions button:disabled { opacity: .55; cursor: not-allowed; }
+.ss-evidence-form :focus-visible { outline: 3px solid #b0790d; outline-offset: 2px; }
+.ss-evidence-result { margin: 1rem 0; border-left: 3px solid #205940; padding-left: 1rem; }
+.ss-evidence-result[hidden] { display: none; }
+.ss-evidence-form [role=alert] { color: #a1282a; margin-bottom: 0; }
+.ss-evidence-table { max-width: 100%; overflow-x: auto; }
+.ss-evidence-table table { width: 100%; border-collapse: collapse; font-size: .93rem; }
+.ss-evidence-table caption { text-align: left; color: #495b53; font-size: .85rem; padding-bottom: .6rem; }
+.ss-evidence-table th, .ss-evidence-table td { text-align: left; padding: .7rem .45rem; border-bottom: 1px solid #ccd9d1; vertical-align: top; overflow-wrap: anywhere; }
+.ss-evidence-table thead { background: #edf5ef; color: #19472e; }
+@media (max-width: 600px) { .ss-evidence-fields { grid-template-columns: minmax(0, 1fr); } .ss-evidence-table th, .ss-evidence-table td { padding: .6rem .3rem; font-size: .82rem; } }

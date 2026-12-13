@@ -2,11 +2,12 @@ import { TOKYO_SENSITIVITY } from '../assets/tokyo-stay-case.js';
 
 export const ANALYSIS_ROUTE = '/analysis/tokyo-stay-cost/';
 export const ANALYSIS_TITLE = '도쿄 숙소 2박 비교: 숙박세·이동비의 가격 역전 경계';
-export const ANALYSIS_DESCRIPTION = '1인 2박의 공개 규정 기반 가상 분석입니다. 교통비 차이 1,300엔의 손익분기점, 2027년 숙박세 변경, 일반 취소 마감과 자정 체크인을 분리해 비교합니다.';
+export const ANALYSIS_DESCRIPTION = '도쿄 1인 2박 숙박세를 숙박일별로 계산합니다. 2027년 4월 시행과 절사 규칙, 가상 숙소 후보의 교통비 1,300엔 역전 경계를 구분합니다.';
 export const ANALYSIS_MODIFIED = '2026-11-22T22:15:00+09:00';
 export const ANALYSIS_SOURCES = {
-  tax: 'https://www.tax.metro.tokyo.lg.jp/kazei/leisure/shuk/%EF%BC%92',
-  reform: 'https://www.my.metro.tokyo.lg.jp/w/008-20260630-260454292?redirect=%2Frss%3Fp_p_id%3Dcom_liferay_asset_publisher_web_portlet_AssetPublisherPortlet_INSTANCE_rijn%26p_p_lifecycle%3D0%26p_p_state%3Dnormal%26p_r_p_categoryId%3D55239787',
+  tax: 'https://www.tax.metro.tokyo.lg.jp/kazei/leisure/shuk/shukuhakusha',
+  reform: 'https://www.my.metro.tokyo.lg.jp/w/008-20260630-260454292',
+  taxQa: 'https://www.tax.metro.tokyo.lg.jp/kazei/leisure/shuk/jigyousha/qa',
   hotelTax: 'https://www.sequencehotels.com/tax/',
   toyoko: 'https://www.toyoko-inn.com/eng/support/',
   superFaq: 'https://www.superhoteljapan.com/en/faq01.html',
