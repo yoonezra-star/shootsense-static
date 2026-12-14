@@ -4,6 +4,7 @@ import fs from 'node:fs/promises';
 import { load } from 'cheerio';
 import { SAFI_MLEIHA_GUIDES, SAFI_MLEIHA_MODIFIED, SAFI_SLUG, MLEIHA_SLUG, MLEIHA_TITLE, UAE_SAFETY_URL } from './safi-mleiha-content.mjs';
 import { REGIONAL_GUIDES, REGIONAL_MODIFIED } from './regional-access-content.mjs';
+import { SM_DECISION_MODIFIED } from './safi-mleiha-decisions-content.mjs';
 
 for (const guide of SAFI_MLEIHA_GUIDES) {
   test(`${guide.slug}: revised article, primary sources, single TOC and private worksheet`, async () => {
@@ -22,17 +23,17 @@ for (const guide of SAFI_MLEIHA_GUIDES) {
     assert.equal(files.length, 1);
     const worksheet = await fs.readFile(`.${files[0]}`, 'utf8');
     assert.ok(worksheet.includes(`https://shootsense.com/${guide.slug}/`));
-    assert.match(worksheet, /자료 검토: 2026-11-24/);
+    assert.match(worksheet, /자료 검토: 2026-12-14/);
     assert.match(worksheet, /비공개/);
     assert.ok(!worksheet.includes('\ufffd'));
-    const domains = ['www.fnm.ma', 'www.visitmorocco.com', 'www.oncf.ma', 'voyages.oncf.ma', 'www.0404.go.kr', 'culturalmap.gov.ae', 'www.visitsharjah.com', 'www.sharjahmuseums.ae'];
+    const domains = ['www.fnm.ma', 'www.visitmorocco.com', 'www.oncf.ma', 'voyages.oncf.ma', 'www.0404.go.kr', 'culturalmap.gov.ae', 'www.visitsharjah.com', 'www.mleihanationalpark.com', 'www.sharjahmuseums.ae'];
     const sources = $('.ss-post-body a[href^="https:"]').toArray().map(node => new URL($(node).attr('href')));
     assert.ok(sources.length >= 3);
     assert.ok(sources.every(url => domains.includes(url.hostname)));
-    assert.equal($('meta[property="article:modified_time"]').attr('content'), SAFI_MLEIHA_MODIFIED);
+    assert.equal($('meta[property="article:modified_time"]').attr('content'), SM_DECISION_MODIFIED);
     const schema = JSON.parse($('script.rank-math-schema').text());
     for (const node of schema['@graph'].filter(node => ['WebPage', 'BlogPosting'].includes(node['@type']))) {
-      assert.equal(node.dateModified, SAFI_MLEIHA_MODIFIED);
+      assert.equal(node.dateModified, SM_DECISION_MODIFIED);
       assert.equal(node.description, guide.summary);
       assert.ok(Date.parse(node.datePublished) < Date.parse(SAFI_MLEIHA_MODIFIED));
       if (guide.title) assert.equal(node.name, guide.title);
@@ -40,15 +41,15 @@ for (const guide of SAFI_MLEIHA_GUIDES) {
   });
 }
 
-test('Safi separates museum facts from fictional travel-time arithmetic and unverified trains', async () => {
+test('Safi separates museum conditions from verified transport and uses real input boundaries', async () => {
   const $ = load(await fs.readFile(`${SAFI_SLUG}/index.html`, 'utf8'));
-  const facts = $('#safi-museum-facts').nextAll('figure').first().text();
+  const facts = $('#safi-museum-facts').next().text();
   assert.match(facts, /10:00~18:00, 화요일 휴관/);
   assert.match(facts, /20 DH/);
-  assert.match(facts, /Cité des arts/);
-  assert.match($('.ss-post-body').text(), /PDF 원문과 적용일을 충분히 검증하지 못했고/);
-  assert.match($('#safi-short-stay-example').next().text(), /전부 계산을 위한 가정/);
-  assert.match($('#safi-short-stay-example').nextAll('blockquote').first().text(), /110 − 25 − 25 − 20 − 10 = 30분/);
+  assert.match($('.ss-post-body').text(), /Cité des arts/);
+  assert.match($('.ss-post-body').text(), /PDF 적용일·짐 보관을 확인하지 못했습니다/);
+  assert.match($('#safi-short-stay-example').text(), /미확인값을 0분으로 두지 않습니다/);
+  assert.doesNotMatch($('.ss-post-body').text(), /15:20|17:10|110 − 25/);
 });
 
 test('Mleiha leads with travel caution and keeps city museum references conditional', async () => {
@@ -59,9 +60,9 @@ test('Mleiha leads with travel caution and keeps city museum references conditio
   assert.equal($('.ss-post-body').children().first().attr('class'), 'ss-review-notice');
   assert.equal($('.ss-review-notice a').first().attr('href'), UAE_SAFETY_URL);
   assert.match($('.ss-review-notice').text(), /도심 박물관으로 바꾸는 것도 현재 관광을 권하는 대안이 아닙니다/);
-  assert.match($('.ss-post-body').text(), /일반 금요일16:00~20:00/);
-  assert.match($('.ss-post-body').text(), /라마단토~목 09:00~14:00, 금요일 휴관/);
-  assert.match($('.ss-post-body').text(), /고고학 박물관 기본권13세 이상 게시요금 10 AED/);
+  assert.match($('.ss-post-body').text(), /일반 금요일 16:00~20:00/);
+  assert.match($('.ss-post-body').text(), /라마단 토~목 09:00~14:00·금요일 휴관/);
+  assert.match($('.ss-post-body').text(), /고고학 박물관13세 이상 기본권 게시 10 AED/);
   assert.ok(!$('.ss-post-body').text().includes('지금 예약하세요'));
 });
 
@@ -84,7 +85,7 @@ test('new sitemap dates and title agree while the prior regional revision remain
   for (const guide of SAFI_MLEIHA_GUIDES) {
     const item = xml('url').filter((_, node) => xml(node).find('loc').text() === `https://shootsense.com/${guide.slug}/`);
     assert.equal(item.length, 1);
-    assert.equal(item.find('lastmod').text(), SAFI_MLEIHA_MODIFIED);
+    assert.equal(item.find('lastmod').text(), SM_DECISION_MODIFIED);
   }
   for (const guide of REGIONAL_GUIDES) {
     const $ = load(await fs.readFile(`${guide.slug}/index.html`, 'utf8'));

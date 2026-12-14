@@ -5,6 +5,7 @@ import { load } from 'cheerio';
 import { TUYHOA_KODAI_GUIDES, TUYHOA_KODAI_MODIFIED, TUYHOA_SLUG, KODAI_SLUG } from './tuyhoa-kodai-content.mjs';
 import { SAFI_MLEIHA_GUIDES, SAFI_MLEIHA_MODIFIED } from './safi-mleiha-content.mjs';
 import { ASIA_DECISION_MODIFIED } from './tuyhoa-kodai-decisions-content.mjs';
+import { SM_DECISION_MODIFIED } from './safi-mleiha-decisions-content.mjs';
 
 for (const guide of TUYHOA_KODAI_GUIDES) {
   test(`${guide.slug}: four distinct sections, aligned title, source limits and private download`, async () => {
@@ -109,7 +110,7 @@ test('sitemaps change this batch while the previous batch retains its review dat
   }
   for (const guide of SAFI_MLEIHA_GUIDES) {
     const $ = load(await fs.readFile(`${guide.slug}/index.html`, 'utf8'));
-    assert.equal($('meta[property="article:modified_time"]').attr('content'), SAFI_MLEIHA_MODIFIED);
+    assert.equal($('meta[property="article:modified_time"]').attr('content'), SM_DECISION_MODIFIED);
   }
   const home = load(await fs.readFile('index.html', 'utf8'));
   assert.ok(Date.parse(home('meta[property="og:updated_time"]').attr('content')) >= Date.parse(TUYHOA_KODAI_MODIFIED));

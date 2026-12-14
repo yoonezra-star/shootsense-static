@@ -3,14 +3,14 @@ export const MLEIHA_SLUG = '구경-대신-산책이-전부였던-샤르자-외�
 export const SAFI_MLEIHA_MODIFIED = '2026-11-24T19:00:00+09:00';
 export const UAE_SAFETY_URL = 'https://www.0404.go.kr/ntnSafetyInfo/135/detail';
 export const UAE_ALERT_URL = 'https://www.0404.go.kr/bbs/travelAlertAjmt/ATC0000000048323/detail';
-export const UAE_CAUTION = '2026-11-24 재확인: UAE 전 지역 출국권고. 관광 예약보다 여행 취소·연기와 최신 안전공지 확인을 우선합니다.';
+export const UAE_CAUTION = '2026-12-14 재확인: UAE 전 지역 출국권고. 관광 예약보다 여행 취소·연기와 최신 안전공지 확인을 우선합니다.';
 export const MLEIHA_TITLE = '샤르자·믈레이하: 여행경보와 예약 보류 기준';
 export const SAFI_MLEIHA_HOME_UPDATE = `<li id="safi-mleiha-update"><time datetime="2026-10-15">2026.10.15</time> · <a href="/${SAFI_SLUG}/">사피</a>: 박물관·공방과 철도 연결의 확인 범위를 나눴습니다. <a href="/${MLEIHA_SLUG}/">샤르자·믈레이하</a>: UAE 출국권고를 반영해 예약 보류·변경 기준을 우선 표시했습니다.</li>`;
 
 export const SAFI_MLEIHA_GUIDES = [
   {
     slug: SAFI_SLUG,
-    summary: '국립 도자기 박물관의 주소·화요일 휴관·성인 게시요금과 공방 방문을 구분합니다. 열차의 현재 판매 조건은 별도 확인하고, 가상 계산으로 당일 체류에서 빠지기 쉬운 시간을 보여 줍니다.',
+    summary: '국립 도자기 박물관의 실제 주소·화요일 휴관과 공방 제작·구매품 수령을 구분합니다. 날짜별 전시 선택과 포장·짐·왕복 연결을 나눠 짧은 경유·날짜 변경·1박을 비교합니다.',
     body: `
 <p>사피(Safi)의 도자기 공방을 보는 일, 도자기 역사를 전시로 보는 일, 깨지기 쉬운 물건을 사서 다음 도시로 옮기는 일은 필요한 시간이 다릅니다. 이 글은 그 세 목적을 나누고, 박물관 조건과 철도 예약을 같은 방문일에 맞추는 준비 가이드입니다. 현장 방문·구매 후기가 아닙니다.</p>
 <p><strong>자료 재검토일: 2026-11-24.</strong> FNM 박물관 안내와 국가관광청 소개를 다시 읽었습니다. ONCF 여행자·판매 페이지는 조회 지연으로 내용을 확인하지 못했으며 방문일의 왕복편·결제를 시험하지 않았습니다. 아래 박물관 정보는 운영기관 게시 내용을 확인한 기록이며 특별 휴관·입장 마감과 실제 교통은 방문일에 다시 확인해야 합니다.</p>
@@ -62,7 +62,7 @@ export const SAFI_MLEIHA_GUIDES = [
     coverNote: 'UAE 여행경보 우선 · 예약 보류 참고',
     categoryWarning: { path: 'middle-east-travel/index.html', id: 'ss-uae-review-note', text: UAE_CAUTION, url: UAE_SAFETY_URL },
     homeTeaser: 'UAE 전 지역 출국권고 확인. 관광 예약보다 취소·연기와 최신 안전공지 확인을 우선합니다.',
-    summary: '2026-11-24 재확인: UAE 전 지역 출국권고. 여행 취소·연기와 안전공지 확인이 관광 계획보다 먼저입니다. 시설·교통 비교는 현재 방문 권유가 아닌 예약 변경·향후 재검토용 자료입니다.',
+    summary: '2026-12-14 재확인: UAE 전 지역 출국권고. 관광 예약보다 취소·연기와 최신 안전공지 확인이 먼저입니다. 항공·숙소·체험·차량의 접수·취소 확정·반환 결과를 계약별로 나눠 기록합니다.',
     body: `
 <aside class="ss-review-notice" role="note"><p><strong>${UAE_CAUTION}</strong> <a href="${UAE_SAFETY_URL}">외교부 UAE 국가정보</a>와 <a href="https://www.0404.go.kr/main/mainPage">중동 관련 공지·행동요령</a>를 먼저 확인하세요. 도심 박물관으로 바꾸는 것도 현재 관광을 권하는 대안이 아닙니다.</p></aside>
 <p>이 글은 현장 여행기가 아닙니다. 샤르자 도심 전시와 중부 사막 지역을 혼동하지 않기 위한 자료였으나, 현재 확인한 여행경보를 반영해 예약 보류·변경 기준을 우선하도록 개편했습니다. 관광 시설의 게시 시간은 입국·지역 안전·항공편 정상 운항을 보장하지 않습니다.</p>

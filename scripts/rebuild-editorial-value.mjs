@@ -278,3 +278,5 @@ const { finalizeTuyhoaKodaiDecisions } = await import('./finalize-tuyhoa-kodai-d
 await finalizeTuyhoaKodaiDecisions();
 const { finalizeBanpongLushanDecisions } = await import('./finalize-banpong-lushan-decisions.mjs');
 await finalizeBanpongLushanDecisions();
+const { finalizeSafiMleihaDecisions } = await import('./finalize-safi-mleiha-decisions.mjs');
+await finalizeSafiMleihaDecisions();

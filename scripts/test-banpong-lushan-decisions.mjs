@@ -49,12 +49,12 @@ test('Lushan comparison includes per-person roundtrip feeder cost and does not s
   assert.match(body, /현재 구매 가능한 패키지 견적이 아닙니다/);
   assert.match(p('#ss-lushan-source-review').text(), /직접 원문 요청 실패/);
 });
-test('home offers six distinct regional choices and only this pair receives the latest post date', async () => {
+test('home retains this pair choices and only its posts share their review date', async () => {
   const home = await read('index.html');
   assert.equal(home('#ss-home-regional-decisions').length, 1);
-  assert.equal(home('#ss-home-regional-decisions a').length, 6);
+  assert.equal(home('#ss-home-regional-decisions a').length, 8);
   for (const a of BAN_LU_DECISIONS) assert.equal(home(`#ss-home-${a.id}-decision a`).length, 1);
-  for (const f of ['index.html', 'guides/index.html']) assert.equal((await read(f))('meta[property="og:updated_time"]').attr('content'), BAN_LU_DECISION_MODIFIED);
+  for (const f of ['index.html', 'guides/index.html']) assert.ok(Date.parse((await read(f))('meta[property="og:updated_time"]').attr('content')) >= Date.parse(BAN_LU_DECISION_MODIFIED));
   const posts = load(await fs.readFile('post-sitemap.xml', 'utf8'), { xml: true });
   assert.equal(posts('lastmod').toArray().filter(n => posts(n).text() === BAN_LU_DECISION_MODIFIED).length, 2);
 });

@@ -47,7 +47,7 @@ test('current tourism title is corrected without pretending a forecast or admiss
 test('home retains this batch choices and only these two posts share its sitemap date', async () => {
   const home = await read('index.html');
   assert.equal(home('#ss-home-regional-decisions').length, 1);
-  assert.equal(home('#ss-home-regional-decisions a').length, 6);
+  assert.equal(home('#ss-home-regional-decisions a').length, 8);
   for (const article of ASIA_DECISIONS) assert.equal(home(`#ss-home-${article.id}-decision a`).length, 1);
   const posts = load(await fs.readFile('post-sitemap.xml', 'utf8'), { xml: true });
   assert.equal(posts('lastmod').toArray().filter(n => posts(n).text() === ASIA_DECISION_MODIFIED).length, 2);
