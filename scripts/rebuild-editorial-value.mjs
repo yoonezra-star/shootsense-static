@@ -280,5 +280,7 @@ const { finalizeBanpongLushanDecisions } = await import('./finalize-banpong-lush
 await finalizeBanpongLushanDecisions();
 const { finalizeSafiMleihaDecisions } = await import('./finalize-safi-mleiha-decisions.mjs');
 await finalizeSafiMleihaDecisions();
+const { finalizeRegionalSourceFollowup } = await import('./finalize-regional-source-followup.mjs');
+await finalizeRegionalSourceFollowup();
 const { finalizeRegionalDiscovery } = await import('./finalize-regional-discovery.mjs');
 await finalizeRegionalDiscovery();

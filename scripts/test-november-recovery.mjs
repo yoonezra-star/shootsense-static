@@ -15,6 +15,7 @@ import { ASIA_DECISION_MODIFIED } from './tuyhoa-kodai-decisions-content.mjs';
 import { TUYHOA_KODAI_GUIDES, TUYHOA_KODAI_MODIFIED } from './tuyhoa-kodai-content.mjs';
 import { SAFI_MLEIHA_GUIDES, SAFI_MLEIHA_MODIFIED } from './safi-mleiha-content.mjs';
 import { SM_DECISION_MODIFIED } from './safi-mleiha-decisions-content.mjs';
+import { sourceFollowupReviewDate } from './finalize-regional-source-followup.mjs';
 
 const read = async relative => load(await fs.readFile(relative, 'utf8'));
 
@@ -126,7 +127,7 @@ test('partial rechecks remain scoped and do not claim whole-article new verifica
     if (revised) {
       assert.equal($('#ss-november-recheck').length, 0);
       assert.equal($('.ss-source-review').length, 1);
-      assert.equal($('meta[property="article:modified_time"]').attr('content'), REGIONAL_GUIDES.some(g => g.slug === check.slug) ? REGIONAL_DECISION_MODIFIED : TUYHOA_KODAI_GUIDES.some(g => g.slug === check.slug) ? ASIA_DECISION_MODIFIED : revised[1]);
+      assert.equal($('meta[property="article:modified_time"]').attr('content'), sourceFollowupReviewDate(check.slug, REGIONAL_GUIDES.some(g => g.slug === check.slug) ? REGIONAL_DECISION_MODIFIED : TUYHOA_KODAI_GUIDES.some(g => g.slug === check.slug) ? ASIA_DECISION_MODIFIED : revised[1]));
       assert.ok($('.ss-source-review a').toArray().some(node => $(node).attr('href') === check.href));
       continue;
     }

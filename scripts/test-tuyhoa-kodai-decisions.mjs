@@ -7,22 +7,23 @@ import { load } from 'cheerio';
 import { ASIA_DECISIONS, finalizeTuyhoaKodaiDecisions } from './finalize-tuyhoa-kodai-decisions.mjs';
 import { ASIA_DECISION_MODIFIED } from './tuyhoa-kodai-decisions-content.mjs';
 import { REGIONAL_DECISIONS } from './finalize-regional-decisions.mjs';
+import { sourceFollowupReviewDate } from './finalize-regional-source-followup.mjs';
 const read = async file => load(await fs.readFile(file, 'utf8'));
 
 for (const [i, article] of ASIA_DECISIONS.entries()) {
   test(`${article.id}: outcome-first rewrite preserves publication and complete static decision aids`, async () => {
     const p = await read(article.slug + '/index.html');
     const text = p('.ss-post-body').text().replace(/\s+/g, ' ').trim();
-    assert.ok(text.length < [4407, 4426][i] * .6);
+    assert.ok(text.length < [4407, 4426][i] * .8);
     assert.equal(p('.ss-post-body>.ss-place-answer').length, 1);
-    assert.equal(p('.ss-place-table').length, 2);
+    assert.equal(p('.ss-place-table').length, article.id === 'kodai' ? 3 : 2);
     assert.equal(p('.ss-place-route>li').length, 4);
     assert.equal(p('.ss-post-body form, .ss-post-body iframe').length, 0);
     assert.equal(p('link#ss-regional-decisions-style').length, 1);
     assert.equal(decodeURI(p('link[rel=canonical]').attr('href')), 'https://shootsense.com/' + article.slug + '/');
     assert.ok(!p('meta[name=robots]').attr('content').includes('noindex'));
     for (const node of JSON.parse(p('script.rank-math-schema').text())['@graph'].filter(n => n.dateModified)) {
-      assert.equal(node.dateModified, ASIA_DECISION_MODIFIED);
+      assert.equal(node.dateModified, sourceFollowupReviewDate(article.slug, ASIA_DECISION_MODIFIED));
       assert.equal(node.datePublished, ['2026-03-29T10:04:00+09:00', '2026-03-26T09:51:00+09:00'][i]);
     }
     const sheet = await fs.readFile('assets/' + article.sheet, 'utf8');
@@ -44,13 +45,13 @@ test('current tourism title is corrected without pretending a forecast or admiss
   assert.match(kod('.ss-post-body').text(), /데이터 열람과 현장 방문권은 다릅니다/);
 });
 
-test('home retains this batch choices and only these two posts share its sitemap date', async () => {
+test('home retains this batch choices while the unchanged post keeps its earlier review date', async () => {
   const home = await read('index.html');
   assert.equal(home('#ss-home-regional-decisions').length, 1);
   assert.equal(home('#ss-home-regional-decisions a').length, 8);
   for (const article of ASIA_DECISIONS) assert.equal(home(`#ss-home-${article.id}-decision a`).length, 1);
   const posts = load(await fs.readFile('post-sitemap.xml', 'utf8'), { xml: true });
-  assert.equal(posts('lastmod').toArray().filter(n => posts(n).text() === ASIA_DECISION_MODIFIED).length, 2);
+  assert.equal(posts('lastmod').toArray().filter(n => posts(n).text() === ASIA_DECISION_MODIFIED).length, 1);
 });
 
 test('new finalizer is idempotent including worksheets and does not modify the earlier regional articles', async () => {

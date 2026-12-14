@@ -1,7 +1,8 @@
 import { table, route } from './regional-decisions-content.mjs';
+import { KODAI_ROAD_NOTICE_URL, KODAI_ROAD_PDF_URL } from './regional-source-followup.mjs';
 export const ASIA_DECISION_MODIFIED = '2026-12-14T00:35:00+09:00';
 export const TUYHOA_DECISION_SUMMARY = '관광청의 현재 Phu Yen 제목과 닥락성 해안 설명을 맞추고, 투이호아 공항·역에서 시작하는 픽업을 구분합니다. 도심 체류와 해안 왕복을 견적 범위·귀환 조건으로 비교합니다.';
-export const KODAI_DECISION_SUMMARY = '태양관측소 전시와 야간 관측을 구분하고 IIA의 15일 전 신청·일요일 시간·체류 상한을 예약 순서에 적용합니다. 산 아래 도착·숙소·방문 회신·도로 조건은 따로 대조합니다.';
+export const KODAI_DECISION_SUMMARY = '관측소 신청·방문 회신과 산 위 이동을 연결합니다. 2026-12-01 시행 지정 도로의 12m 초과 차량 제한을 e-pass·방문 승인과 구분하고 차량 제원을 확인할 항목을 정리합니다.';
 export const TUYHOA_DECISION_SOURCES = [
   ['국가관광청 Phu Yen 소개', 'https://vietnam.travel/place-to-go/south-central-coast-central-highlands/phu-yen/', '원문과 직접 HTTP 200 확인. 현재 제목은 Phu Yen, 본문은 닥락성의 푸옌 해안으로 설명.'],
   ['닥락성 2025-07-01 통합 발표', 'https://daklak.gov.vn/web/english/-/announcement-of-resolutions-and-decisions-on-the-reorganization-of-administrative-units-in-dak-lak-province-new-', '원문 열람. 개별 숙소 주소를 행정구역별로 변환·인증한 것은 아님.'],
@@ -13,7 +14,9 @@ export const KODAI_DECISION_SOURCES = [
   ['IIA 관측소 방문 안내', 'https://www.iiap.res.in/outreach/visit-us/visiting-kso/', '원문 열람. 원문 갱신 2024-11-20. 신청 링크는 열지 못했고 제출·승인 시험 없음.'],
   ['딘디굴 지구 관광 소개', 'https://dindigul.nic.in/tourist-place/kodaikanal/', '원문 열람. 하단 갱신 2018-07-03. 접근 지점과 오래된 관광 시간표를 구분.'],
   ['타밀나두 e-pass 포털', 'https://tnepass.tn.gov.in/', '원문 조회 실패. 현재 쿼터·면제·요금·발급 여부를 확인하지 않음.'],
-  ['KSO 태양 관측자료 아카이브', 'https://kso.iiap.res.in/new', '원문 열람. 온라인 연구 자료와 현장 방문·망원경 체험은 다른 서비스.']
+  ['KSO 태양 관측자료 아카이브', 'https://kso.iiap.res.in/new', '원문 열람. 온라인 연구 자료와 현장 방문·망원경 체험은 다른 서비스.'],
+  ['딘디굴 지구 차량 길이 제한 공지', KODAI_ROAD_NOTICE_URL, '영문 원문 열람. 게시 2026-11-04, 시행 2026-12-01. 지정 도로의 12m 초과 여객·화물 차량 제한이며 모든 차량의 통행 금지 아님.'],
+  ['차량 제한 첨부 PDF', KODAI_ROAD_PDF_URL, '정부 공지에서 연결된 1쪽 파일을 확보·화면 대조. 적용 도로 목록 확인. 특정 차량의 제원·적용·실제 진입 허가는 확인하지 않음.']
 ];
 export const TUYHOA_DECISION_BODY = `<p class="ss-place-answer"><strong>‘Dak Lak’이라는 성 이름만 보고 숙소를 고르지 말고, 해안 투이호아의 실제 건물과 도착 시설을 먼저 맞추세요.</strong> 공항 픽업과 역 픽업은 같은 상품이 아니며, 도심 체류와 광역 해안 방문도 하나의 도보 코스가 아닙니다.</p><p>2026-12-14 공개 자료 대조입니다. 현장 방문·숙박·교통 이용 후기가 아니며 실시간 운항·기상·차량 견적은 조회하지 않았습니다.</p>
 <h2 id="tuyhoa-name-address">현재 관광청 제목은 Phu Yen, 본문은 닥락성 해안입니다</h2>
@@ -56,6 +59,13 @@ ${table('같은 관측소 이름으로 혼동하기 쉬운 방문 목적', ['목
 <p><a href="${KODAI_DECISION_SOURCES[1][1]}">딘디굴 지구 정부의 관광 소개</a>는 Madurai 공항, Dindigul·Kodai Road 철도와 Vathalakundu 도로 접근을 적습니다. 표에 적힌 정확한 시설부터 정하고 다음 네 구간을 연결하세요. 현재 버스 시각·산악 도로 소요시간을 고정값으로 제시하지 않습니다.</p>
 ${route([['산 아래 도착 시설', 'Madurai 공항 / 표의 정확한 역'], ['산악 도로 연결', '만남 지점·차량·지연 대기'], ['산 위 숙소 입구', '터미널 하차와 입구 하차 구분'], ['관측소 집결과 귀환', '숙소에서 집결·이후 이동은 별도']])}
 <p>관광 소개의 하단 갱신은 2018-07-03입니다. 계절별·금요일 공개 시간과 가끔 가능한 야간 관측 설명을 현재 방문 승인으로 복사하지 않습니다. 공개 방문 조건은 IIA 안내와 본인 회신을 우선 대조합니다.</p>
+<p><a href="${KODAI_DECISION_SOURCES[4][1]}">딘디굴 지구의 2026-11-04 공지</a>는 <strong>2026-12-01부터 지정 진입 도로에서 길이 12m를 초과하는 여객·화물 차량을 제한</strong>합니다. 연결된 <a href="${KODAI_DECISION_SOURCES[5][1]}">첨부 PDF</a>의 도로 목록에는 Palani 경유·Adukkam 경유 등 서로 다른 접근로가 들어 있습니다. 모든 차량·모든 도로의 일괄 금지로 옮기지 않습니다.</p>
+${table('차량 예약에서 새로 대조할 항목', ['확인할 것', '운영자에게 받을 내용', '이것만으로 확정하지 않을 것'], [
+  ['차량 제원', '실제로 배정할 차종과 길이', 'Volvo라는 브랜드명만으로 허용·금지 판단'],
+  ['실제 접근 도로', '공지의 지정 도로에 해당하는지', '지정 도로를 벗어난 우회로가 안전·허용된다는 가정'],
+  ['여행일 적용', '현재 공지·변경 사항과 운행 가능 답변', '12m 이하·관측소 회신·숙소 예약만으로 진입 허가 판단']
+])}
+<p>기준은 <strong>12m 초과</strong>이지 좌석 수·무게가 아닙니다. 12m 이하라는 정보만으로 다른 도로 조건까지 충족했다고 판단하지 않습니다. 이는 차량·도로를 구분하는 확인 기준이며 이 사이트가 법적 적용이나 통행 허가를 대신 확정하지 않습니다.</p>
 <h2 id="kodai-booking-dependency">예약 순서는 관측소가 필수인지에 따라 달라집니다</h2>
 ${table('방문 목적과 예약 상태에 따른 선택', ['현재 상태', '진행할 일', '보류할 결제·가정'], [
   ['관측소만을 위해 방문, 회신 없음', '개인 방문 경로와 날짜·인원·시간 문의', '이 방문 하나를 이유로 한 취소 불가 숙소·교통'],

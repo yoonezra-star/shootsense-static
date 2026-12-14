@@ -8,7 +8,7 @@ import { BAN_LU_DECISIONS } from './finalize-banpong-lushan-decisions.mjs';
 import { SM_DECISIONS } from './finalize-safi-mleiha-decisions.mjs';
 import { REGION_LABELS } from './build-guide-hub.mjs';
 import { escapeHtml, writeFileUtf8 } from './lib/static-site-utils.mjs';
-export const REGIONAL_DISCOVERY_MODIFIED = '2026-12-14T17:23:00+09:00';
+export const REGIONAL_DISCOVERY_MODIFIED = '2026-12-14T18:12:33+09:00';
 export const REGIONAL_DISCOVERY_ARTICLES = [...REGIONAL_DECISIONS, ...ASIA_DECISIONS, ...BAN_LU_DECISIONS, ...SM_DECISIONS];
 export function regionalDirectoryUrl(region, id) {
   if (region && !REGION_LABELS[region]) throw new Error('Unknown regional directory scope');

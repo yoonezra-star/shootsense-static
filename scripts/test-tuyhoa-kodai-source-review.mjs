@@ -5,6 +5,7 @@ import { load } from 'cheerio';
 import { TUYHOA_KODAI_GUIDES, TUYHOA_KODAI_MODIFIED, TUYHOA_SLUG, KODAI_SLUG } from './tuyhoa-kodai-content.mjs';
 import { ASIA_DECISIONS } from './finalize-tuyhoa-kodai-decisions.mjs';
 import { ASIA_DECISION_MODIFIED } from './tuyhoa-kodai-decisions-content.mjs';
+import { sourceFollowupReviewDate } from './finalize-regional-source-followup.mjs';
 import { REGIONAL_GUIDES, REGIONAL_MODIFIED } from './regional-access-content.mjs';
 const read = async file => load(await fs.readFile(file, 'utf8'));
 
@@ -14,7 +15,7 @@ test('both guides expose current scoped references with one TOC and no supersede
     const page = await read(`${review.slug}/index.html`);
     const panel = page(`#ss-${review.id}-source-review`);
     const sources = review.sources.map(([, href]) => href);
-    assert.equal(new Set(sources).size, review.id === 'tuyhoa' ? 5 : 4);
+    assert.equal(new Set(sources).size, review.id === 'tuyhoa' ? 5 : 6);
     assert.equal(panel.length, 1);
     assert.equal(panel.find('a').length, sources.length);
     assert.equal(panel.find('details[open]').length, 0);
@@ -22,7 +23,7 @@ test('both guides expose current scoped references with one TOC and no supersede
     assert.equal(page('#ss-november-recheck').length, 0);
     assert.equal(page('.ss-toc').length, 1);
     assert.equal(page('.ss-post-body h2').length, 4);
-    assert.equal(page('meta[property="article:modified_time"]').attr('content'), ASIA_DECISION_MODIFIED);
+    assert.equal(page('meta[property="article:modified_time"]').attr('content'), sourceFollowupReviewDate(review.slug, ASIA_DECISION_MODIFIED));
   }
 });
 
@@ -75,7 +76,7 @@ test('updated worksheets and sitemaps agree while earlier regional revisions rem
   assert.ok(graph.filter(node => node.dateModified).every(node => node.dateModified === homeModified));
   const posts = load(await fs.readFile('post-sitemap.xml', 'utf8'), { xml: true });
   assert.equal(posts('url').length, 18);
-  for (const guide of TUYHOA_KODAI_GUIDES) assert.equal(posts('url').filter((_, node) => posts(node).find('loc').text() === `https://shootsense.com/${guide.slug}/`).find('lastmod').text(), ASIA_DECISION_MODIFIED);
+  for (const guide of TUYHOA_KODAI_GUIDES) assert.equal(posts('url').filter((_, node) => posts(node).find('loc').text() === `https://shootsense.com/${guide.slug}/`).find('lastmod').text(), sourceFollowupReviewDate(guide.slug, ASIA_DECISION_MODIFIED));
   const pages = load(await fs.readFile('page-sitemap.xml', 'utf8'), { xml: true });
   assert.equal(pages('url').filter((_, node) => pages(node).find('loc').text() === 'https://shootsense.com/').find('lastmod').text(), homeModified);
   for (const guide of REGIONAL_GUIDES) assert.ok(Date.parse((await read(`${guide.slug}/index.html`))('meta[property="article:modified_time"]').attr('content')) >= Date.parse(REGIONAL_MODIFIED));

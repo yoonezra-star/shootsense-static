@@ -1,12 +1,14 @@
 import { table, route } from './regional-decisions-content.mjs';
 import { UAE_CAUTION, UAE_SAFETY_URL, UAE_ALERT_URL } from './safi-mleiha-content.mjs';
+import { SAFI_RAIL_PDF_URL, SAFI_PUBLISHED_TRAINS } from './regional-source-followup.mjs';
 export const SM_DECISION_MODIFIED = '2026-12-14T12:52:00+09:00';
 export const SAFI_DECISION_SOURCES = [
   ['FNM 국립 도자기 박물관', 'https://www.fnm.ma/museums/29', '소개 원문 열람과 직접 HTTP 200 본문 대조. 주소·10:00~18:00·화요일 휴관·성인 20 DH 확인. 특별 휴관·최종 입장·발권은 확인하지 않음.'],
   ['모로코 관광청 사피 소개', 'https://www.visitmorocco.com/en/travel/safi', '원문 열람. 도자기 지구·메디나·Kechla 소개와 박물관의 실제 주소를 구분. 현재 공방 출입·작업·촬영을 확인한 자료 아님.'],
-  ['ONCF 여행자 안내', 'https://www.oncf.ma/fr/Voyageurs', '이번 원문 조회 실패. 운휴로 판정하지 않으며 현재 열차 행·환승·적용 PDF를 확보하지 못함.'],
-  ['ONCF 공식 판매 경로', 'https://voyages.oncf.ma/', '이번 원문 조회 실패. 방문일 왕복 좌석·운임·결제·역 짐 보관을 확인하지 못함.'],
-  ['외교부 해외안전여행', 'https://www.0404.go.kr/main/mainPage', '방문 시점 안전정보 확인 경로. 모로코 특정 해안의 입수·서핑 가능성을 이번 글에서 판정하지 않음.']
+  ['ONCF 여행자 안내', 'https://www.oncf.ma/fr/Voyageurs', '이 안내 원문은 여전히 조회 실패. 별도 공식 게시 PDF를 브라우저로 확보한 것과 구분.'],
+  ['ONCF Voyages 공식 판매 경로', 'https://www.oncf-voyages.ma/', '일반 브라우저에서 홈페이지 HTTP 200·제목 확인. 방문일 좌석·운임·결제·짐 보관 조회는 하지 않음. 종전 voyages.oncf.ma 경로의 실패와 구분.'],
+  ['외교부 해외안전여행', 'https://www.0404.go.kr/main/mainPage', '방문 시점 안전정보 확인 경로. 모로코 특정 해안의 입수·서핑 가능성을 이번 글에서 판정하지 않음.'],
+  ['ONCF Casa–Safi 2026-09-14 적용 게시 PDF', SAFI_RAIL_PDF_URL, '일반 브라우저로 파일 확보·1쪽 화면 대조. ONCF Info Travaux 표이며 새 적용 공지·방문일 운행은 미확인. 하단 소제목과 역 열의 방향 불일치를 구분.']
 ];
 export const MLEIHA_DECISION_SOURCES = [
   ['외교부 UAE 국가정보', UAE_SAFETY_URL, '원문 열람. 2026-12-14 확인 시 전 지역 출국권고 표시. 시설 운영과 안전 판단은 별도.'],
@@ -38,7 +40,10 @@ ${table('게시 조건을 여행 날짜와 목적에 적용하기', ['조건', '
 <p>위 날짜는 게시 휴관일을 적용한 편집 사례이지 개별 방문 승인이 아닙니다. 폐관 18:00을 최종 입장 18:00으로 바꾸지 않습니다. 박물관 앞 도착·입장 대기·관람 뒤 역 복귀는 서로 다른 시간입니다.</p>
 <h2 id="safi-rail-evidence">열차표·입장·포장 완료는 서로 다른 시계를 가집니다</h2>
 ${route([['사피 실제 도착', '정확한 역·현지 날짜·짐 상태'], ['박물관 또는 공방 입구', '이동·대기와 입장·방문 허락'], ['구매품 수령을 넣을 때', '포장 완료·수령 장소·다음 짐 조건'], ['귀환편 탑승', '역 복귀와 탑승 준비 이후 출발']])}
-<p><a href="${SAFI_DECISION_SOURCES[2][1]}">ONCF 여행자 안내</a>와 <a href="${SAFI_DECISION_SOURCES[3][1]}">판매 경로</a>는 이번 원문 조회에 실패했습니다. 왕복 열차·환승·운임·PDF 적용일·짐 보관을 확인하지 못했습니다. 조회 실패를 운휴로 해석하거나 예전 파일의 시각을 현재 판매편으로 옮기지 않습니다.</p>
+<p><a href="${SAFI_DECISION_SOURCES[5][1]}">ONCF의 Casa–Safi PDF</a>를 브라우저로 내려받아 화면을 대조했습니다. 제목은 <strong>2026-09-14부터 적용</strong>, 표지는 ONCF Info Travaux입니다. 공사 관련 게시표이지 방문일 판매 결과나 계속 같은 시각으로 운행한다는 보증이 아닙니다.</p>
+${table('게시 PDF의 직통·구간 행을 박물관 방문과 비교하기 — 현지 시각', ['열차 번호', 'PDF의 역·시각', '방문 선택에서 남는 조건'], SAFI_PUBLISHED_TRAINS)}
+<p>하단 표의 소제목은 Casa Voyageurs행이라고 적혔지만 열은 Casa Vgs→…→Safi 순서입니다. 방향을 소제목만으로 옮기지 않고 실제 역 열과 행을 대조했습니다. 701의 사피 14:12 도착과 704의 사피 15:00 출발 간격은 <strong>48분</strong>이나 관람시간이 아닙니다. 704의 Benguerir·Casa 칸은 공란이므로 이를 Casa 귀환 확정편으로 연결하지도 않습니다.</p>
+<p>이 게시표의 705·700 직통 조합만으로는 도착일 저녁이나 다음 날 아침 박물관 관람이 맞지 않습니다. 낮 도착 연결편·다른 귀환·관람일 변경을 먼저 비교하세요. <a href="${SAFI_DECISION_SOURCES[2][1]}">ONCF 여행자 안내</a> 원문은 여전히 열지 못했으나 <a href="${SAFI_DECISION_SOURCES[3][1]}">공식 판매 홈페이지</a>는 브라우저에서 열렸습니다. 날짜별 좌석·환승·운임·짐 보관·결제는 확인하지 않았습니다.</p>
 <p id="safi-short-stay-example">체류 창은 <strong>귀환 출발 − 사피 도착 − 왕복 이동 − 대기 − 탑승 준비 − 추가 수령</strong>으로 나눠 봅니다. 각 값은 실제 도착편·공방 회신으로 채워야 하며 미확인값을 0분으로 두지 않습니다. 결과가 음수면 관광 시간이 아니라 연결 조건이 맞지 않는 상태입니다. 임의 열차 시각이나 택시 소요를 실제 일정처럼 제시하지 않았습니다.</p>
 <h2 id="safi-buying-and-baggage">구매 뒤에는 포장·수령·발송을 따로 기록합니다</h2>
 <p>같은 물건도 매장 결제, 포장 완료, 직접 수령, 운송사 인계는 서로 다른 상태입니다. 귀환 전에 찾을 계획이면 판매자에게 물건 식별·수령 지점·준비 시각·지연 때 처리 방법을 받습니다. 포장 후 크기·무게와 다음 교통편의 짐 조건도 맞추세요. ‘배송 가능’이라는 말만으로 추적·파손 처리·통관이 끝났다고 쓰지 않습니다.</p>

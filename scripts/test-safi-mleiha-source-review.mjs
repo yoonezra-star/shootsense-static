@@ -7,6 +7,7 @@ import { load } from 'cheerio';
 import { SAFI_SLUG, MLEIHA_SLUG, SAFI_MLEIHA_GUIDES, SAFI_MLEIHA_MODIFIED, UAE_CAUTION, UAE_SAFETY_URL, UAE_ALERT_URL } from './safi-mleiha-content.mjs';
 import { SM_DECISIONS } from './finalize-safi-mleiha-decisions.mjs';
 import { SM_DECISION_MODIFIED } from './safi-mleiha-decisions-content.mjs';
+import { sourceFollowupReviewDate } from './finalize-regional-source-followup.mjs';
 import { BANPONG_LUSHAN_GUIDES, BANPONG_LUSHAN_MODIFIED } from './banpong-lushan-content.mjs';
 import { BAN_LU_DECISION_MODIFIED } from './banpong-lushan-decisions-content.mjs';
 import { syncEditorialReferences } from './lib/editorial-references.mjs';
@@ -41,20 +42,20 @@ test('category warning refresh replaces stale text, URL, position or duplicates 
 
 test('current references distinguish direct reads, inaccessible rail and untested transactions', async () => {
   const all = SM_DECISIONS.flatMap(review => review.sources.map(([, href]) => href));
-  assert.equal(all.length, 12); assert.equal(new Set(all).size, 11);
+  assert.equal(all.length, 13); assert.equal(new Set(all).size, 12);
   for (const review of SM_DECISIONS) {
     const page = await read(`${review.slug}/index.html`);
     const panel = page(`#ss-${review.id}-source-review`);
     const sources = review.sources.map(([, href]) => href);
     assert.equal(panel.length, 1);
-    assert.equal(panel.find('a').length, review.id === 'safi' ? 5 : 7);
+    assert.equal(panel.find('a').length, review.id === 'safi' ? 6 : 7);
     assert.equal(panel.find('details[open]').length, 0);
     assert.deepEqual(new Set(page('.ss-post-body a[href^="https:"]').toArray().map(node => page(node).attr('href'))), new Set(sources));
     assert.equal(page('#ss-november-recheck').length, 0);
     assert.equal(page('.ss-toc').length, 1);
     assert.equal(page('.ss-post-body h2').length, 4);
   }
-  assert.match((await read(`${SAFI_SLUG}/index.html`))('#ss-safi-source-review').text(), /이번 원문 조회 실패/);
+  assert.match((await read(`${SAFI_SLUG}/index.html`))('#ss-safi-source-review').text(), /이 안내 원문은 여전히 조회 실패/);
   assert.match((await read(`${MLEIHA_SLUG}/index.html`))('#ss-mleiha-source-review').text(), /시간·요금을 포함한 원문 열람/);
 });
 
@@ -64,7 +65,7 @@ test('Safi collection consumes the real-input visit window without manufacturing
   assert.match(body, /결과가 음수면 관광 시간이 아니라 연결 조건이 맞지 않는 상태/);
   assert.match(body, /임의 열차 시각이나 택시 소요를 실제 일정처럼 제시하지 않았습니다/);
   assert.match(body, /특별 휴관·최종 입장 시각은 별도로 확인하지 못했습니다/);
-  assert.match(body, /판매 경로는 이번 원문 조회에 실패했습니다/);
+  assert.match(body, /날짜별 좌석·환승·운임·짐 보관·결제는 확인하지 않았습니다/);
 });
 
 test('Mleiha keeps the warning ahead of source details and distinguishes verification from issuance dates', async () => {
@@ -110,8 +111,8 @@ test('current warning, worksheets, metadata and sitemaps agree without redating 
   assert.equal(posts('url').length, 18);
   for (const guide of SAFI_MLEIHA_GUIDES) {
     const page = await read(`${guide.slug}/index.html`);
-    assert.equal(page('meta[property="article:modified_time"]').attr('content'), SM_DECISION_MODIFIED);
-    assert.equal(posts('url').filter((_, node) => posts(node).find('loc').text() === `https://shootsense.com/${guide.slug}/`).find('lastmod').text(), SM_DECISION_MODIFIED);
+    assert.equal(page('meta[property="article:modified_time"]').attr('content'), sourceFollowupReviewDate(guide.slug, SM_DECISION_MODIFIED));
+    assert.equal(posts('url').filter((_, node) => posts(node).find('loc').text() === `https://shootsense.com/${guide.slug}/`).find('lastmod').text(), sourceFollowupReviewDate(guide.slug, SM_DECISION_MODIFIED));
   }
   const pages = load(await fs.readFile('page-sitemap.xml', 'utf8'), { xml: true });
   assert.equal(pages('url').filter((_, node) => pages(node).find('loc').text() === 'https://shootsense.com/').find('lastmod').text(), homeModified);

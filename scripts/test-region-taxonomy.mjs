@@ -9,6 +9,7 @@ import { CATEGORY_MAP } from './lib/site-config.mjs';
 import { normalizeRegionIdentity, REGION_TAXONOMY_MODIFIED } from './sync-region-taxonomy.mjs';
 import { SAFI_SLUG, MLEIHA_SLUG, SAFI_MLEIHA_MODIFIED, UAE_CAUTION } from './safi-mleiha-content.mjs';
 import { SM_DECISION_MODIFIED } from './safi-mleiha-decisions-content.mjs';
+import { sourceFollowupReviewDate } from './finalize-regional-source-followup.mjs';
 import { EVIDENCE_MODIFIED } from '../assets/tokyo-stay-evidence.js';
 const read = async file => load(await fs.readFile(file, 'utf8'));
 const records = entries => entries.map(entry => ({ ...entry, text: `${entry.title} ${entry.summary} ${entry.keywords}` }));
@@ -112,7 +113,7 @@ test('home and directory dates advance but source review and privacy dates remai
   assert.ok(Date.parse(home('meta[property="og:updated_time"]').attr('content')) >= Date.parse(REGION_TAXONOMY_MODIFIED));
   for (const slug of [SAFI_SLUG, MLEIHA_SLUG]) {
     const page = await read(`${slug}/index.html`);
-    assert.equal(page('meta[property="article:modified_time"]').attr('content'), SM_DECISION_MODIFIED);
+    assert.equal(page('meta[property="article:modified_time"]').attr('content'), sourceFollowupReviewDate(slug, SM_DECISION_MODIFIED));
     assert.equal(page('meta[property="article:section"]').attr('content'), '중동·북아프리카');
   }
   const privacy = await read('privacy-policy/index.html');

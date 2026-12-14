@@ -10,13 +10,14 @@ import { UAE_CAUTION, UAE_SAFETY_URL } from './safi-mleiha-content.mjs';
 import { REGIONAL_DECISIONS } from './finalize-regional-decisions.mjs';
 import { ASIA_DECISIONS } from './finalize-tuyhoa-kodai-decisions.mjs';
 import { BAN_LU_DECISIONS } from './finalize-banpong-lushan-decisions.mjs';
+import { sourceFollowupReviewDate } from './finalize-regional-source-followup.mjs';
 const read = async f => load(await fs.readFile(f, 'utf8'));
 for (const [i, a] of SM_DECISIONS.entries()) {
   test(`${a.id}: focused static aids preserve URL, publication and honest source snapshots`, async () => {
     const p = await read(a.slug + '/index.html');
     assert.ok(p('.ss-post-body').text().replace(/\s+/g, ' ').trim().length < [3726, 4648][i] * .8);
     assert.equal(p('.ss-place-answer').length, 1);
-    assert.equal(p('.ss-place-table').length, 2);
+    assert.equal(p('.ss-place-table').length, a.id === 'safi' ? 3 : 2);
     assert.equal(p('.ss-place-route>li').length, 4);
     assert.equal(p('h1').length, 1); assert.equal(p('.ss-toc').length, 1);
     assert.equal(p('.ss-post-body form, .ss-post-body iframe').length, 0);
@@ -24,7 +25,7 @@ for (const [i, a] of SM_DECISIONS.entries()) {
     assert.ok(!p('meta[name=robots]').attr('content').includes('noindex'));
     assert.equal(decodeURI(p('link[rel=canonical]').attr('href')), 'https://shootsense.com/' + a.slug + '/');
     for (const n of JSON.parse(p('script.rank-math-schema').text())['@graph'].filter(n => n.dateModified)) {
-      assert.equal(n.dateModified, SM_DECISION_MODIFIED);
+      assert.equal(n.dateModified, sourceFollowupReviewDate(a.slug, SM_DECISION_MODIFIED));
       assert.equal(n.datePublished, ['2026-04-20T00:34:44+09:00', '2026-04-23T00:48:27+09:00'][i]);
     }
     const sheet = await fs.readFile('assets/' + a.sheet, 'utf8');
@@ -57,7 +58,7 @@ test('Mleiha warning precedes evidence and newly readable sites do not imply boo
   assert.match(body, /취소 확정도 환급 입금 완료와 다르고/);
   assert.match(body, /바우처 제안은 현금 반환과 다릅니다/);
 });
-test('home and regional category expose caution, with only this pair at the latest post date', async () => {
+test('home and category preserve caution while Mleiha retains its independent review date', async () => {
   const home = await read('index.html');
   assert.equal(home('#ss-home-regional-decisions a').length, 8);
   assert.match(home('#ss-home-mleiha-decision').text(), /UAE 전 지역 출국권고.*취소·연기/);
@@ -69,7 +70,7 @@ test('home and regional category expose caution, with only this pair at the late
   for (const f of ['index.html', 'guides/index.html']) assert.ok(Date.parse((await read(f))('meta[property="og:updated_time"]').attr('content')) >= Date.parse(SM_DECISION_MODIFIED));
   assert.equal(cat('meta[property="og:updated_time"]').attr('content'), SM_DECISION_MODIFIED);
   const posts = load(await fs.readFile('post-sitemap.xml', 'utf8'), { xml: true });
-  assert.equal(posts('lastmod').toArray().filter(n => posts(n).text() === SM_DECISION_MODIFIED).length, 2);
+  assert.equal(posts('lastmod').toArray().filter(n => posts(n).text() === SM_DECISION_MODIFIED).length, 1);
   const pages = load(await fs.readFile('page-sitemap.xml', 'utf8'), { xml: true });
   assert.equal(pages('url').filter((_, n) => pages(n).find('loc').text() === 'https://shootsense.com/middle-east-travel/').find('lastmod').text(), SM_DECISION_MODIFIED);
 });

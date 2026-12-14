@@ -7,6 +7,7 @@ import { BAN_LU_DECISIONS } from './finalize-banpong-lushan-decisions.mjs';
 import { BAN_LU_DECISION_MODIFIED } from './banpong-lushan-decisions-content.mjs';
 import { TUYHOA_KODAI_GUIDES, TUYHOA_KODAI_MODIFIED } from './tuyhoa-kodai-content.mjs';
 import { ASIA_DECISION_MODIFIED } from './tuyhoa-kodai-decisions-content.mjs';
+import { sourceFollowupReviewDate } from './finalize-regional-source-followup.mjs';
 const read = async file => load(await fs.readFile(file, 'utf8'));
 
 test('both guides expose exact scoped references without duplicate TOC or invented verification', async () => {
@@ -80,5 +81,5 @@ test('worksheets, home and sitemaps match while preceding reviews retain their d
   for (const guide of BANPONG_LUSHAN_GUIDES) assert.equal(posts('url').filter((_, node) => posts(node).find('loc').text() === `https://shootsense.com/${guide.slug}/`).find('lastmod').text(), BAN_LU_DECISION_MODIFIED);
   const pages = load(await fs.readFile('page-sitemap.xml', 'utf8'), { xml: true });
   assert.equal(pages('url').filter((_, node) => pages(node).find('loc').text() === 'https://shootsense.com/').find('lastmod').text(), homeModified);
-  for (const guide of TUYHOA_KODAI_GUIDES) assert.equal((await read(`${guide.slug}/index.html`))('meta[property="article:modified_time"]').attr('content'), ASIA_DECISION_MODIFIED);
+  for (const guide of TUYHOA_KODAI_GUIDES) assert.equal((await read(`${guide.slug}/index.html`))('meta[property="article:modified_time"]').attr('content'), sourceFollowupReviewDate(guide.slug, ASIA_DECISION_MODIFIED));
 });

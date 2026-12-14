@@ -6,6 +6,7 @@ import { TUYHOA_KODAI_GUIDES, TUYHOA_KODAI_MODIFIED, TUYHOA_SLUG, KODAI_SLUG } f
 import { SAFI_MLEIHA_GUIDES, SAFI_MLEIHA_MODIFIED } from './safi-mleiha-content.mjs';
 import { ASIA_DECISION_MODIFIED } from './tuyhoa-kodai-decisions-content.mjs';
 import { SM_DECISION_MODIFIED } from './safi-mleiha-decisions-content.mjs';
+import { sourceFollowupReviewDate } from './finalize-regional-source-followup.mjs';
 
 for (const guide of TUYHOA_KODAI_GUIDES) {
   test(`${guide.slug}: four distinct sections, aligned title, source limits and private download`, async () => {
@@ -30,14 +31,14 @@ for (const guide of TUYHOA_KODAI_GUIDES) {
     assert.match(worksheet, /자료 검토: 2026-12-14/);
     assert.match(worksheet, /비공개/);
     assert.ok(!worksheet.includes('\ufffd'));
-    const allowed = new Set(['daklak.gov.vn', 'vietnam.travel', 'giavere.dsvn.vn', 'dsvn.vn', 'nchmf.gov.vn', 'dindigul.nic.in', 'www.iiap.res.in', 'kso.iiap.res.in', 'tnepass.tn.gov.in']);
+    const allowed = new Set(['daklak.gov.vn', 'vietnam.travel', 'giavere.dsvn.vn', 'dsvn.vn', 'nchmf.gov.vn', 'dindigul.nic.in', 'www.iiap.res.in', 'kso.iiap.res.in', 'tnepass.tn.gov.in', 'cdn.s3waas.gov.in']);
     const external = $('.ss-post-body a[href^="https:"]').toArray().map(node => new URL($(node).attr('href')));
     assert.ok(external.length >= 4);
     assert.ok(external.every(url => allowed.has(url.hostname)));
-    assert.equal($('meta[property="article:modified_time"]').attr('content'), ASIA_DECISION_MODIFIED);
+    assert.equal($('meta[property="article:modified_time"]').attr('content'), sourceFollowupReviewDate(guide.slug, ASIA_DECISION_MODIFIED));
     const schema = JSON.parse($('script.rank-math-schema').text());
     for (const node of schema['@graph'].filter(node => ['WebPage', 'BlogPosting'].includes(node['@type']))) {
-      assert.equal(node.dateModified, ASIA_DECISION_MODIFIED);
+      assert.equal(node.dateModified, sourceFollowupReviewDate(guide.slug, ASIA_DECISION_MODIFIED));
       assert.equal(node.description, guide.summary);
       assert.equal(node.name, guide.title);
       assert.ok(Date.parse(node.datePublished) < Date.parse(TUYHOA_KODAI_MODIFIED));
@@ -106,11 +107,11 @@ test('sitemaps change this batch while the previous batch retains its review dat
   for (const guide of TUYHOA_KODAI_GUIDES) {
     const item = xml('url').filter((_, node) => xml(node).find('loc').text() === `https://shootsense.com/${guide.slug}/`);
     assert.equal(item.length, 1);
-    assert.equal(item.find('lastmod').text(), ASIA_DECISION_MODIFIED);
+    assert.equal(item.find('lastmod').text(), sourceFollowupReviewDate(guide.slug, ASIA_DECISION_MODIFIED));
   }
   for (const guide of SAFI_MLEIHA_GUIDES) {
     const $ = load(await fs.readFile(`${guide.slug}/index.html`, 'utf8'));
-    assert.equal($('meta[property="article:modified_time"]').attr('content'), SM_DECISION_MODIFIED);
+    assert.equal($('meta[property="article:modified_time"]').attr('content'), sourceFollowupReviewDate(guide.slug, SM_DECISION_MODIFIED));
   }
   const home = load(await fs.readFile('index.html', 'utf8'));
   assert.ok(Date.parse(home('meta[property="og:updated_time"]').attr('content')) >= Date.parse(TUYHOA_KODAI_MODIFIED));

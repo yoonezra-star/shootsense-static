@@ -5,6 +5,7 @@ import { load } from 'cheerio';
 import { SAFI_MLEIHA_GUIDES, SAFI_MLEIHA_MODIFIED, SAFI_SLUG, MLEIHA_SLUG, MLEIHA_TITLE, UAE_SAFETY_URL } from './safi-mleiha-content.mjs';
 import { REGIONAL_GUIDES, REGIONAL_MODIFIED } from './regional-access-content.mjs';
 import { SM_DECISION_MODIFIED } from './safi-mleiha-decisions-content.mjs';
+import { sourceFollowupReviewDate } from './finalize-regional-source-followup.mjs';
 
 for (const guide of SAFI_MLEIHA_GUIDES) {
   test(`${guide.slug}: revised article, primary sources, single TOC and private worksheet`, async () => {
@@ -26,14 +27,14 @@ for (const guide of SAFI_MLEIHA_GUIDES) {
     assert.match(worksheet, /자료 검토: 2026-12-14/);
     assert.match(worksheet, /비공개/);
     assert.ok(!worksheet.includes('\ufffd'));
-    const domains = ['www.fnm.ma', 'www.visitmorocco.com', 'www.oncf.ma', 'voyages.oncf.ma', 'www.0404.go.kr', 'culturalmap.gov.ae', 'www.visitsharjah.com', 'www.mleihanationalpark.com', 'www.sharjahmuseums.ae'];
+    const domains = ['www.fnm.ma', 'www.visitmorocco.com', 'www.oncf.ma', 'www.oncf-voyages.ma', 'www.0404.go.kr', 'culturalmap.gov.ae', 'www.visitsharjah.com', 'www.mleihanationalpark.com', 'www.sharjahmuseums.ae'];
     const sources = $('.ss-post-body a[href^="https:"]').toArray().map(node => new URL($(node).attr('href')));
     assert.ok(sources.length >= 3);
     assert.ok(sources.every(url => domains.includes(url.hostname)));
-    assert.equal($('meta[property="article:modified_time"]').attr('content'), SM_DECISION_MODIFIED);
+    assert.equal($('meta[property="article:modified_time"]').attr('content'), sourceFollowupReviewDate(guide.slug, SM_DECISION_MODIFIED));
     const schema = JSON.parse($('script.rank-math-schema').text());
     for (const node of schema['@graph'].filter(node => ['WebPage', 'BlogPosting'].includes(node['@type']))) {
-      assert.equal(node.dateModified, SM_DECISION_MODIFIED);
+      assert.equal(node.dateModified, sourceFollowupReviewDate(guide.slug, SM_DECISION_MODIFIED));
       assert.equal(node.description, guide.summary);
       assert.ok(Date.parse(node.datePublished) < Date.parse(SAFI_MLEIHA_MODIFIED));
       if (guide.title) assert.equal(node.name, guide.title);
@@ -47,7 +48,8 @@ test('Safi separates museum conditions from verified transport and uses real inp
   assert.match(facts, /10:00~18:00, 화요일 휴관/);
   assert.match(facts, /20 DH/);
   assert.match($('.ss-post-body').text(), /Cité des arts/);
-  assert.match($('.ss-post-body').text(), /PDF 적용일·짐 보관을 확인하지 못했습니다/);
+  assert.match($('.ss-post-body').text(), /2026-09-14부터 적용/);
+  assert.match($('.ss-post-body').text(), /날짜별 좌석·환승·운임·짐 보관·결제는 확인하지 않았습니다/);
   assert.match($('#safi-short-stay-example').text(), /미확인값을 0분으로 두지 않습니다/);
   assert.doesNotMatch($('.ss-post-body').text(), /15:20|17:10|110 − 25/);
 });
@@ -85,7 +87,7 @@ test('new sitemap dates and title agree while the prior regional revision remain
   for (const guide of SAFI_MLEIHA_GUIDES) {
     const item = xml('url').filter((_, node) => xml(node).find('loc').text() === `https://shootsense.com/${guide.slug}/`);
     assert.equal(item.length, 1);
-    assert.equal(item.find('lastmod').text(), SM_DECISION_MODIFIED);
+    assert.equal(item.find('lastmod').text(), sourceFollowupReviewDate(guide.slug, SM_DECISION_MODIFIED));
   }
   for (const guide of REGIONAL_GUIDES) {
     const $ = load(await fs.readFile(`${guide.slug}/index.html`, 'utf8'));
