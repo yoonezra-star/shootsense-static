@@ -1,0 +1,8 @@
+.ss-regional-return{border-top:1px solid #cddbd2;border-bottom:1px solid #cddbd2;margin:28px 0;padding:12px 0}
+.ss-regional-return ul{display:flex;flex-wrap:wrap;gap:8px 24px;list-style:none;margin:0;padding:0}
+.ss-regional-return li{min-width:0;margin:0}
+.ss-regional-return a{display:inline-block;min-height:44px;padding:8px 0;line-height:1.75;text-underline-offset:3px;overflow-wrap:anywhere}
+.ss-directory-review{font-size:14px!important;color:#43574d}
+.ss-directory-review a{display:inline-block;padding:6px 0;line-height:1.8}
+#ss-home-regional-decisions .ss-region-list li{margin:0}
+.ss-regional-return a:focus-visible,.ss-directory-review a:focus-visible{outline:3px solid #a75e2d;outline-offset:3px}

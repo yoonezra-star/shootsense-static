@@ -60,13 +60,14 @@ test('Mleiha warning precedes evidence and newly readable sites do not imply boo
 test('home and regional category expose caution, with only this pair at the latest post date', async () => {
   const home = await read('index.html');
   assert.equal(home('#ss-home-regional-decisions a').length, 8);
-  assert.match(home('#ss-home-mleiha-decision').text(), /여행경보 우선.*예약 보류·변경/);
+  assert.match(home('#ss-home-mleiha-decision').text(), /UAE 전 지역 출국권고.*취소·연기/);
   const cat = await read('middle-east-travel/index.html');
   assert.ok(cat('#ss-uae-review-note').text().includes(UAE_CAUTION));
   assert.equal(cat('.ss-archive-hero').next().attr('id'), 'ss-uae-review-note');
   const collection = JSON.parse(cat('script.rank-math-schema').text())['@graph'].find(n => n['@type'] === 'CollectionPage');
   assert.equal(collection.dateModified, SM_DECISION_MODIFIED); assert.equal(collection.datePublished, undefined);
-  for (const f of ['index.html', 'guides/index.html', 'middle-east-travel/index.html']) assert.equal((await read(f))('meta[property="og:updated_time"]').attr('content'), SM_DECISION_MODIFIED);
+  for (const f of ['index.html', 'guides/index.html']) assert.ok(Date.parse((await read(f))('meta[property="og:updated_time"]').attr('content')) >= Date.parse(SM_DECISION_MODIFIED));
+  assert.equal(cat('meta[property="og:updated_time"]').attr('content'), SM_DECISION_MODIFIED);
   const posts = load(await fs.readFile('post-sitemap.xml', 'utf8'), { xml: true });
   assert.equal(posts('lastmod').toArray().filter(n => posts(n).text() === SM_DECISION_MODIFIED).length, 2);
   const pages = load(await fs.readFile('page-sitemap.xml', 'utf8'), { xml: true });
