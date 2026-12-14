@@ -55,7 +55,7 @@ test('document fragments and IDs across discovery pages and eight articles resol
   const documents = new Map(await Promise.all(files.map(async f => [f, await read(f)])));
   for (const [f, p] of documents) {
     assert.equal(p('#ss-regional-discovery-style').length, 1, f);
-    assert.equal(p('head').children().last().attr('id'), 'ss-regional-discovery-style', f);
+    assert.equal(p('head').children().last().attr('id'), f === 'index.html' ? 'ss-home-photo-style' : 'ss-regional-discovery-style', f);
     const ids = p('[id]').toArray().map(n => p(n).attr('id')); assert.equal(new Set(ids).size, ids.length, f);
     for (const node of p('a[href]').toArray()) {
       const url = new URL(p(node).attr('href'), 'https://shootsense.com/' + f);

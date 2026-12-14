@@ -284,3 +284,5 @@ const { finalizeRegionalSourceFollowup } = await import('./finalize-regional-sou
 await finalizeRegionalSourceFollowup();
 const { finalizeRegionalDiscovery } = await import('./finalize-regional-discovery.mjs');
 await finalizeRegionalDiscovery();
+const { finalizeHomePhotography } = await import('./finalize-home-photography.mjs');
+await finalizeHomePhotography();

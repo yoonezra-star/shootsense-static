@@ -24,7 +24,7 @@ test('review normalization preserves groups, dates and targets while becoming a 
 
 test('home prioritizes four core guides and retains every dated review behind a single disclosure', async () => {
   const page = await read('index.html');
-  assert.equal(page('.ss-home-intro + [aria-labelledby="home-guides-title"]').length, 1);
+  assert.equal(page('.ss-home-intro + #ss-home-featured + [aria-labelledby="home-guides-title"]').length, 1);
   assert.equal(page('[aria-labelledby="home-guides-title"] .ss-guide-list>li').length, 4);
   assert.equal(page('#ss-home-start-hub a').attr('href'), '/travel-tips/');
   assert.equal(page('#ss-home-directory #ss-home-review-records').length, 1);
@@ -33,7 +33,7 @@ test('home prioritizes four core guides and retains every dated review behind a 
   assert.equal(new Set(page('#ss-home-source-review a').toArray().map(node => page(node).attr('href'))).size, 17);
   assert.match(page('#ss-home-source-review').text(), /2026.11.24 자료 재대조/);
   assert.match(page('#ss-home-method').text(), /현장 방문 후기나 실시간 예약·운행 확인 서비스는 아닙니다/);
-  assert.match(page('.ss-home-intro .ss-lead').text(), /일본 현지 시각 기준/);
+  assert.match(page('#ss-home-method').text(), /일본 현지 시각 기준/);
   assert.equal(page('#ss-home-directory>p').first().text(), '여행 도구 5개 · 계산 분석 3개 · 가이드 18개');
 });
 

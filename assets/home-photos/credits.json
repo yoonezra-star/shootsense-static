@@ -1,0 +1,149 @@
+{
+  "checkedAt": "2026-12-14T14:07:10.337Z",
+  "photos": [
+    {
+      "id": "tokyo-panorama",
+      "place": "도쿄역 마루노우치 광장",
+      "year": "2019",
+      "alt": "도쿄역의 붉은 벽돌 역사와 마루노우치 광장",
+      "author": "Basile Morin",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Marunouchi_Central_Plaza_with_blue_sky,_Tokyo_station_and_Shin-Marunouchi_Building,_panoramic_view_from_JP_Tower,_Tokyo,_Japan.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/23/Marunouchi_Central_Plaza_with_blue_sky%2C_Tokyo_station_and_Shin-Marunouchi_Building%2C_panoramic_view_from_JP_Tower%2C_Tokyo%2C_Japan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceSha256": "a60fb35054d4d06c518f34a24f4bd4de0223fdb7756c496b38aa97fb18031746",
+      "changes": "Proportional resize and WebP conversion; CSS framing on the homepage. No generated content.",
+      "variants": [
+        {
+          "src": "/assets/home-photos/tokyo-panorama-640.webp",
+          "width": 640,
+          "height": 427,
+          "bytes": 52440,
+          "sha256": "b7b23083caaadd50b9015dd0f09353bc3593726e9499ffc3caffd4118831fe13"
+        },
+        {
+          "src": "/assets/home-photos/tokyo-panorama-1024.webp",
+          "width": 1024,
+          "height": 683,
+          "bytes": 136126,
+          "sha256": "6d9681639f78fb1fbd855d6df26552fde18c87719492fb2bcdb708154c502075"
+        },
+        {
+          "src": "/assets/home-photos/tokyo-panorama-1600.webp",
+          "width": 1600,
+          "height": 1067,
+          "bytes": 335336,
+          "sha256": "0f0e7fca7bb82417cdc82de0e6d3c76eb1126ce390d309cb8996577875ca28ff"
+        }
+      ]
+    },
+    {
+      "id": "civita",
+      "place": "치비타 디 반뇨레조",
+      "year": "2026",
+      "alt": "언덕 위 치비타 디 반뇨레조와 마을로 이어지는 보행교",
+      "author": "Esniom",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Civita_di_Bagnoregio_panoramic_view_from_belvedere,_Lazio,_Italy.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Civita_di_Bagnoregio_panoramic_view_from_belvedere%2C_Lazio%2C_Italy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceSha256": "d05a7e080f354b50a3097240239171bb0d0ada2051109c00a9b7514ebd65289f",
+      "changes": "Proportional resize and WebP conversion; CSS framing on the homepage. No generated content.",
+      "variants": [
+        {
+          "src": "/assets/home-photos/civita-400.webp",
+          "width": 400,
+          "height": 267,
+          "bytes": 13160,
+          "sha256": "46a16d1f116c75477522e423c75466508970c9a922cbc44a71bee7fa24984904"
+        },
+        {
+          "src": "/assets/home-photos/civita-640.webp",
+          "width": 640,
+          "height": 427,
+          "bytes": 30558,
+          "sha256": "8851c09d8ce7627aaaec0720898d08545a6c8326801faf851c667b11150538c4"
+        },
+        {
+          "src": "/assets/home-photos/civita-960.webp",
+          "width": 960,
+          "height": 640,
+          "bytes": 69452,
+          "sha256": "713c8bef473872eca9622a40e083b3d9e05413aa6d03f445f4c5069d98adae55"
+        }
+      ]
+    },
+    {
+      "id": "ganh-da-dia-coast",
+      "place": "푸옌성 간다디아 해안",
+      "year": "2010",
+      "alt": "베트남 푸옌성 간다디아의 주상절리와 바다",
+      "author": "son do",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Ganh_Da_Dia_in_2010.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/58/Ganh_Da_Dia_in_2010.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceSha256": "fb61d19e84daad3c46c5c1adc7cb650caf16d252a7d59b4f62426388e4aae520",
+      "changes": "Proportional resize and WebP conversion; CSS framing on the homepage. No generated content.",
+      "variants": [
+        {
+          "src": "/assets/home-photos/ganh-da-dia-coast-400.webp",
+          "width": 400,
+          "height": 267,
+          "bytes": 14796,
+          "sha256": "20bcce531ac0ddb8573569d87307125c2f987fe5bc456974ea34b375e7f8047e"
+        },
+        {
+          "src": "/assets/home-photos/ganh-da-dia-coast-640.webp",
+          "width": 640,
+          "height": 427,
+          "bytes": 36020,
+          "sha256": "c798379e5e8ff53ef914703b86e48b1c12d77971c9327c5891ac386968c177ff"
+        },
+        {
+          "src": "/assets/home-photos/ganh-da-dia-coast-960.webp",
+          "width": 960,
+          "height": 640,
+          "bytes": 82068,
+          "sha256": "f127ccb886d789534d6808a4f7767b9828254fcc6ccbedc69ca206c7220b1499"
+        }
+      ]
+    },
+    {
+      "id": "arta",
+      "place": "그리스 아르타 다리",
+      "year": "2009",
+      "alt": "강을 가로지르는 아르타의 돌다리와 아치",
+      "author": "Marion Schneider & Christoph Aistleitner",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Bridge_of_Arta_126.jpg#Licensing",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Bridge_of_Arta_126.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Bridge_of_Arta_126.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceSha256": "1bcd4c8b8501e87c550d66bcf4e91ad7584b48240e3f40f6f319b1f32021fbc3",
+      "changes": "Proportional resize and WebP conversion; CSS framing on the homepage. No generated content.",
+      "variants": [
+        {
+          "src": "/assets/home-photos/arta-400.webp",
+          "width": 400,
+          "height": 300,
+          "bytes": 15416,
+          "sha256": "d3a5c9c2dd0e3b783a03be28266910bc362d8f18659f0f80a6f34508e9f46f2e"
+        },
+        {
+          "src": "/assets/home-photos/arta-640.webp",
+          "width": 640,
+          "height": 480,
+          "bytes": 39670,
+          "sha256": "e382dfacab8af9599b5fe4a0090e09f05ad20bf625ccc3f1ac47028d19ed5a41"
+        },
+        {
+          "src": "/assets/home-photos/arta-960.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 100648,
+          "sha256": "7e1a2867222486884b1e6ea57eda4348cb1d84cd39f298f9a358032a373d75c2"
+        }
+      ]
+    }
+  ]
+}
