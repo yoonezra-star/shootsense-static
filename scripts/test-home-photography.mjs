@@ -12,7 +12,7 @@ test('home has one named photographic introduction and three existing indexed de
   const p = await read('index.html');
   assert.equal(p('h1').length, 1); assert.equal(p('h1').text(), '여행정보엑스퍼트');
   assert.equal(p('.ss-home-intro + #ss-home-featured + [aria-labelledby="home-guides-title"]').length, 1);
-  assert.equal(p('.ss-home-hero img').length, 1); assert.equal(p('.ss-home-photo-story').length, 3);
+  assert.equal(p('.ss-home-hero>img').length, 1); assert.equal(p('.ss-home-photo-story').length, 3);
   for (const f of HOME_FEATURES) {
     assert.equal(p(`#ss-home-featured .ss-home-story-link[href="/${f.slug}/"]`).length, 1);
     const dest = await read(f.slug + '/index.html');
@@ -22,7 +22,7 @@ test('home has one named photographic introduction and three existing indexed de
 });
 
 test('four local images have real dimensions, responsive sources, alt text and appropriate loading priority', async () => {
-  const p = await read('index.html'); const images = p('.ss-home-hero img, .ss-home-photo-story img');
+  const p = await read('index.html'); const images = p('.ss-home-hero>img, .ss-home-photo-story img');
   assert.equal(images.length, 4);
   for (const [i, n] of images.toArray().entries()) {
     const img = p(n); assert.ok(img.attr('alt').length > 10);
@@ -73,12 +73,13 @@ test('travel scope, historical review links and tools survive the photographic n
 
 test('home metadata and sitemap use the photo revision date without changing destination review dates', async () => {
   const p = await read('index.html');
-  assert.equal(p('meta[property="og:updated_time"]').attr('content'), HOME_PHOTO_MODIFIED);
+  const modified = p('meta[property="og:updated_time"]').attr('content');
+  assert.ok(Date.parse(modified) >= Date.parse(HOME_PHOTO_MODIFIED));
   assert.match(p('meta[property="og:image"]').attr('content'), /tokyo-panorama-1600.webp$/);
   const schema = JSON.parse(p('script.rank-math-schema').text());
-  assert.equal(schema['@graph'].find(n => n['@type'] === 'WebPage').dateModified, HOME_PHOTO_MODIFIED);
+  assert.equal(schema['@graph'].find(n => n['@type'] === 'WebPage').dateModified, modified);
   const map = load(await fs.readFile('page-sitemap.xml', 'utf8'), { xml: true });
-  assert.equal(map('url').filter((_, n) => map(n).find('loc').text() === 'https://shootsense.com/').find('lastmod').text(), HOME_PHOTO_MODIFIED);
+  assert.equal(map('url').filter((_, n) => map(n).find('loc').text() === 'https://shootsense.com/').find('lastmod').text(), modified);
   for (const f of HOME_FEATURES) assert.notEqual((await read(f.slug + '/index.html'))('meta[property="article:modified_time"]').attr('content'), HOME_PHOTO_MODIFIED);
 });
 

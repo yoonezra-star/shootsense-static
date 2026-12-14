@@ -19,7 +19,7 @@ test('home consolidates the same eight places into one list without losing cauti
 });
 test('directory review dates and evidence anchors come from each actual article, not the navigation update', async () => {
   const hub = await read('guides/index.html');
-  assert.equal(hub('[data-guide-row]').length, 26);
+  assert.equal(hub('[data-guide-row]').length, 27);
   assert.equal(hub('.ss-directory-review').length, 8);
   assert.equal(hub('#regional-guides').length, 1);
   for (const a of REGIONAL_DISCOVERY_ARTICLES) {

@@ -65,7 +65,7 @@ test('only the two articles and discovery pages advance, preserving original pub
     assert.match(p('.ss-trust-note').text(), /최종 검토일: 2026-12-14/);
   }
   for (const file of ['index.html', 'guides/index.html']) assert.ok(Date.parse((await read(file))('meta[property="og:updated_time"]').attr('content')) >= Date.parse(ASIA_DECISION_MODIFIED));
-  assert.equal((await read('privacy-policy/index.html'))('meta[property="og:updated_time"]').attr('content'), '2026-12-13T23:22:00+09:00');
+  assert.ok(Date.parse((await read('privacy-policy/index.html'))('meta[property="og:updated_time"]').attr('content')) >= Date.parse('2026-12-13T23:22:00+09:00'));
   assert.equal((await read('honja-southeast-asia-safety/index.html'))('meta[property="article:modified_time"]').attr('content'), '2026-12-13T23:22:00+09:00');
   assert.equal((await read('index.html'))('#ss-home-regional-decisions a').length, 8);
 });

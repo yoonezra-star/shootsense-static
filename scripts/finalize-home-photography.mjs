@@ -25,6 +25,7 @@ export async function finalizeHomePhotography(root = process.cwd()) {
   if ($('.ss-home-intro').length !== 1) throw new Error('Expected home introduction');
   $('#ss-home-featured, #ss-home-photo-credits, #ss-home-photo-style').remove();
   $('.ss-home-intro').html(`<div class="ss-home-hero">${image(hero, true)}<div class="ss-home-hero-copy"><p class="ss-eyebrow">혼자 여행의 예약·이동 준비</p><h1>여행정보엑스퍼트</h1><p class="ss-lead">가고 싶은 곳에서, 갈 수 있는 일정으로.<br>공개 자료와 가상 계산으로 준비합니다.</p></div></div><p class="ss-home-photo-caption">${e(hero.place)} · ${e(hero.year)}년 사진 · <a href="#ss-photo-${hero.id}">사진 출처</a></p>`);
+  $('.ss-home-hero-copy').append('<a class="ss-home-hero-tool" href="/tools/packing-weight/"><img src="/assets/icons/calculator.svg" alt="" width="18" height="18">짐 무게 계산하기<img src="/assets/icons/arrow-right.svg" alt="" width="18" height="18"></a>');
   $('.ss-home-intro').after(`<section id="ss-home-featured" class="ss-home-band" aria-labelledby="ss-home-featured-title"><div class="ss-home-featured-head"><h2 id="ss-home-featured-title">풍경 다음에, 확인할 것들</h2><p>장소별 숙소·도착·귀환 판단</p></div><div class="ss-home-photo-grid">${HOME_FEATURES.map(f => {
     const photo = photos.find(p => p.id === f.id);
     return `<article class="ss-home-photo-story"><a class="ss-home-story-link" href="/${e(f.slug)}/">${image(photo)}<p class="ss-home-story-place">${e(f.label)}</p><h3>${e(f.title)}</h3></a><p class="ss-home-story-text">${e(f.text)}</p><p class="ss-home-photo-caption">${e(photo.place)} · ${e(photo.year)}년 사진 · <a href="#ss-photo-${e(photo.id)}">출처</a></p></article>`;
@@ -36,7 +37,9 @@ export async function finalizeHomePhotography(root = process.cwd()) {
   $('meta[property="og:image:width"]').attr('content', String(large.width));
   $('meta[property="og:image:height"]').attr('content', String(large.height));
   $('meta[property="og:image:alt"]').attr('content', hero.alt + ' · ' + hero.author + ' · ' + hero.license);
-  setRegionalReviewDate($, HOME_PHOTO_MODIFIED);
+  const priorModified = $('meta[property="og:updated_time"]').attr('content');
+  const modified = Date.parse(priorModified) > Date.parse(HOME_PHOTO_MODIFIED) ? priorModified : HOME_PHOTO_MODIFIED;
+  setRegionalReviewDate($, modified);
   await writeFileUtf8(file, serialize($));
   for (const name of ['page-sitemap.xml', 'sitemap_index.xml']) {
     const f = path.join(root, name); const map = load(await fs.readFile(f, 'utf8'), { xml: true });
@@ -44,8 +47,8 @@ export async function finalizeHomePhotography(root = process.cwd()) {
     const loc = name === 'page-sitemap.xml' ? 'https://shootsense.com/' : 'https://shootsense.com/page-sitemap.xml';
     const item = map(selector).filter((_, n) => map(n).find('loc').text() === loc);
     if (item.length !== 1) throw new Error('Missing home sitemap entry');
-    item.find('lastmod').text(HOME_PHOTO_MODIFIED); await writeFileUtf8(f, map.xml().trimEnd() + '\n');
+    item.find('lastmod').text(modified); await writeFileUtf8(f, map.xml().trimEnd() + '\n');
   }
-  return { homePhotos: 4, featuredArticles: 3, modified: HOME_PHOTO_MODIFIED };
+  return { homePhotos: 4, featuredArticles: 3, modified };
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) console.log(JSON.stringify(await finalizeHomePhotography()));
