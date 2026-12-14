@@ -35,10 +35,10 @@ for (const guide of BANPONG_LUSHAN_GUIDES) {
     const sources = $('.ss-post-body a[href^="https:"]').toArray().map(node => new URL($(node).attr('href')));
     assert.ok(sources.length >= 3);
     assert.ok(sources.every(url => allowed.has(url.hostname)));
-    assert.equal($('meta[property="article:modified_time"]').attr('content'), BAN_LU_DECISION_MODIFIED);
+    assert.equal($('meta[property="article:modified_time"]').attr('content'), sourceFollowupReviewDate(guide.slug, BAN_LU_DECISION_MODIFIED));
     const graph = JSON.parse($('script.rank-math-schema').text())['@graph'];
     for (const node of graph.filter(node => ['WebPage', 'BlogPosting'].includes(node['@type']))) {
-      assert.equal(node.dateModified, BAN_LU_DECISION_MODIFIED);
+      assert.equal(node.dateModified, sourceFollowupReviewDate(guide.slug, BAN_LU_DECISION_MODIFIED));
       assert.equal(node.name, guide.title);
       assert.equal(node.description, guide.summary);
       assert.ok(Date.parse(node.datePublished) < Date.parse(BANPONG_LUSHAN_MODIFIED));

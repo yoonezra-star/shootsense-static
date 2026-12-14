@@ -6,6 +6,7 @@ import { DINING_GUIDES, DINING_MODIFIED, DINING_SLUG, DINING_SOURCES } from './d
 import { PREDEPARTURE_GUIDES, PREDEPARTURE_MODIFIED, PREDEPARTURE_REVIEW_DATES } from './predeparture-content.mjs';
 import { BANPONG_LUSHAN_GUIDES, BANPONG_LUSHAN_MODIFIED } from './banpong-lushan-content.mjs';
 import { BAN_LU_DECISION_MODIFIED } from './banpong-lushan-decisions-content.mjs';
+import { sourceFollowupReviewDate } from './finalize-regional-source-followup.mjs';
 
 const guide = DINING_GUIDES[0];
 const read = async () => load(await fs.readFile(`${DINING_SLUG}/index.html`, 'utf8'));
@@ -109,7 +110,7 @@ test('home, category alt text, related titles and sitemap agree without redating
   for (const [guides, modified] of [[PREDEPARTURE_GUIDES, PREDEPARTURE_MODIFIED], [BANPONG_LUSHAN_GUIDES, BAN_LU_DECISION_MODIFIED]]) {
     for (const previous of guides) {
       const $ = load(await fs.readFile(`${previous.slug}/index.html`, 'utf8'));
-      assert.equal($('meta[property="article:modified_time"]').attr('content'), PREDEPARTURE_REVIEW_DATES[previous.slug] || modified);
+      assert.equal($('meta[property="article:modified_time"]').attr('content'), sourceFollowupReviewDate(previous.slug, PREDEPARTURE_REVIEW_DATES[previous.slug] || modified));
     }
   }
   const xml = load(await fs.readFile('post-sitemap.xml', 'utf8'), { xml: true });

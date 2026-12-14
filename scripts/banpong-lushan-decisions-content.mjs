@@ -1,5 +1,6 @@
 import { table, route } from './regional-decisions-content.mjs';
 import { BANPONG_EVENT_URL, LUSHAN_ACCESS_URL, LUSHAN_TICKET_URL, LUSHAN_MULTIDAY_URL } from './banpong-lushan-content.mjs';
+import { SRT_RETURN_STATION_NAMES_URL, MAEKLONG_TAT_URL } from './regional-source-followup.mjs';
 export const BAN_LU_DECISION_MODIFIED = '2026-12-14T01:08:00+09:00';
 export const BANPONG_DECISION_SOURCES = [
   ['시청 2023-02-25 시장 기록', BANPONG_EVENT_URL, '공식 검색 색인 대조. 직접 원문 조회 실패. 과거 행사이며 방문 주 개최 확인 아님.'],
@@ -7,8 +8,10 @@ export const BANPONG_DECISION_SOURCES = [
   ['관광청 랏차부리 동선', 'https://petfriendly.tourismthailand.org/en/%E0%B9%80%E0%B8%AA%E0%B9%89%E0%B8%99%E0%B8%97%E0%B8%B2%E0%B8%87%E0%B8%97%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%A7-%E0%B8%88%E0%B8%B1%E0%B8%87%E0%B8%AB%E0%B8%A7/', '원문 열람. 게시 2024-09-14. 거리 이름과 광역 동선을 읽었으며 현재 벽화·보행 환경은 현장 확인하지 않음.'],
   ['반퐁 시청 대표 창구', 'https://www.banpong.go.th/public/', '공식 검색 색인 대조. 직접 원문 조회 실패. 문의 발송·담당 부서 답변 없음.'],
   ['국철 D-Ticket 도움말', 'https://dticket.railway.co.th/DTicketPublicWeb/help/', '원문 열람. 역·날짜 선택과 결제 후 표 발행을 읽었으며 실제 예약·결제는 실행하지 않음.'],
-  ['국철 남부선 시간표 경로', 'https://ttsview.railway.co.th/timetable_modern.php?line=4&ln=en&trip=1', '이번 원문 조회 실패. 반퐁 정차·막차·방문일 운행을 확보하지 못함.'],
-  ['국철 공식 판매 경로', 'https://dticket.railway.co.th/', '도움말에서 연결하는 판매 경로. 실제 날짜·열차·잔여 좌석·운임 조회 없음.']
+  ['국철 남부선 시간표 경로', 'https://ttsview.railway.co.th/timetable_modern.php?line=4&ln=en&trip=1', '브라우저에서 화면은 열렸으나 데이터 로딩·보안 확인이 완료되지 않음. 반퐁 정차·막차·방문일 운행 미확인.'],
+  ['국철 공식 판매 경로', 'https://dticket.railway.co.th/', '도움말에서 연결하는 판매 경로. 실제 날짜·열차·잔여 좌석·운임 조회 없음.'],
+  ['국철 귀환 방향의 역명 표기', SRT_RETURN_STATION_NAMES_URL, '공식 웹 조회의 역명 목록만 대조. 브라우저에서는 새 시간표로 이동 후 열차 데이터 미확보. 옛 검색 시각을 현행 운행표로 재게시하지 않음.'],
+  ['관광청 매끌롱 기찻길시장 위치', MAEKLONG_TAT_URL, '공식 웹 검색 본문에서 Samut Songkhram·Mae Klong역 위치를 대조. 일반 브라우저는 403 보안 확인 화면. 현재 영업·열차 통과 시각은 확인하지 않음.']
 ];
 export const LUSHAN_DECISION_SOURCES = [
   ['UNESCO 루산 문화경관', 'https://whc.unesco.org/en/list/778/', '공식 검색 색인 대조. 이번 직접 원문 요청 실패. 유산 설명이며 판매·운행 안내가 아님.'],
@@ -26,6 +29,7 @@ ${table('같은 시장 이름에서도 날짜와 정기 문구는 다른 정보�
   ['Every Saturday evening', '옛 기록에 함께 적힌 정기 안내', '현재 방문 주 공지·담당처 회신과 별도로 취급']
 ])}
 <p>이 차이가 현재 일요일 정기 개최나 운영 요일 변경을 입증하지는 않습니다. <strong>행사 날짜·문서 게시일·색인 수집일</strong>은 다르며 현재 상태는 <strong>방문 주 개최 미확인</strong>입니다. 공지를 찾지 못했다고 영구 폐쇄로 결론 내리지도 않습니다.</p>
+<p>2026년 방문 공지를 찾을 때 대응하는 불기는 <strong>2569</strong>입니다. 2566년 기록을 2026년 공지로 읽지 말고, 연도·장소가 맞아도 해당 방문일의 개최와 종료는 별도로 확인하세요. <a href="${BANPONG_DECISION_SOURCES[8][1]}">관광청의 매끌롱 기찻길시장 안내</a>는 Samut Songkhram의 Mae Klong역 주변을 다룹니다. 이 글의 랏차부리 반퐁 시장과 다른 장소이므로 기찻길시장 사진·열차 통과 시각을 반퐁 일정에 옮기지 않습니다.</p>
 <h2 id="banpong-place-scope">낮 거리미술과 저녁 시장은 같은 방문 목적이 아닙니다</h2>
 <p><a href="${BANPONG_DECISION_SOURCES[2][1]}">관광청의 2024-09-14 동선</a>은 옛 Chalerm Thongkam Cinema 주변, Nearn Thong Kam Street와 Mitr-Satien Street를 거리미술 출발 단서로 제시합니다. 옛 영화관 주변이라는 위치 설명이지 영화관 내부가 개방됐다는 뜻은 아닙니다. 현재 작품 보존·공사·보행 상태도 현장 확인하지 않았습니다.</p>
 ${table('목적이 바뀌면 남길 계획도 달라집니다', ['여행 목적·상태', '남길 계획', '먼저 확정하지 않을 것'], [
@@ -38,7 +42,15 @@ ${table('목적이 바뀌면 남길 계획도 달라집니다', ['여행 목적�
 <h2 id="banpong-rail-return">귀환은 행사장에서 다음 도시의 실제 역까지 연결합니다</h2>
 ${route([['공식 표의 역·현지 날짜', '방콕이라는 도시명보다 실제 출발역'], ['반퐁역에서 방문지', '낮 거리와 행사장의 실제 입구 구분'], ['방문지에서 반퐁역', '행사 종료와 역 복귀·탑승 준비 분리'], ['다음 도시 도착 이후', '도착역에서 숙소까지의 마지막 이동']])}
 <p><a href="${BANPONG_DECISION_SOURCES[4][1]}">국철 도움말</a>은 출발역·도착역·날짜·왕복 선택과 결제 후 표 발행을 안내합니다. 역 결제용 예약번호와 발행된 표는 다릅니다. 예약번호만 받은 상태를 귀환편 발권 완료로 표시하지 않습니다. 이 글에서는 <a href="${BANPONG_DECISION_SOURCES[5][1]}">남부선 시간표</a>의 실제 열차 행을 확보하지 못했고, <a href="${BANPONG_DECISION_SOURCES[6][1]}">공식 판매 경로</a>에서 날짜별 좌석·운임을 조회하지 않았습니다.</p>
+<p><a href="${BANPONG_DECISION_SOURCES[7][1]}">국철 귀환 방향 페이지의 역명 목록</a>은 Ban Pong과 방콕 쪽 여러 역을 구분합니다. 아래는 공식 웹 조회의 이름 대조이며, 브라우저에서는 새 화면으로 이동한 뒤 시간표 데이터·보안 확인이 완료되지 않았습니다. 역명이 목록에 있다는 사실만으로 특정 열차의 정차·판매·종착역을 확정하지 않습니다.</p>
+${table('왕복 표에서 그대로 대조할 역명 · 현행 열차 시각표가 아닙니다', ['표의 역명', '읽는 범위', '혼동하지 않을 것'], [
+  ['บ้านโป่ง · Ban Pong', '이 글의 반퐁역', '시장 입구 도착이나 다른 지역의 기찻길시장'],
+  ['ธนบุรี · Thon Buri', '방콕 쪽 역명 후보', '다른 두 방콕 역의 대체 이름으로 사용'],
+  ['กรุงเทพอภิวัฒน์ · Krung Thep Aphiwat', '표에서 실제 출발·도착역인지 대조', '방콕이라는 도시명만 보고 이 역으로 이동'],
+  ['กรุงเทพ (หัวลำโพง) · Bangkok (Hua Lamphong)', '표의 정확한 시설을 읽는 단서', '가는 편과 오는 편의 방콕 역이 같다는 가정']
+])}
 <p>출발 결정에는 <strong>실제 귀환편 출발 − 방문지에서 역까지의 이동 − 탑승 준비</strong>로 정한 방문지 출발 경계가 필요합니다. 이 경계가 행사 종료보다 이르면 일찍 나오거나 다른 계획을 골라야 합니다. 현행 시간표를 확보하기 전에는 임의의 열차 시각·보행 소요를 대입해 실제 일정으로 제시하지 않습니다. 막차·택시 상시 호출·역 보관소 운영을 대신 보장하는 숫자는 싣지 않습니다.</p>
+<p><strong>계산 방법만 보여 주는 편집 가정</strong>으로 귀환편 출발을 18:10, 역까지 이동을 25분, 본인이 잡은 탑승 준비 여유를 20분으로 두면 <strong>18:10 − 25분 − 20분 = 17:25</strong>입니다. 행사 종료도 18:00이라고 가정했다면 끝나기 35분 전에 나와야 합니다. 이 숫자는 반퐁의 실제 열차·보행·행사 시간이나 국철의 의무 탑승 마감이 아닙니다. 확인한 값으로 바꿨을 때 두 조건이 맞지 않으면 조기 귀환·날짜 변경·숙박을 비교하세요.</p>
 <h2 id="banpong-day-evening">시청 회신을 받으면 날짜·입구·종료를 함께 남깁니다</h2>
 <p id="banpong-municipal-enquiry"><a href="${BANPONG_DECISION_SOURCES[3][1]}">시청 대표 창구</a>의 공식 색인에는 admin@banpong.go.th와 태국 내 0-3222-1001·0-3221-1114가 표시됩니다. 행사 담당자 직통·회신 보장은 아니며 이 사이트는 문의를 발송하지 않았습니다.</p>
 <blockquote><p>[방문 날짜]에 ตลาดสราญยามเย็น(Saran Yarm-Yen) 행사가 열리는지 문의합니다. 현재 행사장의 지도 지점, 시작·종료 시각, 우천 변경 공지와 담당 부서를 알려 주세요. 과거 2023년 기록이 아니라 해당 방문일의 안내가 필요합니다.</p></blockquote>

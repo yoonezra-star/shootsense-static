@@ -116,5 +116,5 @@ test('current warning, worksheets, metadata and sitemaps agree without redating 
   }
   const pages = load(await fs.readFile('page-sitemap.xml', 'utf8'), { xml: true });
   assert.equal(pages('url').filter((_, node) => pages(node).find('loc').text() === 'https://shootsense.com/').find('lastmod').text(), homeModified);
-  for (const guide of BANPONG_LUSHAN_GUIDES) assert.equal((await read(`${guide.slug}/index.html`))('meta[property="article:modified_time"]').attr('content'), BAN_LU_DECISION_MODIFIED);
+  for (const guide of BANPONG_LUSHAN_GUIDES) assert.equal((await read(`${guide.slug}/index.html`))('meta[property="article:modified_time"]').attr('content'), sourceFollowupReviewDate(guide.slug, BAN_LU_DECISION_MODIFIED));
 });

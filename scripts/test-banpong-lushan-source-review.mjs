@@ -16,14 +16,14 @@ test('both guides expose exact scoped references without duplicate TOC or invent
     const page = await read(`${review.slug}/index.html`);
     const panel = page(`#ss-${review.id}-source-review`);
     const sources = review.sources.map(([, href]) => href);
-    assert.equal(new Set(sources).size, review.id === 'banpong' ? 7 : 4);
+    assert.equal(new Set(sources).size, review.id === 'banpong' ? 9 : 4);
     assert.equal(panel.length, 1);
     assert.equal(panel.find('a').length, sources.length);
     assert.equal(panel.find('details[open]').length, 0);
     assert.deepEqual(new Set(page('.ss-post-body a[href^="https:"]').toArray().map(node => page(node).attr('href'))), new Set(sources));
     assert.equal(page('.ss-toc').length, 1);
     assert.equal(page('.ss-post-body h2').length, review.id === 'banpong' ? 4 : 5);
-    assert.equal(page('meta[property="article:modified_time"]').attr('content'), BAN_LU_DECISION_MODIFIED);
+    assert.equal(page('meta[property="article:modified_time"]').attr('content'), sourceFollowupReviewDate(review.slug, BAN_LU_DECISION_MODIFIED));
     assert.match(panel.text(), /검색 색인/);
   }
 });
@@ -78,7 +78,7 @@ test('worksheets, home and sitemaps match while preceding reviews retain their d
   assert.ok(graph.filter(node => node.dateModified).every(node => node.dateModified === homeModified));
   const posts = load(await fs.readFile('post-sitemap.xml', 'utf8'), { xml: true });
   assert.equal(posts('url').length, 18);
-  for (const guide of BANPONG_LUSHAN_GUIDES) assert.equal(posts('url').filter((_, node) => posts(node).find('loc').text() === `https://shootsense.com/${guide.slug}/`).find('lastmod').text(), BAN_LU_DECISION_MODIFIED);
+  for (const guide of BANPONG_LUSHAN_GUIDES) assert.equal(posts('url').filter((_, node) => posts(node).find('loc').text() === `https://shootsense.com/${guide.slug}/`).find('lastmod').text(), sourceFollowupReviewDate(guide.slug, BAN_LU_DECISION_MODIFIED));
   const pages = load(await fs.readFile('page-sitemap.xml', 'utf8'), { xml: true });
   assert.equal(pages('url').filter((_, node) => pages(node).find('loc').text() === 'https://shootsense.com/').find('lastmod').text(), homeModified);
   for (const guide of TUYHOA_KODAI_GUIDES) assert.equal((await read(`${guide.slug}/index.html`))('meta[property="article:modified_time"]').attr('content'), sourceFollowupReviewDate(guide.slug, ASIA_DECISION_MODIFIED));
