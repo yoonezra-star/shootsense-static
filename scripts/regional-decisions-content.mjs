@@ -1,10 +1,10 @@
-import { IOANNINA_ARTA_TIMETABLE_URL, ARTA_IOANNINA_TIMETABLE_URL } from './regional-source-followup.mjs';
+import { IOANNINA_ARTA_TIMETABLE_URL, ARTA_IOANNINA_TIMETABLE_URL, CIVITA_TRANSPORT_TARIFF_URL } from './regional-source-followup.mjs';
 export const REGIONAL_DECISION_MODIFIED = '2026-12-14T00:09:00+09:00';
 export const REGIONAL_DECISION_DATE = '2026-12-14';
 export const table = (caption, headings, rows) => `<figure class="wp-block-table ss-place-table"><table><caption>${caption}</caption><thead><tr>${headings.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(row => `<tr><th scope="row">${row[0]}</th>${row.slice(1).map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody></table></figure>`;
 export const route = stages => `<ol class="ss-place-route" aria-label="이동 구간">${stages.map(([title, note]) => `<li><strong>${title}</strong><span>${note}</span></li>`).join('')}</ol>`;
 export const ARTA_DECISION_SUMMARY = '이오아니나 운영사의 양방향 게시표와 박물관 시간을 대조합니다. 일요일 첫 버스의 도착 계산이 무료입장일 관람에 맞는지 살피고, 화요일 휴관·파리고리티사 공사와 실제 예약을 구분합니다.';
-export const CIVITA_DECISION_SUMMARY = '치비타 당일 방문·본 마을 숙박·다리 안 숙박의 차이를 비교합니다. 5유로 기본권, 월요일 매표 창구, 다리까지의 접근과 내부 보행·짐 이동을 분리합니다.';
+export const CIVITA_DECISION_SUMMARY = '치비타 당일 방문·다리 안팎 숙박을 비교합니다. 입장권 5유로와 시 운송 서비스의 운행당 5유로는 다른 비용입니다. 짐 운반의 실제 견적과 입장 면제를 분리해 추가 숙박비를 계산합니다.';
 export const ARTA_DECISION_SOURCES = [
   ['박물관 시간·요금·공통 방문 안내', 'https://archaeologicalmuseums.culture.gov.gr/en/museum/5df34af3deca5e2d79e8c123/archaeological-museum-of-arta', '원문 열람. 개별 박물관 표와 페이지 하단 공통 안내를 구분.'],
   ['파리고리티사 2026-02-02 공지', 'https://efaart.gr/conference-event/parigoritissa_2026_2/', '원문 열람. 공사 휴관 연장과 재개관 별도 공지 방침.'],
@@ -20,7 +20,8 @@ export const CIVITA_DECISION_SOURCES = [
   ['Casa Civita 매표소·면제 안내', 'https://www.casacivitabagnoregio.it/biglietteria/', '원문 열람. 원문 갱신 2026-04-20.'],
   ['이탈리아 관광청 보행교 설명', 'https://www.italia.it/en/lazio/bagnoregio/bridge-of-civita-di-bagnoregio', '원문 열람. 약 300m 다리와 경사 구간.'],
   ['Casa Civita 이동 지원 안내', 'https://www.casacivitabagnoregio.it/visita-a-civita-anche-per-chi-ha-disabilita-motoria-grazie-alla-croce-rossa-di-bagnoregio/', '원문 열람. 2020-06-10 게시 자료이며 현재 배정은 별도 확인.'],
-  ['Cotral 공식 검색', 'https://cotralspa.it/ricerca-orari/', '검색 입력과 직행·환승 안내 열람. 특정 날짜의 왕복편은 조회·확보하지 않음.']
+  ['Cotral 공식 검색', 'https://cotralspa.it/ricerca-orari/', '검색 입력과 직행·환승 안내 열람. 특정 날짜의 왕복편은 조회·확보하지 않음.'],
+  ['반뇨레조 시 운송 서비스 2026 요금 의결', CIVITA_TRANSPORT_TARIFF_URL, '제118호, 의결 2025-11-11. PDF 1~3쪽의 서비스 범위·운행당 5유로·여러 요청의 묶음 운행을 화면 대조. 가방당·승객당 요금이나 개별 숙소의 최종 청구·배정 확정 아님.']
 ];
 
 export const ARTA_DECISION_BODY = `<p class="ss-place-answer"><strong>박물관이 주목적이면 화요일을 피하고, 실제 박물관 도착 시각부터 정하세요.</strong> 석교 외부 경관이 목적이면 실내 전시 휴관과 별개로 이동을 검토할 수 있습니다. 파리고리티사 내부는 관리기관의 공사 휴관 안내가 남아 있어 확정 관람 코스에서 뺍니다.</p><p>2026-12-14 공개 자료 대조·편집 분석입니다. 직접 방문하거나 버스·입장권을 예약한 후기는 아닙니다.</p>
@@ -71,8 +72,15 @@ ${table('어디에서 자는지에 따라 바뀌는 조건', ['선택', '입장�
   ['반뇨레조 본 마을 1박', '지역 이름만으로 내부 숙박객 면제를 적용하지 않음', '다리 접근을 앞뒤로 나누고 다음 날 이동하기'],
   ['치비타 내부 1박', '운영사의 내부 B&B·휴가용 숙소 고객 면제 안내. 증빙·적용은 숙소에 확인', '다리 건너 안쪽에서 머무는 경험 자체가 목적일 때']
 ])}
-<p>면제가 해당된다면 성인 일반 기본권 5유로가 비교할 수 있는 항목입니다. 이것만으로 내부 숙박의 추가 객실료·짐 이동비가 상쇄되지는 않습니다. 예를 들어 내부 숙박의 추가 지출을 D라고 두면, 기본권 한 번의 면제만 비교한 차이는 D − 5유로입니다. 재입장·연속 숙박의 표 처리까지 이 식에 포함시키지 않습니다.</p>
-<p>내부 숙박을 고를 때 필요한 답은 세 가지입니다. <strong>정확한 숙소 주소가 다리 안인지, 입장 면제를 어떤 증빙으로 처리하는지, 짐을 누가 어디서부터 옮기는지</strong>입니다. 본 마을과 내부 숙소의 실제 견적·운반료는 조사하지 않았으므로 어느 숙소가 더 싸다는 순위는 만들지 않습니다.</p>
+<p><a href="${CIVITA_DECISION_SOURCES[5][1]}">시 집행부 제118호 의결</a>은 2025-11-11에 승인한 <strong>2026년 운송 요금</strong>입니다. 숙박시설의 짐과 상점 물품 등을 다루는 시 운송 서비스의 요금은 <strong>운행 1회당 5유로</strong>입니다. 일반 관광 셔틀이나 여행자 수송의 요금표로 읽지 않으며 2027년 적용 여부는 미확인입니다.</p>
+${table('같은 5유로라도 입장권과 시 운송은 다른 항목입니다', ['항목', '게시 기준', '예약 전에 받을 답'], [
+  ['치비타 기본 입장권', '일반권 1인 5유로', '다리 안 숙박객 면제의 적용·증빙'],
+  ['짐·물품 등 시 운송 서비스', '2026년 운행 1회 5유로', '숙소가 신청·정산하는지, 여행자에게 청구할 최종 금액'],
+  ['Battaglini↔Belvedere 관광 셔틀', '이번에 현행 운임·시간표 미확보', '여행일 운행·승하차와 실제 운임. 시 운송 요금으로 대체하지 않음']
+])}
+<p>의결에는 여러 요청을 한 번의 운행으로 묶는 방침도 적혀 있습니다. 따라서 <strong>가방 1개당 5유로, 손님 1명당 5유로 또는 원하는 시각의 전용 운반</strong>이라고 바꿔 계산하지 않습니다. 숙소에 짐 개수·수령 장소·도착 시각·돌아오는 날 인계와 비용 포함 여부를 보내고, 만남 위치와 실제 배정 답변을 받으세요. 운송 제도의 존재가 당일 접수·문 앞 배송을 보장하지는 않습니다.</p>
+<p>면제가 해당된다면 성인 일반 기본권 한 번의 5유로가 비교 항목입니다. 같은 기간의 <strong>객실료 차이를 D, 별도로 청구받는 짐 운반 총액을 L</strong>로 두면 1인의 비교 차이는 <strong>D + L − 5유로</strong>입니다. 별도 운반비가 없을 때만 D − 5유로가 됩니다. 2인이라면 두 사람 모두 일반권 1회 면제 대상인지 확인해야 10유로를 뺄 수 있습니다. 의결의 5유로를 왕복으로 두 배 해 L=10으로 고정하지 않으며, 재입장·연속 숙박의 표 처리도 이 식에 포함시키지 않습니다.</p>
+<p>숙소의 실제 객실 견적과 개별 짐 운반 청구액은 확보하지 않았으므로 어느 숙소가 더 싸다는 순위는 만들지 않습니다. <strong>다리 안 실제 주소·면제 증빙·짐의 인계와 최종 청구</strong>가 맞은 뒤에만 숙박을 고르세요.</p>
 <h2 id="civita-assisted-access">긴 경사 보행이 어렵다면 일반 셔틀이 아닌 지원 예약을 봅니다</h2>
 <p><a href="${CIVITA_DECISION_SOURCES[3][1]}">운영사의 2020-06-10 이동 지원 안내</a>는 현지 적십자와 특수 차량, 사전 예약을 설명합니다. 현재 날짜에 인력·차량이 배정됐다는 답변은 아닙니다. 방문일·보조기구·동행과 왕복 승하차 지점, 비용을 묻고 회신을 받은 뒤 입장·숙박을 결정하세요. 원문에 없는 ‘24시간 전’ 같은 예약 기한은 붙이지 않았습니다.</p>
 <p>안내 창구의 접근성이나 일반 셔틀 존재만으로 보행교·숙소까지의 접근을 보장할 수 없습니다. 지원이 필요하면 표부터 사는 순서가 아니라 <strong>지원 가능 회신 → 실제 목적지 접근 → 입장·숙소 예약</strong> 순서가 맞습니다.</p>

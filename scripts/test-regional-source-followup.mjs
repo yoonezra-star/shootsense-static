@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { load } from 'cheerio';
 import { SOURCE_FOLLOWUP_ARTICLES, finalizeRegionalSourceFollowup, sourceFollowupReviewDate } from './finalize-regional-source-followup.mjs';
-import { SOURCE_FOLLOWUP_MODIFIED, ACCESS_FOLLOWUP_MODIFIED, SAFI_RAIL_PDF_URL, KODAI_ROAD_NOTICE_URL, KODAI_ROAD_PDF_URL, SAFI_PUBLISHED_TRAINS } from './regional-source-followup.mjs';
+import { SOURCE_FOLLOWUP_MODIFIED, ACCESS_FOLLOWUP_MODIFIED, CIVITA_FOLLOWUP_MODIFIED, SAFI_RAIL_PDF_URL, KODAI_ROAD_NOTICE_URL, KODAI_ROAD_PDF_URL, SAFI_PUBLISHED_TRAINS } from './regional-source-followup.mjs';
 import { REGIONAL_DISCOVERY_ARTICLES } from './finalize-regional-discovery.mjs';
 const read = async f => load(await fs.readFile(f, 'utf8'));
 test('Safi separates direction, direct trains and missing connecting cells in the dated works PDF', async () => {
@@ -32,28 +32,30 @@ test('Kodai road notice retains issue and effective dates, exact length conditio
 test('followup documents preserve publication, one TOC, static evidence and private records', async () => {
   for (const [i, a] of SOURCE_FOLLOWUP_ARTICLES.entries()) {
     const p = await read(a.slug + '/index.html');
-    assert.equal(p('.ss-post-body h2').length, 4); assert.equal(p('.ss-toc').length, 1); assert.equal(p('.ss-place-table').length, a.id === 'kodai' ? 4 : 3);
+    assert.equal(p('.ss-post-body h2').length, a.id === 'civita' ? 5 : 4); assert.equal(p('.ss-toc').length, 1); assert.equal(p('.ss-place-table').length, a.id === 'kodai' ? 4 : 3);
     assert.equal(p('.ss-source-review details[open]').length, 0); assert.equal(p('.ss-source-review a').length, a.sources.length);
     assert.equal(p('meta[property="article:modified_time"]').attr('content'), a.modified);
-    for (const n of JSON.parse(p('script.rank-math-schema').text())['@graph'].filter(n => n.datePublished)) assert.equal(n.datePublished, ['2026-04-20T00:34:44+09:00', '2026-03-26T09:51:00+09:00', '2026-03-28T21:53:35+09:00'][i]);
+    for (const n of JSON.parse(p('script.rank-math-schema').text())['@graph'].filter(n => n.datePublished)) assert.equal(n.datePublished, ['2026-04-20T00:34:44+09:00', '2026-03-26T09:51:00+09:00', '2026-03-28T21:53:35+09:00', '2026-03-07T12:39:00+09:00'][i]);
     const sheet = await fs.readFile('assets/' + a.sheet, 'utf8'); assert.match(sheet, /비공개 개인용/); assert.match(sheet, /인증번호|출입 코드/);
     for (const [, href, status] of a.sources) { assert.ok(sheet.includes(href)); assert.ok(sheet.includes(status)); }
     assert.equal(p('#ss-regional-return').length, 1);
   }
 });
-test('only Arta and Kodai advance further while Safi keeps its earlier source review date', async () => {
+test('Civita advances once while Arta, Kodai and Safi retain their own review dates', async () => {
   const map = load(await fs.readFile('post-sitemap.xml', 'utf8'), { xml: true }); const hub = await read('guides/index.html');
   assert.equal(map('url').length, 18); assert.equal(map('lastmod').toArray().filter(n => map(n).text() === SOURCE_FOLLOWUP_MODIFIED).length, 1);
   assert.equal(map('lastmod').toArray().filter(n => map(n).text() === ACCESS_FOLLOWUP_MODIFIED).length, 2);
+  assert.equal(map('lastmod').toArray().filter(n => map(n).text() === CIVITA_FOLLOWUP_MODIFIED).length, 1);
   for (const a of REGIONAL_DISCOVERY_ARTICLES) {
     const p = await read(a.slug + '/index.html'); const date = p('meta[property="article:modified_time"]').attr('content');
     assert.equal(hub('#regional-guide-' + a.id).closest('[data-guide-row]').find('time').attr('datetime'), date);
     assert.equal(date === SOURCE_FOLLOWUP_MODIFIED, a.id === 'safi');
     assert.equal(date === ACCESS_FOLLOWUP_MODIFIED, ['arta', 'kodai'].includes(a.id));
+    assert.equal(date === CIVITA_FOLLOWUP_MODIFIED, a.id === 'civita');
   }
   assert.equal(sourceFollowupReviewDate('unrelated', 'unchanged'), 'unchanged');
 });
-test('source followup is repeatable and leaves the other five articles and privacy byte-identical', async () => {
+test('source followup is repeatable and leaves the other four articles and privacy byte-identical', async () => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'shootsense-source-followup-'));
   const changed = SOURCE_FOLLOWUP_ARTICLES.map(a => a.slug + '/index.html');
   const prior = REGIONAL_DISCOVERY_ARTICLES.filter(a => !SOURCE_FOLLOWUP_ARTICLES.some(updated => updated.id === a.id)).map(a => a.slug + '/index.html').concat('privacy-policy/index.html');

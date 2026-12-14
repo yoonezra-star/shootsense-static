@@ -16,7 +16,7 @@ test('both regional articles use focused section counts and bounded source prove
     const page = await read(`${review.slug}/index.html`);
     const panel = page(`#ss-${review.id}-source-review`);
     const sources = review.sources.map(([, href]) => href);
-    assert.equal(new Set(sources).size, review.id === 'arta' ? 8 : 5);
+    assert.equal(new Set(sources).size, review.id === 'arta' ? 8 : 6);
     assert.equal(panel.length, 1);
     assert.equal(panel.find('a').length, sources.length);
     assert.deepEqual(panel.find('a').toArray().map(node => page(node).attr('href')), sources);

@@ -1,5 +1,7 @@
 export const SOURCE_FOLLOWUP_MODIFIED = '2026-12-14T18:12:00+09:00';
 export const ACCESS_FOLLOWUP_MODIFIED = '2026-12-14T19:15:59+09:00';
+export const CIVITA_FOLLOWUP_MODIFIED = '2026-12-14T20:53:18+09:00';
+export const CIVITA_TRANSPORT_TARIFF_URL = 'https://bagnoregio-api.municipiumapp.it/s3/470/allegati/polizia-locale/delibera_118_trasporto_civita.pdf';
 export const IOANNINA_ARTA_TIMETABLE_URL = 'https://ktelioannina.gr/en/timetable.html?from=12&to=1029';
 export const ARTA_IOANNINA_TIMETABLE_URL = 'https://ktelioannina.gr/en/timetable.html?from=1029&to=12';
 export const KODAI_TOLL_GAZETTE_URL = 'https://www.stationeryprinting.tn.gov.in/extraordinary/2025/862_Ex_II_2_2025.pdf';

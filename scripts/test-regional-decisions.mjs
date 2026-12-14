@@ -38,8 +38,8 @@ test('Civita keeps both directions as four distinct stages and does not treat en
   const p = await read(REGIONAL_DECISIONS[1].slug + '/index.html');
   assert.equal(p('.ss-place-route').length, 2); assert.equal(p('.ss-place-route>li').length, 8);
   const text = p('.ss-post-body').text();
-  assert.match(text, /D − 5유로/); assert.match(text, /재입장·연속 숙박의 표 처리까지 이 식에 포함시키지 않습니다/);
-  assert.match(text, /정확한 숙소 주소가 다리 안인지/);
+  assert.match(text, /D − 5유로/); assert.match(text, /재입장·연속 숙박의 표 처리도 이 식에 포함시키지 않습니다/);
+  assert.match(text, /다리 안 실제 주소·면제 증빙·짐의 인계와 최종 청구/);
   assert.match(text, /어느 숙소가 더 싸다는 순위는 만들지 않습니다/);
 });
 test('source panels and private sheets describe direct reads and unavailable transport evidence separately', async () => {
@@ -55,7 +55,7 @@ test('source panels and private sheets describe direct reads and unavailable tra
 });
 test('only the two articles and discovery pages advance, preserving original publication and unrelated reviews', async () => {
   const posts = load(await fs.readFile('post-sitemap.xml', 'utf8'), { xml: true });
-  assert.equal(posts('url').length, 18); assert.equal(posts('lastmod').toArray().filter(n => posts(n).text() === REGIONAL_DECISION_MODIFIED).length, 1);
+  assert.equal(posts('url').length, 18); assert.equal(posts('lastmod').toArray().filter(n => posts(n).text() === REGIONAL_DECISION_MODIFIED).length, 0);
   for (const [i, article] of REGIONAL_DECISIONS.entries()) {
     const p = await read(article.slug + '/index.html');
     for (const n of JSON.parse(p('script.rank-math-schema').text())['@graph'].filter(n => n.dateModified)) {

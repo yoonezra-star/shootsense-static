@@ -30,7 +30,7 @@ for (const guide of REGIONAL_GUIDES) {
     assert.ok(!worksheet.includes('\ufffd'));
     const sources = $('.ss-post-body a[href^="https:"]').toArray().map(node => new URL($(node).attr('href')));
     assert.ok(sources.length >= 3);
-    const allowed = ['www.ktelartas.gr', 'ktelioannina.gr', 'efaart.gr', 'archaeologicalmuseums.culture.gov.gr', 'www.comune.bagnoregio.vt.it', 'www.italia.it', 'www.casacivitabagnoregio.it', 'cotralspa.it'];
+    const allowed = ['www.ktelartas.gr', 'ktelioannina.gr', 'efaart.gr', 'archaeologicalmuseums.culture.gov.gr', 'www.comune.bagnoregio.vt.it', 'bagnoregio-api.municipiumapp.it', 'www.italia.it', 'www.casacivitabagnoregio.it', 'cotralspa.it'];
     assert.ok(sources.every(url => allowed.includes(url.hostname)));
     assert.equal($('meta[property="article:modified_time"]').attr('content'), sourceFollowupReviewDate(guide.slug, REGIONAL_DECISION_MODIFIED));
     const schema = JSON.parse($('script.rank-math-schema').text());
