@@ -15,7 +15,7 @@ test('both guides expose current scoped references with one TOC and no supersede
     const page = await read(`${review.slug}/index.html`);
     const panel = page(`#ss-${review.id}-source-review`);
     const sources = review.sources.map(([, href]) => href);
-    assert.equal(new Set(sources).size, review.id === 'tuyhoa' ? 5 : 6);
+    assert.equal(new Set(sources).size, review.id === 'tuyhoa' ? 5 : 7);
     assert.equal(panel.length, 1);
     assert.equal(panel.find('a').length, sources.length);
     assert.equal(panel.find('details[open]').length, 0);

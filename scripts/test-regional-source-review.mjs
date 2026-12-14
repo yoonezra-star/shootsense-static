@@ -7,6 +7,7 @@ import { REGIONAL_SOURCE_REVIEWS } from './finalize-regional-source-review.mjs';
 import { SOCIAL_ACTIVITY_MODIFIED, SOCIAL_ACTIVITY_SLUG } from './social-activity-content.mjs';
 import { REGIONAL_DECISIONS } from './finalize-regional-decisions.mjs';
 import { REGIONAL_DECISION_MODIFIED } from './regional-decisions-content.mjs';
+import { sourceFollowupReviewDate } from './finalize-regional-source-followup.mjs';
 const read = async file => load(await fs.readFile(file, 'utf8'));
 
 test('both regional articles use focused section counts and bounded source provenance', async () => {
@@ -15,7 +16,7 @@ test('both regional articles use focused section counts and bounded source prove
     const page = await read(`${review.slug}/index.html`);
     const panel = page(`#ss-${review.id}-source-review`);
     const sources = review.sources.map(([, href]) => href);
-    assert.equal(new Set(sources).size, review.id === 'arta' ? 6 : 5);
+    assert.equal(new Set(sources).size, review.id === 'arta' ? 8 : 5);
     assert.equal(panel.length, 1);
     assert.equal(panel.find('a').length, sources.length);
     assert.deepEqual(panel.find('a').toArray().map(node => page(node).attr('href')), sources);
@@ -24,7 +25,7 @@ test('both regional articles use focused section counts and bounded source prove
     assert.equal(page('#ss-november-recheck').length, 0);
     assert.equal(page('.ss-toc').length, 1);
     assert.equal(page('.ss-post-body h2').length, review.id === 'arta' ? 4 : 5);
-    assert.equal(page('meta[property="article:modified_time"]').attr('content'), REGIONAL_DECISION_MODIFIED);
+    assert.equal(page('meta[property="article:modified_time"]').attr('content'), sourceFollowupReviewDate(review.slug, REGIONAL_DECISION_MODIFIED));
   }
   const arta = await read(`${ARTA_SLUG}/index.html`);
   assert.match(arta('#ss-arta-source-review').text(), /직접 본문 확보 실패/);
@@ -36,7 +37,7 @@ test('Arta uses museum-door arrival rather than fabricated bus duration', async 
   assert.equal(15 * 60 + 30 - (14 * 60 + 30), 60);
   assert.match(body, /박물관 입구에 14:30 도착한다는 가정/);
   assert.match(body, /전시를 60분 관람한다는 뜻은 아닙니다/);
-  assert.match(body, /버스 소요시간이 확정값으로 들어 있지 않습니다/);
+  assert.match(body, /도착은 게시 소요시간 75분을 더한 계산이며 실제 도착 확정 아님/);
 });
 
 test('Arta posted fees and general admission guidance cannot override closure or site-specific confirmation', async () => {
@@ -80,7 +81,7 @@ test('worksheets, homepage and sitemap match the batch while earlier article tim
   assert.ok(graph.filter(node => node.dateModified).every(node => node.dateModified === homeModified));
   const map = load(await fs.readFile('post-sitemap.xml', 'utf8'), { xml: true });
   assert.equal(map('url').length, 18);
-  for (const guide of REGIONAL_GUIDES) assert.equal(map('url').filter((_, node) => decodeURI(map(node).find('loc').text()) === `https://shootsense.com/${guide.slug}/`).find('lastmod').text(), REGIONAL_DECISION_MODIFIED);
+  for (const guide of REGIONAL_GUIDES) assert.equal(map('url').filter((_, node) => decodeURI(map(node).find('loc').text()) === `https://shootsense.com/${guide.slug}/`).find('lastmod').text(), sourceFollowupReviewDate(guide.slug, REGIONAL_DECISION_MODIFIED));
   const pageMap = load(await fs.readFile('page-sitemap.xml', 'utf8'), { xml: true });
   assert.equal(pageMap('url').filter((_, node) => pageMap(node).find('loc').text() === 'https://shootsense.com/').find('lastmod').text(), homeModified);
   assert.equal((await read(`${SOCIAL_ACTIVITY_SLUG}/index.html`))('meta[property="article:modified_time"]').attr('content'), SOCIAL_ACTIVITY_MODIFIED);

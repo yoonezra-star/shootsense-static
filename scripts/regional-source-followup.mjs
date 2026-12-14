@@ -1,4 +1,8 @@
 export const SOURCE_FOLLOWUP_MODIFIED = '2026-12-14T18:12:00+09:00';
+export const ACCESS_FOLLOWUP_MODIFIED = '2026-12-14T19:15:59+09:00';
+export const IOANNINA_ARTA_TIMETABLE_URL = 'https://ktelioannina.gr/en/timetable.html?from=12&to=1029';
+export const ARTA_IOANNINA_TIMETABLE_URL = 'https://ktelioannina.gr/en/timetable.html?from=1029&to=12';
+export const KODAI_TOLL_GAZETTE_URL = 'https://www.stationeryprinting.tn.gov.in/extraordinary/2025/862_Ex_II_2_2025.pdf';
 export const SAFI_RAIL_PDF_URL = 'https://www.oncf-voyages.ma/media/static/en/images/Casa-Safi.pdf';
 export const KODAI_ROAD_NOTICE_URL = 'https://dindigul.nic.in/ban-on-vehicles-exceeding-12-metres-in-length-on-roads-leading-to-kodaikanal-from-01-12-2026/';
 export const KODAI_ROAD_PDF_URL = 'https://cdn.s3waas.gov.in/s3f74909ace68e51891440e4da0b65a70c/uploads/2026/11/17937977482110.pdf';

@@ -4,6 +4,7 @@ import fs from 'node:fs/promises';
 import { load } from 'cheerio';
 import { ARTA_SLUG, CIVITA_SLUG, REGIONAL_GUIDES, REGIONAL_MODIFIED } from './regional-access-content.mjs';
 import { REGIONAL_DECISION_MODIFIED } from './regional-decisions-content.mjs';
+import { sourceFollowupReviewDate } from './finalize-regional-source-followup.mjs';
 import { PREDEPARTURE_GUIDES, PREDEPARTURE_REVIEW_DATES } from './predeparture-content.mjs';
 
 for (const guide of REGIONAL_GUIDES) {
@@ -29,12 +30,12 @@ for (const guide of REGIONAL_GUIDES) {
     assert.ok(!worksheet.includes('\ufffd'));
     const sources = $('.ss-post-body a[href^="https:"]').toArray().map(node => new URL($(node).attr('href')));
     assert.ok(sources.length >= 3);
-    const allowed = ['www.ktelartas.gr', 'efaart.gr', 'archaeologicalmuseums.culture.gov.gr', 'www.comune.bagnoregio.vt.it', 'www.italia.it', 'www.casacivitabagnoregio.it', 'cotralspa.it'];
+    const allowed = ['www.ktelartas.gr', 'ktelioannina.gr', 'efaart.gr', 'archaeologicalmuseums.culture.gov.gr', 'www.comune.bagnoregio.vt.it', 'www.italia.it', 'www.casacivitabagnoregio.it', 'cotralspa.it'];
     assert.ok(sources.every(url => allowed.includes(url.hostname)));
-    assert.equal($('meta[property="article:modified_time"]').attr('content'), REGIONAL_DECISION_MODIFIED);
+    assert.equal($('meta[property="article:modified_time"]').attr('content'), sourceFollowupReviewDate(guide.slug, REGIONAL_DECISION_MODIFIED));
     const schema = JSON.parse($('script.rank-math-schema').text());
     for (const node of schema['@graph'].filter(node => ['WebPage', 'BlogPosting'].includes(node['@type']))) {
-      assert.equal(node.dateModified, REGIONAL_DECISION_MODIFIED);
+      assert.equal(node.dateModified, sourceFollowupReviewDate(guide.slug, REGIONAL_DECISION_MODIFIED));
       assert.equal(node.description, guide.summary);
       assert.ok(Date.parse(node.datePublished) < Date.parse(REGIONAL_MODIFIED));
     }
@@ -81,7 +82,7 @@ test('homepage and sitemap keep both batches and only update the revised regiona
   for (const guide of REGIONAL_GUIDES) {
     const url = xml('url').filter((_, node) => xml(node).find('loc').text() === `https://shootsense.com/${guide.slug}/`);
     assert.equal(url.length, 1);
-    assert.equal(url.find('lastmod').text(), REGIONAL_DECISION_MODIFIED);
+    assert.equal(url.find('lastmod').text(), sourceFollowupReviewDate(guide.slug, REGIONAL_DECISION_MODIFIED));
   }
   for (const guide of PREDEPARTURE_GUIDES) {
     const article = load(await fs.readFile(`${guide.slug}/index.html`, 'utf8'));

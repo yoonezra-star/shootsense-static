@@ -1,8 +1,8 @@
 import { table, route } from './regional-decisions-content.mjs';
-import { KODAI_ROAD_NOTICE_URL, KODAI_ROAD_PDF_URL } from './regional-source-followup.mjs';
+import { KODAI_ROAD_NOTICE_URL, KODAI_ROAD_PDF_URL, KODAI_TOLL_GAZETTE_URL } from './regional-source-followup.mjs';
 export const ASIA_DECISION_MODIFIED = '2026-12-14T00:35:00+09:00';
 export const TUYHOA_DECISION_SUMMARY = '관광청의 현재 Phu Yen 제목과 닥락성 해안 설명을 맞추고, 투이호아 공항·역에서 시작하는 픽업을 구분합니다. 도심 체류와 해안 왕복을 견적 범위·귀환 조건으로 비교합니다.';
-export const KODAI_DECISION_SUMMARY = '관측소 신청·방문 회신과 산 위 이동을 연결합니다. 2026-12-01 시행 지정 도로의 12m 초과 차량 제한을 e-pass·방문 승인과 구분하고 차량 제원을 확인할 항목을 정리합니다.';
+export const KODAI_DECISION_SUMMARY = '관측소 방문 회신과 산 위 이동을 연결합니다. 공식 관보의 차종별 통행료를 e-pass 발급비와 구분하고, 지정 도로의 12m 초과 차량 제한·견적 포함 범위를 따로 대조합니다.';
 export const TUYHOA_DECISION_SOURCES = [
   ['국가관광청 Phu Yen 소개', 'https://vietnam.travel/place-to-go/south-central-coast-central-highlands/phu-yen/', '원문과 직접 HTTP 200 확인. 현재 제목은 Phu Yen, 본문은 닥락성의 푸옌 해안으로 설명.'],
   ['닥락성 2025-07-01 통합 발표', 'https://daklak.gov.vn/web/english/-/announcement-of-resolutions-and-decisions-on-the-reorganization-of-administrative-units-in-dak-lak-province-new-', '원문 열람. 개별 숙소 주소를 행정구역별로 변환·인증한 것은 아님.'],
@@ -16,7 +16,8 @@ export const KODAI_DECISION_SOURCES = [
   ['타밀나두 e-pass 포털', 'https://tnepass.tn.gov.in/', '원문 조회 실패. 현재 쿼터·면제·요금·발급 여부를 확인하지 않음.'],
   ['KSO 태양 관측자료 아카이브', 'https://kso.iiap.res.in/new', '원문 열람. 온라인 연구 자료와 현장 방문·망원경 체험은 다른 서비스.'],
   ['딘디굴 지구 차량 길이 제한 공지', KODAI_ROAD_NOTICE_URL, '영문 원문 열람. 게시 2026-11-04, 시행 2026-12-01. 지정 도로의 12m 초과 여객·화물 차량 제한이며 모든 차량의 통행 금지 아님.'],
-  ['차량 제한 첨부 PDF', KODAI_ROAD_PDF_URL, '정부 공지에서 연결된 1쪽 파일을 확보·화면 대조. 적용 도로 목록 확인. 특정 차량의 제원·적용·실제 진입 허가는 확인하지 않음.']
+  ['차량 제한 첨부 PDF', KODAI_ROAD_PDF_URL, '정부 공지에서 연결된 1쪽 파일을 확보·화면 대조. 적용 도로 목록 확인. 특정 차량의 제원·적용·실제 진입 허가는 확인하지 않음.'],
+  ['타밀나두 관보 제862호 · 차량 통행료', KODAI_TOLL_GAZETTE_URL, '2025-12-29 발행 2쪽 PDF 원문·표를 화면 대조. 게시 적용 기간 2025-12-30~2027-06-14. 통행료이며 e-pass 발급비·당일 징수·진입 허가 확인 아님.']
 ];
 export const TUYHOA_DECISION_BODY = `<p class="ss-place-answer"><strong>‘Dak Lak’이라는 성 이름만 보고 숙소를 고르지 말고, 해안 투이호아의 실제 건물과 도착 시설을 먼저 맞추세요.</strong> 공항 픽업과 역 픽업은 같은 상품이 아니며, 도심 체류와 광역 해안 방문도 하나의 도보 코스가 아닙니다.</p><p>2026-12-14 공개 자료 대조입니다. 현장 방문·숙박·교통 이용 후기가 아니며 실시간 운항·기상·차량 견적은 조회하지 않았습니다.</p>
 <h2 id="tuyhoa-name-address">현재 관광청 제목은 Phu Yen, 본문은 닥락성 해안입니다</h2>
@@ -66,6 +67,15 @@ ${table('차량 예약에서 새로 대조할 항목', ['확인할 것', '운영
   ['여행일 적용', '현재 공지·변경 사항과 운행 가능 답변', '12m 이하·관측소 회신·숙소 예약만으로 진입 허가 판단']
 ])}
 <p>기준은 <strong>12m 초과</strong>이지 좌석 수·무게가 아닙니다. 12m 이하라는 정보만으로 다른 도로 조건까지 충족했다고 판단하지 않습니다. 이는 차량·도로를 구분하는 확인 기준이며 이 사이트가 법적 적용이나 통행 허가를 대신 확정하지 않습니다.</p>
+<p><a href="${KODAI_DECISION_SOURCES[6][1]}">타밀나두 관보 제862호</a>는 <strong>2025-12-30~2027-06-14 차량 통행료</strong>를 게시합니다. Dindigul·Palani·Cochin 방향 도로와 Silver Cascade, Pillar Rock~Moyar Point 사이의 지정 지점이 대상입니다. 차종 분류·실제 경로·추가 변경과 당일 징수는 차량 운영자에게 대조하세요.</p>
+${table('관보의 여행 차량 요율 발췌 · 인도 루피 · e-pass 발급비 아님', ['원문 차종', '게시 통행료', '견적에서 나눌 항목'], [
+  ['Tourist Bus', 'Rs. 300', '길이 제한과 별개. 이 금액 납부가 통행 허가는 아님'],
+  ['Bus', 'Rs. 200', '개인 버스표 가격과 구분'],
+  ['Maxi Cab · Van 등', 'Rs. 100', '차종 분류·배정 차량과 견적 포함 여부'],
+  ['Tourist Car·Taxi / Car·Jeep', 'Rs. 80', '차량 요율을 인원수로 자동 곱하지 않음'],
+  ['이륜·삼륜 차량', 'Nil · 없음', '이 통행료가 없다는 뜻이며 e-pass 면제 판단 아님']
+])}
+<p>관보의 면제 문구는 코다이카날 시 지역 주민 소유의 <strong>비상업용 차량</strong>입니다. 이를 현지 번호판 전체나 관광 택시의 면제로 넓히지 않습니다. 관보만으로 왕복 징수 횟수·결제 수단·오늘의 최종 청구액은 알 수 없으므로 편도 요금을 두 배 하거나 총여행비에 확정 반영하지 않습니다. 차량 견적에는 ‘통행료 포함 / 별도’와 영수증 항목을 요청하세요.</p>
 <h2 id="kodai-booking-dependency">예약 순서는 관측소가 필수인지에 따라 달라집니다</h2>
 ${table('방문 목적과 예약 상태에 따른 선택', ['현재 상태', '진행할 일', '보류할 결제·가정'], [
   ['관측소만을 위해 방문, 회신 없음', '개인 방문 경로와 날짜·인원·시간 문의', '이 방문 하나를 이유로 한 취소 불가 숙소·교통'],

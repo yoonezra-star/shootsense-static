@@ -16,7 +16,7 @@ for (const [i, article] of ASIA_DECISIONS.entries()) {
     const text = p('.ss-post-body').text().replace(/\s+/g, ' ').trim();
     assert.ok(text.length < [4407, 4426][i] * .8);
     assert.equal(p('.ss-post-body>.ss-place-answer').length, 1);
-    assert.equal(p('.ss-place-table').length, article.id === 'kodai' ? 3 : 2);
+    assert.equal(p('.ss-place-table').length, article.id === 'kodai' ? 4 : 2);
     assert.equal(p('.ss-place-route>li').length, 4);
     assert.equal(p('.ss-post-body form, .ss-post-body iframe').length, 0);
     assert.equal(p('link#ss-regional-decisions-style').length, 1);

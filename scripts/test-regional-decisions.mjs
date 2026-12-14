@@ -8,6 +8,7 @@ import { load } from 'cheerio';
 import { finalizeRegionalDecisions, REGIONAL_DECISIONS } from './finalize-regional-decisions.mjs';
 import { REGIONAL_DECISION_MODIFIED } from './regional-decisions-content.mjs';
 import { ASIA_DECISION_MODIFIED } from './tuyhoa-kodai-decisions-content.mjs';
+import { sourceFollowupReviewDate } from './finalize-regional-source-followup.mjs';
 const read = async file => load(await fs.readFile(file, 'utf8'));
 for (const [index, article] of REGIONAL_DECISIONS.entries()) {
   test(`${article.id}: shorter outcome-first content preserves URL, single TOC and source identity`, async () => {
@@ -54,11 +55,11 @@ test('source panels and private sheets describe direct reads and unavailable tra
 });
 test('only the two articles and discovery pages advance, preserving original publication and unrelated reviews', async () => {
   const posts = load(await fs.readFile('post-sitemap.xml', 'utf8'), { xml: true });
-  assert.equal(posts('url').length, 18); assert.equal(posts('lastmod').toArray().filter(n => posts(n).text() === REGIONAL_DECISION_MODIFIED).length, 2);
+  assert.equal(posts('url').length, 18); assert.equal(posts('lastmod').toArray().filter(n => posts(n).text() === REGIONAL_DECISION_MODIFIED).length, 1);
   for (const [i, article] of REGIONAL_DECISIONS.entries()) {
     const p = await read(article.slug + '/index.html');
     for (const n of JSON.parse(p('script.rank-math-schema').text())['@graph'].filter(n => n.dateModified)) {
-      assert.equal(n.dateModified, REGIONAL_DECISION_MODIFIED);
+      assert.equal(n.dateModified, sourceFollowupReviewDate(article.slug, REGIONAL_DECISION_MODIFIED));
       assert.equal(n.datePublished, ['2026-03-28T21:53:35+09:00', '2026-03-07T12:39:00+09:00'][i]);
     }
     assert.match(p('.ss-trust-note').text(), /최종 검토일: 2026-12-14/);

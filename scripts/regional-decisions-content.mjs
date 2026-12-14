@@ -1,8 +1,9 @@
+import { IOANNINA_ARTA_TIMETABLE_URL, ARTA_IOANNINA_TIMETABLE_URL } from './regional-source-followup.mjs';
 export const REGIONAL_DECISION_MODIFIED = '2026-12-14T00:09:00+09:00';
 export const REGIONAL_DECISION_DATE = '2026-12-14';
 export const table = (caption, headings, rows) => `<figure class="wp-block-table ss-place-table"><table><caption>${caption}</caption><thead><tr>${headings.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(row => `<tr><th scope="row">${row[0]}</th>${row.slice(1).map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody></table></figure>`;
 export const route = stages => `<ol class="ss-place-route" aria-label="이동 구간">${stages.map(([title, note]) => `<li><strong>${title}</strong><span>${note}</span></li>`).join('')}</ol>`;
-export const ARTA_DECISION_SUMMARY = '화요일·12월 공통 휴관일과 겨울 무료입장일을 나눠 아르타 방문 목적을 고릅니다. 박물관의 남은 관람 시간, 파리고리티사 공사 공지, 확보하지 못한 왕복 버스 조건을 구분합니다.';
+export const ARTA_DECISION_SUMMARY = '이오아니나 운영사의 양방향 게시표와 박물관 시간을 대조합니다. 일요일 첫 버스의 도착 계산이 무료입장일 관람에 맞는지 살피고, 화요일 휴관·파리고리티사 공사와 실제 예약을 구분합니다.';
 export const CIVITA_DECISION_SUMMARY = '치비타 당일 방문·본 마을 숙박·다리 안 숙박의 차이를 비교합니다. 5유로 기본권, 월요일 매표 창구, 다리까지의 접근과 내부 보행·짐 이동을 분리합니다.';
 export const ARTA_DECISION_SOURCES = [
   ['박물관 시간·요금·공통 방문 안내', 'https://archaeologicalmuseums.culture.gov.gr/en/museum/5df34af3deca5e2d79e8c123/archaeological-museum-of-arta', '원문 열람. 개별 박물관 표와 페이지 하단 공통 안내를 구분.'],
@@ -10,7 +11,9 @@ export const ARTA_DECISION_SOURCES = [
   ['관리기관의 파리고리티사 영문 안내', 'https://efaart.gr/en/mnimeia_parigoritissa-en/', '원문 열람. 하단에 복원 공사 휴관 안내가 남아 있음.'],
   ['문화부 조각 전시의 계절 안내', 'https://archaeologicalmuseums.culture.gov.gr/en/museum/5f9001b032dc212c48701683/sculpture-collection-of-the-parigoritissa-church-arta', '원문 열람. 겨울 요청 방문 표기를 재개관 확인으로 사용하지 않음.'],
   ['KTEL 아르타 시간표', 'https://www.ktelartas.gr/%CE%B4%CF%81%CE%BF%CE%BC%CE%BF%CE%BB%CF%8C%CE%B3%CE%B9%CE%B1/', '직접 본문 확보 실패. 검색 색인은 보였으나 현행 표로 재발행하지 않음.'],
-  ['KTEL 아르타 문의 경로', 'https://www.ktelartas.gr/%CE%B5%CF%80%CE%B9%CE%BA%CE%BF%CE%B9%CE%BD%CF%89%CE%BD%CE%AF%CE%B1/', '운영사 문의 경로 제공. 여행일 왕복 운행·도착 시각은 확보하지 못함.']
+  ['KTEL 아르타 문의 경로', 'https://www.ktelartas.gr/%CE%B5%CF%80%CE%B9%CE%BA%CE%BF%CE%B9%CE%BD%CF%89%CE%BD%CE%AF%CE%B1/', '운영사 문의 경로 제공. 여행일 왕복 운행·도착 시각은 확보하지 못함.'],
+  ['KTEL 이오아니나 → 아르타 게시표', IOANNINA_ARTA_TIMETABLE_URL, '일반 브라우저에서 동적 본문과 요일 체크 표시를 대조. 게시 소요시간 75분. 적용 시작일·여행일 운행·좌석은 미확인.'],
+  ['KTEL 아르타 → 이오아니나 게시표', ARTA_IOANNINA_TIMETABLE_URL, '이오아니나 운영사 화면의 반대 방향을 별도로 대조. 귀환 예시이며 예약·공휴일 운행·막차 확정 아님.']
 ];
 export const CIVITA_DECISION_SOURCES = [
   ['Casa Civita 입장권 안내', 'https://www.casacivitabagnoregio.it/ticket-dingresso/', '원문 열람. 원문 갱신 2026-09-07.'],
@@ -40,15 +43,15 @@ ${table('2026년 12월의 달력 예시 · 공통 안내를 적용한 계획 참
 <h2 id="arta-closure-conflict">겨울 계절표보다 공사 휴관 안내를 먼저 읽는 이유</h2>
 <p><a href="${ARTA_DECISION_SOURCES[1][1]}">2026-02-02 관리기관 공지</a>는 파리고리티사 휴관을 연장하고 재개관은 새 공지로 알린다고 설명합니다. 이번에 읽은 <a href="${ARTA_DECISION_SOURCES[2][1]}">관리기관 영문 소개</a> 하단에도 복원 공사로 일반 공개를 중단한다는 안내가 남아 있습니다.</p>
 <p>반면 <a href="${ARTA_DECISION_SOURCES[3][1]}">문화부 조각 전시 페이지</a>에는 겨울 요청 방문과 5유로 표가 남아 있습니다. 계절별 시간·가격의 존재만으로 공사 종료나 요청 승인이 확인되지는 않습니다. <strong>이번에는 내부 관람을 확정 코스에서 제외</strong>하고, 이 장소가 여행의 주목적일 때만 관리기관에 재개관·조각 전시 접근을 구분해 묻도록 정리했습니다. 공지의 문의 번호는 <a href="tel:+302681024636">+30 26810 24636</a>입니다.</p>
-<h2 id="arta-weekday-buses">왕복 버스가 확보돼야 당일치기와 1박을 고를 수 있습니다</h2>
-<p><a href="${ARTA_DECISION_SOURCES[4][1]}">KTEL 공식 시간표</a>는 이번 직접 조회에서 본문을 확보하지 못했습니다. 검색 색인은 보였지만 수집 시점이 다른 자료이므로, 예전 글의 요일별 시각을 현행 출발표처럼 재게시하지 않았습니다. 이 글에는 예약 가능한 왕복편·운임·버스 소요시간이 확정값으로 들어 있지 않습니다.</p>
-${table('교통이 정해진 뒤의 선택', ['조건', '맞는 판단'], [
-  ['개관일에 박물관 입구까지 이르게 도착하고 귀환도 확보', '박물관을 먼저 두고 남은 시간에 석교 외부를 검토'],
-  ['무료입장일이지만 이른 도착·귀환 연결 없음', '입장료 절약만으로 당일치기를 확정하지 않음'],
-  ['늦게 도착하고 다음 날이 화요일', '1박만 추가해도 박물관 휴관 문제는 해결되지 않음'],
-  ['석교 외부만 목적', '실내 전시를 빼고 실제 왕복 교통과 현장 접근을 기준으로 결정']
+<h2 id="arta-weekday-buses">일요일 무료입장과 이오아니나 첫 버스는 맞지 않을 수 있습니다</h2>
+<p><a href="${ARTA_DECISION_SOURCES[4][1]}">KTEL 아르타 시간표</a>는 직접 본문 확보에 실패했습니다. 검색 색인은 보였지만 수집 시점이 다른 자료이므로, 예전 글의 요일별 시각을 현행 출발표처럼 재게시하지 않았습니다. 대신 <a href="${ARTA_DECISION_SOURCES[6][1]}">이오아니나 운영사의 가는 방향</a>과 <a href="${ARTA_DECISION_SOURCES[7][1]}">오는 방향</a>을 일반 브라우저에서 열고 요일별 체크 표시를 대조했습니다. 아래는 전체 시간표가 아닌 선택 예시이며, 적용 시작일·여행일 운행·좌석·공휴일 변경은 미확인입니다.</p>
+${table('이오아니나→아르타 / 아르타 귀환 게시표 발췌 · 도착은 게시 소요시간 75분을 더한 계산이며 실제 도착 확정 아님', ['요일', '가는 편 / 귀환 출발', '박물관과의 관계'], [
+  ['월~금', '08:15 → 09:30<br>귀환 15:15', '화요일은 박물관 휴관. 다른 개관일도 정류장↔박물관 이동을 별도로 뺌'],
+  ['토요일', '09:00 → 10:15<br>귀환 14:00', '귀환 출발에 맞춰 박물관에서 먼저 나와야 함'],
+  ['일요일', '첫 출발 14:00 → 15:15<br>귀환 18:30', '박물관 게시 폐관 15:30까지 정류장 기준 15분뿐']
 ])}
-<p id="arta-booking-sheet"><a href="/assets/arta-visit-check.txt" download>아르타 방문 결정표</a>에는 양방향의 날짜·정류장·출발·도착, 박물관 입구 도착과 회신을 적습니다. <a href="${ARTA_DECISION_SOURCES[5][1]}">KTEL 문의 경로</a>에는 도시 이름만이 아니라 방문일과 양방향 구간을 지정해 문의하세요. 버스표·개관을 확보한 다음에만 <a href="/tools/stay-compare/">원화 입력 숙소 비교기</a>로 넘어갑니다.</p>`;
+<p><strong>12월 20일 무료입장만 보고 이 일요일 첫 버스를 고르면 박물관 관람은 성립하기 어렵습니다.</strong> 15:15는 정류장 도착 계산이고 박물관 입구 도착은 더 늦어집니다. 공통 최종 입장 참고 경계 15:10보다도 늦으므로, 미확인 택시 연결로 해결됐다고 가정하지 않습니다. 박물관이 필수라면 전날 도착 또는 다른 개관일의 실제 왕복편을 먼저 확보하세요. 월요일 늦게 도착해 1박해도 다음 날 화요일 휴관 문제는 남습니다.</p>
+<p id="arta-booking-sheet"><a href="/assets/arta-visit-check.txt" download>아르타 방문 결정표</a>에 게시표와 여행일 확정편을 나눠 적습니다. <a href="${ARTA_DECISION_SOURCES[5][1]}">KTEL 문의 경로</a>에는 날짜·양방향 구간·정류장을 지정하고 도착 예상과 공휴일 변경을 문의하세요. 버스표·개관을 확보한 다음에만 <a href="/tools/stay-compare/">원화 입력 숙소 비교기</a>로 넘어갑니다.</p>`;
 
 export const CIVITA_DECISION_BODY = `<p class="ss-place-answer"><strong>입장료를 아끼려는 이유만으로 치비타 안 1박을 고르지 마세요.</strong> 기본 입장권은 5유로이고 내부 숙박객 면제 안내가 있지만, 숙박비 차이·짐 운반·늦은 다리 통과와 체크인은 별도 조건입니다. 당일 방문과 본 마을 숙박, 다리 안 숙박을 먼저 구분하면 불필요한 예약을 줄일 수 있습니다.</p><p>2026-12-14 운영사·관광청 공개 자료 대조입니다. 직접 걷거나 숙박한 기록이 아니며 버스·지원 차량 예약은 실행하지 않았습니다.</p>
 <h2 id="civita-four-points">반뇨레조에 내린 뒤에도 세 구간이 남습니다</h2>
