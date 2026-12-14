@@ -16,7 +16,7 @@ for (const [i, article] of ASIA_DECISIONS.entries()) {
     const text = p('.ss-post-body').text().replace(/\s+/g, ' ').trim();
     assert.ok(text.length < [4407, 4426][i] * .8);
     assert.equal(p('.ss-post-body>.ss-place-answer').length, 1);
-    assert.equal(p('.ss-place-table').length, article.id === 'kodai' ? 4 : 2);
+    assert.equal(p('.ss-place-table').length, article.id === 'kodai' ? 4 : 3);
     assert.equal(p('.ss-place-route>li').length, 4);
     assert.equal(p('.ss-post-body form, .ss-post-body iframe').length, 0);
     assert.equal(p('link#ss-regional-decisions-style').length, 1);
@@ -51,7 +51,7 @@ test('home retains this batch choices while the unchanged post keeps its earlier
   assert.equal(home('#ss-home-regional-decisions a').length, 8);
   for (const article of ASIA_DECISIONS) assert.equal(home(`#ss-home-${article.id}-decision a`).length, 1);
   const posts = load(await fs.readFile('post-sitemap.xml', 'utf8'), { xml: true });
-  assert.equal(posts('lastmod').toArray().filter(n => posts(n).text() === ASIA_DECISION_MODIFIED).length, 1);
+  assert.equal(posts('lastmod').toArray().filter(n => posts(n).text() === ASIA_DECISION_MODIFIED).length, 0);
 });
 
 test('new finalizer is idempotent including worksheets and does not modify the earlier regional articles', async () => {

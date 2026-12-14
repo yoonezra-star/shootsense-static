@@ -1,14 +1,16 @@
 import { table, route } from './regional-decisions-content.mjs';
-import { KODAI_ROAD_NOTICE_URL, KODAI_ROAD_PDF_URL, KODAI_TOLL_GAZETTE_URL } from './regional-source-followup.mjs';
+import { KODAI_ROAD_NOTICE_URL, KODAI_ROAD_PDF_URL, KODAI_TOLL_GAZETTE_URL, VIETNAM_RAIL_TIMETABLE_URL, TUYHOA_AIRPORT_ROUTE_URL } from './regional-source-followup.mjs';
 export const ASIA_DECISION_MODIFIED = '2026-12-14T00:35:00+09:00';
-export const TUYHOA_DECISION_SUMMARY = '관광청의 현재 Phu Yen 제목과 닥락성 해안 설명을 맞추고, 투이호아 공항·역에서 시작하는 픽업을 구분합니다. 도심 체류와 해안 왕복을 견적 범위·귀환 조건으로 비교합니다.';
+export const TUYHOA_DECISION_SUMMARY = '투이호아 공항 TBB와 철도역 픽업을 구분합니다. 공식 철도표의 역 출발시각·다음 날 표시를 읽고, 새벽 하차의 객실 입실과 해안 왕복·출발일 연결을 따로 정합니다.';
 export const KODAI_DECISION_SUMMARY = '관측소 방문 회신과 산 위 이동을 연결합니다. 공식 관보의 차종별 통행료를 e-pass 발급비와 구분하고, 지정 도로의 12m 초과 차량 제한·견적 포함 범위를 따로 대조합니다.';
 export const TUYHOA_DECISION_SOURCES = [
   ['국가관광청 Phu Yen 소개', 'https://vietnam.travel/place-to-go/south-central-coast-central-highlands/phu-yen/', '원문과 직접 HTTP 200 확인. 현재 제목은 Phu Yen, 본문은 닥락성의 푸옌 해안으로 설명.'],
   ['닥락성 2025-07-01 통합 발표', 'https://daklak.gov.vn/web/english/-/announcement-of-resolutions-and-decisions-on-the-reorganization-of-administrative-units-in-dak-lak-province-new-', '원문 열람. 개별 숙소 주소를 행정구역별로 변환·인증한 것은 아님.'],
   ['철도 공식 구매 안내', 'https://giavere.dsvn.vn/dsvn/huong-dan-mua-ve', '원문 열람. 승객 정보·공식 구매 경로 확인. 실제 조회·결제·발권 시험 없음.'],
   ['베트남 철도 판매 경로', 'https://dsvn.vn/', '공식 구매 안내가 제시하는 판매 경로. 날짜별 열차·잔여 좌석을 조회하지 않음.'],
-  ['국가 수문기상예보센터', 'https://nchmf.gov.vn/Kttv/vi-VN/1/index.html?cul=vi-VN&tabid=1', '이번 원문 조회는 실패. 해당 해안의 현재 예보·통제를 확보한 것으로 표시하지 않음.']
+  ['국가 수문기상예보센터', 'https://nchmf.gov.vn/Kttv/vi-VN/1/index.html?cul=vi-VN&tabid=1', '이번 원문 조회는 실패. 해당 해안의 현재 예보·통제를 확보한 것으로 표시하지 않음.'],
+  ['베트남 철도 남북 통일선 게시표', VIETNAM_RAIL_TIMETABLE_URL, '일반 브라우저의 Sài Gòn→Hà Nội 표와 각 역 출발·+1·미정차 범례를 대조. 적용 시작일·여행일 운행·좌석·실제 도착은 미확인.'],
+  ['베트남항공 호찌민→투이호아 안내', TUYHOA_AIRPORT_ROUTE_URL, '원문과 브라우저 본문에서 목적 공항 Tuy Hoa·TBB를 확인. 게시 운임·빈도를 실제 예약 결과나 현재 픽업 견적으로 사용하지 않음.']
 ];
 export const KODAI_DECISION_SOURCES = [
   ['IIA 관측소 방문 안내', 'https://www.iiap.res.in/outreach/visit-us/visiting-kso/', '원문 열람. 원문 갱신 2024-11-20. 신청 링크는 열지 못했고 제출·승인 시험 없음.'],
@@ -30,8 +32,16 @@ ${table('검색 결과와 예약 확인서의 이름을 읽는 순서', ['표기
 <p>근거가 되는 <a href="${TUYHOA_DECISION_SOURCES[1][1]}">닥락성의 2025-07-01 발표</a>는 옛 닥락·푸옌의 통합을 설명합니다. 행정 이름이 다르게 적혔다는 이유만으로 예약 오류라고 단정하거나, 이 글로 개별 건물의 새 주소를 인증하지 않습니다. 이름보다 업체명·입구 지도 지점·선택한 도착편이 같은지를 대조하는 편이 목적에 맞습니다.</p>
 <h2 id="tuyhoa-arrival-identity">픽업 요청의 첫 줄은 공항인지 역인지입니다</h2>
 <p>관광청은 Tuy Hoa Airport와 Tuy Hoa station을 각각 소개합니다. 항공편으로 들어오면 공항의 만남 출구, 열차로 들어오면 표에 적힌 하차 날짜·역의 만남 지점을 차량 업체에 전달합니다. ‘Tuy Hoa 픽업’만으로는 출발 지점이 정해지지 않습니다.</p>
+<p><a href="${TUYHOA_DECISION_SOURCES[6][1]}">베트남항공의 목적 공항 표기</a>는 <strong>Tuy Hoa · TBB</strong>입니다. 숙소 주소에 Dak Lak이 적혀 있어도 항공권의 목적 공항을 성 이름만으로 고르지 않습니다. 픽업에는 TBB와 항공편·현지 날짜를, 철도에는 실제 하차역과 열차·날짜를 각각 전달하세요. 항공사의 게시 최저가·운항 빈도는 이 글에서 조회한 좌석·운임이 아닙니다.</p>
 ${route([['도착표의 시설·현지 날짜', '공항 / Tuy Hoa역 / 별도 차량 하차'], ['정확한 만남 지점', '짐 수령·열차 하차 뒤의 위치'], ['숙소 실제 입구', '차량 하차가 입구까지인지'], ['해안 방문은 별도 계약', '왕복·대기·마지막 하차 범위']])}
 <p><a href="${TUYHOA_DECISION_SOURCES[2][1]}">베트남 철도 구매 안내</a>는 공식 경로 <a href="${TUYHOA_DECISION_SOURCES[3][1]}">dsvn.vn</a>과 승객 정보의 정확성을 설명합니다. 출발지·Tuy Hoa 하차 날짜·열차·발권 상태를 공식 예약 내역에서 맞춘 뒤 픽업을 요청하세요. 카드 결제 알림만을 탑승표로 취급하지 않습니다. 여권번호·예약코드·결제 인증번호는 이 사이트나 공개 결정표에 보내지 않습니다.</p>
+<p><a href="${TUYHOA_DECISION_SOURCES[5][1]}">철도 공식 게시표</a>는 하단에 <strong>각 역의 출발시각, +1은 다음 날, —는 미정차</strong>라고 안내합니다. 투이호아 행의 시각을 곧바로 도착·픽업 시각으로 옮기지 마세요. 아래는 읽는 방법을 위한 발췌이며 적용 시작일·여행일 운행·좌석은 확인하지 않았습니다.</p>
+${table('Sài Gòn→Hà Nội 방향 게시표 발췌 · 도착시각이나 발권 가능 여부가 아닙니다', ['열차', 'Sài Gòn역 게시 출발', 'Tuy Hoà역 게시 출발'], [
+  ['SE8', '06:00', '16:10 · 같은 날'],
+  ['SE4', '19:20', '04:55+1 · 다음 날'],
+  ['SE10', '13:15', '— · 게시표상 미정차']
+])}
+<p><strong>12월 20일 출발에 +1을 적용하면 12월 21일</strong>이라는 날짜 해석 예시입니다. 해당 날짜 열차를 조회한 결과가 아니며, SE4의 04:55+1도 도착 확정값이 아닙니다. 이 표의 날짜 기준은 방향의 시작역 Sài Gòn입니다. 이미 다음 날인 중간역 승차일에 +1을 한 번 더 더하지 말고, 발권 내역의 하차 날짜·도착과 당일 지연을 픽업 업체에 대조하세요. ‘—’도 시간이 미정이라는 뜻으로 바꿔 읽지 않습니다.</p>
 <h2 id="tuyhoa-coast-choice">도심 체류와 해안 왕복은 견적의 끝점이 다릅니다</h2>
 ${table('관광청이 소개한 목적을 실제 이동 계약으로 나누기', ['여행 목적', '견적에 담을 범위', '같은 상품으로 보지 않을 것'], [
   ['도심 체류·냔 산과 냔 탑', '숙소부터 실제 방문 입구까지의 접근·귀환', '정상 유산까지 모두 평지 도보라는 가정'],
@@ -41,6 +51,7 @@ ${table('관광청이 소개한 목적을 실제 이동 계약으로 나누기',
 <p>같은 ‘해안 투어’라도 <strong>내려주기만 하는 편도, 현장에서 기다리는 차량, 여러 방문지와 숙소 복귀를 포함한 왕복</strong>은 다릅니다. 가격을 받기 전에 이 범위를 정해야 저렴한 견적에서 빠진 귀환을 알아볼 수 있습니다. 현재 차량비·입장료·소요시간은 조사하지 않았으므로 숫자로 된 추천 코스나 최저가 순위는 싣지 않았습니다.</p>
 <h2 id="tuyhoa-weather-scope">2박 일정에서는 해안 방문을 옮기기 전에 출발편부터 봅니다</h2>
 <p><span id="tuyhoa-two-night-case"></span>첫날 저녁 도착·둘째 날 체류·셋째 날 출발이라는 <strong>편집 가정</strong>이라면, 첫날은 도착 시설에서 숙소까지, 둘째 날은 목적이 분명한 해안 왕복 한 묶음, 마지막 날은 짐과 공항·역 연결을 먼저 둡니다. 둘째 날의 방문이 취소됐다고 먼 해안을 출발일로 자동 이동시키지는 않습니다.</p>
+<p>새벽 열차 하차를 고르면 <strong>도착일과 객실 사용을 시작할 날짜</strong>가 달라질 수 있습니다. 숙소에 새벽 객실 사용이 보장된 예약인지, 입실 전 짐 보관만 가능한지, 그동안 어디서 기다릴지를 구분해 답을 받으세요. 짐을 맡길 수 있다는 답은 객실에서 쉴 수 있다는 뜻이 아니므로, 교통비 절약만으로 전날 숙박을 자동 삭제하지 않습니다.</p>
 <p>관광청의 9~12월 강우 설명은 기후 경향입니다. <a href="${TUYHOA_DECISION_SOURCES[4][1]}">국가 예보센터</a>의 해당 해안 위치·발표 시각·적용 기간과 운영자·현지 통제를 별도로 봐야 합니다. 이번에는 현재 해상 공지를 확보하지 못했으므로 바다 활동을 진행해도 된다는 판단을 제공하지 않습니다. 내륙 닥락의 기온 하나를 해안 바람·파도 상태로 바꾸지 않습니다.</p>
 <p id="tuyhoa-confirmation-sheet"><a href="/assets/tuyhoa-arrival-coast.txt" download>투이호아 도착·해안 계약 결정표</a>에 도착 시설, 입구, 편도·대기·왕복 범위와 변경 때 귀환을 적습니다. 남은 질문은 ‘지역 전체가 좋은가’보다 ‘이 도착편에서 이 숙소, 이 해안 방문을 어떻게 왕복할까’입니다. 숙박비를 비교할 때는 <a href="/tools/stay-compare/">원화 입력 숙소 비교기</a>의 통화를 구분하세요.</p>`;
 
