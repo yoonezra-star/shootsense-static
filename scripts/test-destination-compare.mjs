@@ -5,7 +5,7 @@ import path from 'node:path';
 import os from 'node:os';
 import { load } from 'cheerio';
 import { DESTINATION_IDS, DESTINATION_ROUTE, COMPARE_CRITERIA, normalizeDestinationSelection, readDestinationSelection, destinationSelectionUrl, destinationComparisonText } from '../assets/destination-compare-model.js';
-import { DESTINATIONS, DESTINATION_PUBLISHED } from './destination-compare-content.mjs';
+import { DESTINATIONS, DESTINATION_PUBLISHED, DESTINATION_MODIFIED } from './destination-compare-content.mjs';
 import { buildDestinationCompare } from './build-destination-compare.mjs';
 import { readHubEntries } from './build-guide-hub.mjs';
 const read = async file => load(await fs.readFile(file, 'utf8'));
@@ -44,7 +44,7 @@ test('new page identity, disabled fallback and public structured data are consis
   assert.equal(p('#destination-table-wrap[hidden]').length, 1); assert.equal(p('.ss-destination-choices details').length, 3);
   assert.match(p('noscript').text(), /선택 정보는 제출되지 않습니다/);
   const graph = JSON.parse(p('script.rank-math-schema').text())['@graph'];
-  assert.equal(graph[0].dateModified, DESTINATION_PUBLISHED); assert.equal(graph[1]['@type'], 'WebApplication');
+  assert.equal(graph[0].datePublished, DESTINATION_PUBLISHED); assert.equal(graph[0].dateModified, DESTINATION_MODIFIED); assert.equal(graph[1]['@type'], 'WebApplication');
   assert.equal(p('script[src*="googlesyndication"],ins.adsbygoogle').length, 0);
 });
 test('every comparison statement has an existing source fragment and uses the article review timestamp', async () => {

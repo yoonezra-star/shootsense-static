@@ -1,4 +1,5 @@
 export const DESTINATION_PUBLISHED = '2026-12-16T17:18:04+09:00';
+export const DESTINATION_MODIFIED = '2026-12-16T23:09:46+09:00';
 export const DESTINATION_TITLE = '여행지 준비 조건 비교';
 export const DESTINATION_DESCRIPTION = '치비타·투이호아·아르타의 도착 동선, 숙박 위치, 귀환 연결과 미확인 조건을 비교합니다. 원문 근거와 준비표를 함께 제공합니다.';
 export const DESTINATIONS = [

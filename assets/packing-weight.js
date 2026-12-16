@@ -1,4 +1,4 @@
-import { calculatePacking, PACKING_EXAMPLE, packingKg, packingComparison, packingReport } from './packing-weight-math.js';
+import { calculatePacking, PACKING_EXAMPLE, packingKg, packingComparison, packingReport, hasPackingData } from './packing-weight-math.js';
 import { MAX_PACKING_FILE_BYTES, parsePackingPlan, serializePackingPlan } from './packing-plan-file.js';
 import { comparePackedWeight, packedDifference, packedWeightReport } from './packing-scale-math.js';
 const form = document.getElementById('packing-form');
@@ -7,6 +7,7 @@ if (form) {
   const rows = byId('rows'); let serial = 0; let example = false; let edited = false; let restored = false;
   const fileInput = byId('file'); let pendingPlan = null; let importSequence = 0;
   const scale = { a: byId('scale-a'), b: byId('scale-b') }; let scaleConfirmed = false;
+  let lastInputState = '';
   const collectMeasurements = () => ({ a: scale.a.value, b: scale.b.value });
   const controls = { bagA: byId('tare-a'), bagB: byId('tare-b'), useB: byId('use-b'), limitA: byId('limit-a'), limitB: byId('limit-b'), combined: byId('combined') };
   const plus = document.createElement('img'); plus.src = '/assets/icons/plus.svg'; plus.alt = ''; plus.width = 18; plus.height = 18; byId('add').prepend(plus);
@@ -33,6 +34,9 @@ if (form) {
   }
   function render() {
     const input = collect(); const r = calculatePacking(input);
+    const state = JSON.stringify([input, collectMeasurements()]);
+    if (lastInputState && state !== lastInputState) scaleConfirmed = false;
+    lastInputState = state;
     controls.bagB.disabled = controls.limitB.disabled = !input.useB;
     scale.b.disabled = !input.useB;
     rows.querySelectorAll('option[value=b]').forEach(o => { o.disabled = !input.useB; });
@@ -94,12 +98,19 @@ if (form) {
     discardImport(); if (example) edited = true; byId('message').textContent = ''; byId('file-error').textContent = '';
     byId('file-message').textContent = staged ? '현재 입력이 바뀌어 파일 미리보기를 취소했습니다.' : ''; render();
   }
-  form.addEventListener('input', event => { if (event.target !== fileInput) changed(); });
-  form.addEventListener('change', event => { if (event.target !== fileInput) render(); });
+  const inputChanged = event => { if (event.target !== fileInput && JSON.stringify([collect(), collectMeasurements()]) !== lastInputState) changed(); };
+  form.addEventListener('input', inputChanged);
+  form.addEventListener('change', inputChanged);
   byId('add').addEventListener('click', () => { addItem(); changed(); rows.lastElementChild.querySelector('[data-field=name]').focus(); });
   rows.addEventListener('click', event => { const button = event.target.closest('[data-remove]'); if (!button) return; const row = button.parentElement; const next = row.nextElementSibling || row.previousElementSibling; row.remove(); changed(); (next?.querySelector('[data-field=name]') || byId('add')).focus(); });
-  byId('example').addEventListener('click', () => { discardImport(); example = true; edited = false; restored = false; fill(PACKING_EXAMPLE); byId('file-message').textContent = ''; byId('file-error').textContent = ''; });
-  byId('clear').addEventListener('click', () => { discardImport(); example = false; edited = false; restored = false; fill({}); byId('file-message').textContent = ''; byId('file-error').textContent = ''; controls.bagA.focus(); });
+  byId('example').addEventListener('click', () => {
+    if (hasPackingData(collect(), collectMeasurements()) && !window.confirm('현재 입력을 가상 예시로 바꿀까요? 파일로 저장하지 않은 내용은 복구할 수 없습니다.')) return;
+    discardImport(); example = true; edited = false; restored = false; fill(PACKING_EXAMPLE); byId('file-message').textContent = ''; byId('file-error').textContent = '';
+  });
+  byId('clear').addEventListener('click', () => {
+    if (hasPackingData(collect(), collectMeasurements()) && !window.confirm('현재 입력을 모두 비울까요? 파일로 저장하지 않은 내용은 복구할 수 없습니다.')) return;
+    discardImport(); example = false; edited = false; restored = false; fill({}); byId('file-message').textContent = ''; byId('file-error').textContent = ''; controls.bagA.focus();
+  });
   byId('download').addEventListener('click', () => {
     const blob = new Blob([packingReport(collect(), example ? (edited ? '가상 예시에서 수정한 입력' : '가상 예시') : '직접 입력'), '\n', packedWeightReport(collect(), collectMeasurements(), scaleConfirmed)], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'packing-weight.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); byId('message').textContent = '현재 입력과 미확인 조건을 준비표에 담았습니다.';

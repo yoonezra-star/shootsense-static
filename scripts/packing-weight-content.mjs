@@ -1,6 +1,6 @@
 export const PACKING_ROUTE = '/tools/packing-weight/';
 export const PACKING_PUBLISHED = '2026-12-14T23:36:00+09:00';
-export const PACKING_MODIFIED = '2026-12-16T16:56:59+09:00';
+export const PACKING_MODIFIED = '2026-12-16T23:09:46+09:00';
 export const PACKING_TITLE = '짐 무게 배분기';
 export const PACKING_DESCRIPTION = '가방·물품의 목록 합계와 포장 후 실측 무게를 비교하고 개별·합산 한도를 검토합니다. 개인 준비 파일은 내 기기에 저장·복원합니다.';
 const icon = name => `<img src="/assets/icons/${name}.svg" alt="" width="18" height="18">`;

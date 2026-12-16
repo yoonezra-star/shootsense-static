@@ -23,6 +23,11 @@ export function parsePackingNumber(value, unit = 'g') {
   return n;
 }
 export const packingKg = grams => new Intl.NumberFormat('ko-KR', { minimumFractionDigits: 2, maximumFractionDigits: 3 }).format(grams / 1000) + ' kg';
+export function hasPackingData(input = {}, measurements = {}) {
+  if (input.useB === true || ['bagA', 'bagB', 'limitA', 'limitB', 'combined'].some(key => String(input[key] ?? '').trim() !== '')) return true;
+  if (['a', 'b'].some(key => String(measurements[key] ?? '').trim() !== '')) return true;
+  return Array.isArray(input.items) && input.items.some(item => String(item.name ?? '').trim() !== '' || String(item.grams ?? '').trim() !== '' || !['', '1'].includes(String(item.quantity ?? '').trim()) || item.bag === 'b' || item.included === false);
+}
 export function weightStatus(grams, limit, complete) {
   if (limit === null) return 'unknown';
   if (grams > limit) return 'over';

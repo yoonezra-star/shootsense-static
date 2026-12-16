@@ -66,6 +66,6 @@ export async function finalizePackingDiscovery(root = process.cwd()) {
   const indexFile = path.join(root, 'sitemap_index.xml'); const index = load(await fs.readFile(indexFile, 'utf8'), { xml: true });
   index('sitemap').filter((_, n) => index(n).find('loc').text() === origin + '/page-sitemap.xml').find('lastmod').text(PACKING_MODIFIED);
   await writeFileUtf8(indexFile, index.xml().trimEnd() + '\n');
-  return { indexedTools: 6, homePromotion: 1, inputPersistence: false };
+  return { homePromotion: 1, inputPersistence: false };
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) console.log(JSON.stringify(await buildPackingWeight()));

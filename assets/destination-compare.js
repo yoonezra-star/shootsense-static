@@ -5,6 +5,10 @@ if (form) {
   const controls = [...form.querySelectorAll('input[data-destination]')];
   const byId = id => document.getElementById('destination-' + id);
   let renderRevision = 0;
+  function sourceLink(href, label) {
+    const a = document.createElement('a'); a.href = href; a.textContent = label; a.target = '_blank'; a.rel = 'noopener'; a.title = '새 탭에서 원문 근거 열기';
+    a.setAttribute('data-tool-navigation', 'new-tab'); a.setAttribute('aria-description', '새 탭에서 열립니다. 현재 비교 선택은 이 탭에 유지됩니다.'); return a;
+  }
   const selected = () => normalizeDestinationSelection(controls.filter(input => input.checked).map(input => input.value));
   function fillFromUrl() { const ids = readDestinationSelection(location.search); controls.forEach(input => { input.checked = ids.includes(input.value); }); }
   function render(updateUrl = false) {
@@ -23,7 +27,7 @@ if (form) {
         const row = document.createElement('tr'); const label = document.createElement('th'); label.scope = 'row'; label.textContent = criterion; row.append(label);
         for (const place of places) {
           const td = document.createElement('td'); const p = document.createElement('p'); p.textContent = place.criteria[index].text;
-          const a = document.createElement('a'); a.href = place.articleUrl + '#' + place.criteria[index].anchor; a.textContent = place.name + ' 원문 근거'; a.target = '_blank'; a.rel = 'noopener'; a.title = '새 탭에서 원문 근거 열기';
+          const a = sourceLink(place.articleUrl + '#' + place.criteria[index].anchor, place.name + ' 원문 근거');
           td.append(p, a); row.append(td);
         }
         byId('body').append(row);
@@ -31,7 +35,7 @@ if (form) {
       const row = document.createElement('tr'); const label = document.createElement('th'); label.scope = 'row'; label.textContent = '자료의 범위'; row.append(label);
       for (const place of places) {
         const td = document.createElement('td'); const date = document.createElement('p'); date.textContent = '원문 자료 검토 ' + place.reviewedAt.slice(0, 10);
-        const scope = document.createElement('p'); scope.textContent = place.scope; const a = document.createElement('a'); a.href = place.articleUrl + '#ss-' + place.id + '-source-review'; a.textContent = '출처와 확인 상태'; a.target = '_blank'; a.rel = 'noopener'; a.title = '새 탭에서 출처와 확인 상태 열기'; td.append(date, scope, a); row.append(td);
+        const scope = document.createElement('p'); scope.textContent = place.scope; const a = sourceLink(place.articleUrl + '#ss-' + place.id + '-source-review', '출처와 확인 상태'); td.append(date, scope, a); row.append(td);
       }
       byId('body').append(row);
     }

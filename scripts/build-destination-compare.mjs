@@ -6,7 +6,7 @@ import { escapeHtml as e, writeFileUtf8 } from './lib/static-site-utils.mjs';
 import { protectToolLinks } from './preserve-tool-navigation.mjs';
 import { setRegionalReviewDate } from './finalize-regional-decisions.mjs';
 import { DESTINATION_ROUTE, COMPARE_CRITERIA } from '../assets/destination-compare-model.js';
-import { DESTINATION_PUBLISHED, DESTINATION_TITLE, DESTINATION_DESCRIPTION, DESTINATIONS } from './destination-compare-content.mjs';
+import { DESTINATION_PUBLISHED, DESTINATION_MODIFIED, DESTINATION_TITLE, DESTINATION_DESCRIPTION, DESTINATIONS } from './destination-compare-content.mjs';
 const origin = 'https://shootsense.com';
 const serialize = $ => $.html().replace(/^[\t ]+$/gm, '').trimEnd() + '\n';
 const icon = name => `<img src="/assets/icons/${name}.svg" alt="" width="18" height="18">`;
@@ -39,34 +39,40 @@ export async function buildDestinationCompare(root = process.cwd(), verifySource
   $('link[rel=canonical]').attr('href', origin + DESTINATION_ROUTE); $('meta[property="og:url"]').attr('content', origin + DESTINATION_ROUTE); $('meta[name=robots]').attr('content', 'index, follow'); $('meta[property="og:type"]').attr('content', 'website');
   $('meta[property^="article:"],meta[name^="twitter:label"],meta[name^="twitter:data"],script[src*="googlesyndication"],ins.adsbygoogle,script[type=module]').remove();
   $('script.rank-math-schema').text(JSON.stringify({ '@context': 'https://schema.org', '@graph': [
-    { '@type': 'WebPage', '@id': origin + DESTINATION_ROUTE + '#webpage', url: origin + DESTINATION_ROUTE, name: DESTINATION_TITLE, description: DESTINATION_DESCRIPTION, datePublished: DESTINATION_PUBLISHED, dateModified: DESTINATION_PUBLISHED, inLanguage: 'ko-KR' },
+    { '@type': 'WebPage', '@id': origin + DESTINATION_ROUTE + '#webpage', url: origin + DESTINATION_ROUTE, name: DESTINATION_TITLE, description: DESTINATION_DESCRIPTION, datePublished: DESTINATION_PUBLISHED, dateModified: DESTINATION_MODIFIED, inLanguage: 'ko-KR' },
     { '@type': 'WebApplication', name: DESTINATION_TITLE, url: origin + DESTINATION_ROUTE, applicationCategory: 'TravelApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', isAccessibleForFree: true }
   ] }));
   $('#masthead .ss-tools-link a').attr({ target: '_blank', rel: 'noopener', 'aria-current': 'location' }).closest('.menu-item').addClass('current-menu-item');
   const cover = records[0].photo.variants.at(-1);
   $('meta[property="og:image"],meta[property="og:image:secure_url"],meta[name="twitter:image"]').attr('content', origin + cover.src);
   $('meta[property="og:image:width"]').attr('content', String(cover.width)); $('meta[property="og:image:height"]').attr('content', String(cover.height)); $('meta[property="og:image:alt"]').attr('content', records[0].photo.alt);
-  setRegionalReviewDate($, DESTINATION_PUBLISHED); $('head').append('<link id="ss-destination-style" rel="stylesheet" href="/assets/destination-compare.css"><script id="ss-destination-script" type="module" src="/assets/destination-compare.js"></script>');
+  setRegionalReviewDate($, DESTINATION_MODIFIED); $('head').append('<link id="ss-destination-style" rel="stylesheet" href="/assets/destination-compare.css"><script id="ss-destination-script" type="module" src="/assets/destination-compare.js"></script>');
   $('head').append('<script id="destination-data" type="application/json">' + JSON.stringify(records).replaceAll('<', '\\u003c') + '</script>');
   protectToolLinks($, DESTINATION_ROUTE); await writeFileUtf8(path.join(root, 'tools/destination-compare/index.html'), serialize($));
   return { route: DESTINATION_ROUTE, destinations: records.length, criteria: COMPARE_CRITERIA.length };
 }
 export async function finalizeDestinationDiscovery(root = process.cwd()) {
   await buildDestinationCompare(root, true);
+  const modifiedByRoute = new Map([[DESTINATION_ROUTE, DESTINATION_MODIFIED]]);
   for (const relative of ['index.html', 'guides/index.html', 'privacy-policy/index.html']) {
     const file = path.join(root, relative); const p = load((await fs.readFile(file, 'utf8')).trimEnd());
     if (relative === 'privacy-policy/index.html') { p('#destination-compare-privacy').remove(); p('.ss-page').first().append('<section id="destination-compare-privacy"><h2>여행지 준비 조건 비교의 선택 정보</h2><p>여행지 선택은 브라우저에서 처리하며 자동 저장하거나 별도 비교 API로 보내지 않습니다. 선택한 공개 여행지 식별자는 페이지 주소의 places 항목에 포함되고, 비교 주소 복사·공유·다시 열기 때도 전달될 수 있습니다. 호스팅 접속·성능 분석 기능이 해당 주소를 받을 수 있습니다. 주소에는 이름·예약번호 등 개인정보를 넣지 마세요. 준비표 다운로드는 선택한 공개 자료를 담은 내 기기의 텍스트 파일이며 비교 주소 복사는 사용자 명령으로만 클립보드를 사용합니다. 파일·인쇄본과 주소의 보관·공유는 이용자가 관리합니다.</p></section>'); }
-    setRegionalReviewDate(p, DESTINATION_PUBLISHED); await writeFileUtf8(file, serialize(p));
+    const prior = p('meta[property="og:updated_time"]').attr('content');
+    const modified = Date.parse(prior) > Date.parse(DESTINATION_MODIFIED) ? prior : DESTINATION_MODIFIED;
+    setRegionalReviewDate(p, modified); modifiedByRoute.set(relative === 'index.html' ? '/' : '/' + relative.replace(/index\.html$/, ''), modified);
+    await writeFileUtf8(file, serialize(p));
   }
   const mapFile = path.join(root, 'page-sitemap.xml'); const map = load(await fs.readFile(mapFile, 'utf8'), { xml: true });
   for (const route of ['/', '/guides/', '/privacy-policy/', DESTINATION_ROUTE]) {
+    const modified = modifiedByRoute.get(route);
     const item = map('url').filter((_, node) => map(node).find('loc').text() === origin + route);
-    if (!item.length) map('urlset').append(`<url><loc>${origin + route}</loc><lastmod>${DESTINATION_PUBLISHED}</lastmod></url>`);
-    else if (item.length === 1) { if (!item.find('lastmod').length) item.append('<lastmod/>'); item.find('lastmod').text(DESTINATION_PUBLISHED); }
+    if (!item.length) map('urlset').append(`<url><loc>${origin + route}</loc><lastmod>${modified}</lastmod></url>`);
+    else if (item.length === 1) { if (!item.find('lastmod').length) item.append('<lastmod/>'); item.find('lastmod').text(modified); }
     else throw new Error('Duplicate destination sitemap entry');
   }
   await writeFileUtf8(mapFile, map.xml().trimEnd() + '\n');
-  const indexFile = path.join(root, 'sitemap_index.xml'); const index = load(await fs.readFile(indexFile, 'utf8'), { xml: true }); index('sitemap').filter((_, node) => index(node).find('loc').text() === origin + '/page-sitemap.xml').find('lastmod').text(DESTINATION_PUBLISHED); await writeFileUtf8(indexFile, index.xml().trimEnd() + '\n');
-  return { tools: 7, directoryEntries: 28 };
+  const latest = map('lastmod').toArray().map(node => map(node).text()).filter(value => Number.isFinite(Date.parse(value))).sort((a, b) => Date.parse(b) - Date.parse(a))[0];
+  const indexFile = path.join(root, 'sitemap_index.xml'); const index = load(await fs.readFile(indexFile, 'utf8'), { xml: true }); index('sitemap').filter((_, node) => index(node).find('loc').text() === origin + '/page-sitemap.xml').find('lastmod').text(latest); await writeFileUtf8(indexFile, index.xml().trimEnd() + '\n');
+  return { comparedDestinations: 3, sourceArticlesChanged: false };
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) console.log(JSON.stringify(await buildDestinationCompare()));
