@@ -69,7 +69,7 @@ test('new page has one identity, disabled fallback, source, privacy and honest a
   assert.equal(p('meta[name=robots]').attr('content'), 'index, follow');
   assert.equal(p('#packing-controls[disabled]').length, 1); assert.equal(p('#packing-download[disabled]').length, 1);
   assert.equal(p('input[value]').length, 0); assert.ok(p('noscript').text().includes('제출되지 않습니다'));
-  assert.equal(p('#ss-packing-script[type=module]').attr('src'), '/assets/packing-weight.js');
+  assert.match(p('#ss-packing-script[type=module]').attr('src'), /^\/assets\/tool-build\/packing-weight\.[a-f0-9]{12}\.js$/);
   assert.equal(p('script[src*="googlesyndication"],ins.adsbygoogle').length, 0);
   assert.ok(p('a[href^="https://www.koreanair.com/"]').length);
   const graph = JSON.parse(p('script.rank-math-schema').text())['@graph'];

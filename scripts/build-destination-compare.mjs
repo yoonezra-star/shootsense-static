@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { load } from 'cheerio';
 import { escapeHtml as e, writeFileUtf8 } from './lib/static-site-utils.mjs';
+import { versionToolAssets } from './lib/version-tool-assets.mjs';
 import { protectToolLinks } from './preserve-tool-navigation.mjs';
 import { setRegionalReviewDate } from './finalize-regional-decisions.mjs';
 import { DESTINATION_ROUTE, COMPARE_CRITERIA } from '../assets/destination-compare-model.js';
@@ -46,7 +47,8 @@ export async function buildDestinationCompare(root = process.cwd(), verifySource
   const cover = records[0].photo.variants.at(-1);
   $('meta[property="og:image"],meta[property="og:image:secure_url"],meta[name="twitter:image"]').attr('content', origin + cover.src);
   $('meta[property="og:image:width"]').attr('content', String(cover.width)); $('meta[property="og:image:height"]').attr('content', String(cover.height)); $('meta[property="og:image:alt"]').attr('content', records[0].photo.alt);
-  setRegionalReviewDate($, DESTINATION_MODIFIED); $('head').append('<link id="ss-destination-style" rel="stylesheet" href="/assets/destination-compare.css"><script id="ss-destination-script" type="module" src="/assets/destination-compare.js"></script>');
+  const assets = await versionToolAssets(root, ['/assets/destination-compare.css', '/assets/destination-compare.js', '/assets/destination-compare-model.js']);
+  setRegionalReviewDate($, DESTINATION_MODIFIED); $('head').append(`<link id="ss-destination-style" rel="stylesheet" href="${assets.urls['/assets/destination-compare.css']}"><script id="ss-destination-module-map" type="importmap">${JSON.stringify({ imports: assets.imports })}</script><script id="ss-destination-script" type="module" src="${assets.urls['/assets/destination-compare.js']}"></script>`);
   $('head').append('<script id="destination-data" type="application/json">' + JSON.stringify(records).replaceAll('<', '\\u003c') + '</script>');
   protectToolLinks($, DESTINATION_ROUTE); await writeFileUtf8(path.join(root, 'tools/destination-compare/index.html'), serialize($));
   return { route: DESTINATION_ROUTE, destinations: records.length, criteria: COMPARE_CRITERIA.length };

@@ -87,7 +87,7 @@ test('home and directory expose the comparison and privacy covers public IDs in 
 });
 test('builder repeats byte-identically and never modifies source articles', async () => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'shootsense-destination-'));
-  const files = ['contact/index.html', 'assets/home-photos/credits.json', ...DESTINATIONS.map(record => record.slug + '/index.html')];
+  const files = ['contact/index.html', 'assets/home-photos/credits.json', 'assets/destination-compare.js', 'assets/destination-compare-model.js', 'assets/destination-compare.css', ...DESTINATIONS.map(record => record.slug + '/index.html')];
   try {
     for (const file of files) { await fs.mkdir(path.dirname(path.join(root, file)), { recursive: true }); await fs.copyFile(file, path.join(root, file)); }
     const prior = await Promise.all(files.map(file => fs.readFile(path.join(root, file))));

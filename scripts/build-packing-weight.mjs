@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { load } from 'cheerio';
 import { writeFileUtf8 } from './lib/static-site-utils.mjs';
+import { versionToolAssets } from './lib/version-tool-assets.mjs';
 import { protectToolLinks } from './preserve-tool-navigation.mjs';
 import { setRegionalReviewDate } from './finalize-regional-decisions.mjs';
 import { PACKING_ROUTE, PACKING_PUBLISHED, PACKING_MODIFIED, PACKING_TITLE, PACKING_DESCRIPTION, PACKING_CONTENT, PACKING_FILE_CONTROLS, PACKING_SCALE_CONTENT } from './packing-weight-content.mjs';
@@ -37,7 +38,8 @@ export async function buildPackingWeight(root = process.cwd()) {
     { '@type': 'WebApplication', name: PACKING_TITLE, url: origin + PACKING_ROUTE, applicationCategory: 'TravelApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', isAccessibleForFree: true }
   ] }));
   setRegionalReviewDate($, PACKING_MODIFIED);
-  $('head').append('<link id="ss-packing-style" rel="stylesheet" href="/assets/packing-weight.css"><script id="ss-packing-script" type="module" src="/assets/packing-weight.js"></script>');
+  const assets = await versionToolAssets(root, ['/assets/packing-weight.css', '/assets/packing-weight.js', '/assets/packing-weight-math.js', '/assets/packing-plan-file.js', '/assets/packing-scale-math.js']);
+  $('head').append(`<link id="ss-packing-style" rel="stylesheet" href="${assets.urls['/assets/packing-weight.css']}"><script id="ss-packing-module-map" type="importmap">${JSON.stringify({ imports: assets.imports })}</script><script id="ss-packing-script" type="module" src="${assets.urls['/assets/packing-weight.js']}"></script>`);
   protectToolLinks($, PACKING_ROUTE);
   await writeFileUtf8(path.join(root, 'tools/packing-weight/index.html'), serialize($));
   return { route: PACKING_ROUTE };
