@@ -5,12 +5,14 @@ import { load } from 'cheerio';
 import { writeFileUtf8 } from './lib/static-site-utils.mjs';
 import { protectToolLinks } from './preserve-tool-navigation.mjs';
 import { setRegionalReviewDate } from './finalize-regional-decisions.mjs';
-import { PACKING_ROUTE, PACKING_MODIFIED, PACKING_TITLE, PACKING_DESCRIPTION, PACKING_CONTENT } from './packing-weight-content.mjs';
+import { PACKING_ROUTE, PACKING_PUBLISHED, PACKING_MODIFIED, PACKING_TITLE, PACKING_DESCRIPTION, PACKING_CONTENT, PACKING_FILE_CONTROLS } from './packing-weight-content.mjs';
 const origin = 'https://shootsense.com';
 const serialize = $ => $.html().replace(/^[\t ]+$/gm, '').trimEnd() + '\n';
 export async function buildPackingWeight(root = process.cwd()) {
   const $ = load((await fs.readFile(path.join(root, 'contact/index.html'), 'utf8')).trimEnd());
   $('.entry-content').html(PACKING_CONTENT); $('.entry-header').remove(); $('article').first().attr('id', 'page-packing-weight');
+  $('#packing-mode').after(PACKING_FILE_CONTROLS);
+  $('#packing-issues').before('<h3 id="packing-review-title">입력 확인</h3><p id="packing-review-count" class="ss-packing-note"></p><p id="packing-limit-count" class="ss-packing-note"></p>');
   $('body').removeClass('home').addClass('ss-packing-page');
   $('.current-menu-item,.current_page_item').removeClass('current-menu-item current_page_item'); $('a[aria-current]').removeAttr('aria-current');
   $('.ss-breadcrumb').html(`<a href="/">홈</a><span class="sep">›</span><a href="/guides/?type=tools">여행 도구</a><span class="sep">›</span><span class="here">${PACKING_TITLE}</span>`);
@@ -28,7 +30,7 @@ export async function buildPackingWeight(root = process.cwd()) {
   $('meta[property^="article:"],meta[name^="twitter:label"],meta[name^="twitter:data"],script[src*="googlesyndication"],ins.adsbygoogle').remove();
   $('script[type=module]').remove();
   $('script.rank-math-schema').text(JSON.stringify({ '@context': 'https://schema.org', '@graph': [
-    { '@type': 'WebPage', '@id': origin + PACKING_ROUTE + '#webpage', url: origin + PACKING_ROUTE, name: PACKING_TITLE, description: PACKING_DESCRIPTION, datePublished: PACKING_MODIFIED, dateModified: PACKING_MODIFIED, inLanguage: 'ko-KR' },
+    { '@type': 'WebPage', '@id': origin + PACKING_ROUTE + '#webpage', url: origin + PACKING_ROUTE, name: PACKING_TITLE, description: PACKING_DESCRIPTION, datePublished: PACKING_PUBLISHED, dateModified: PACKING_MODIFIED, inLanguage: 'ko-KR' },
     { '@type': 'WebApplication', name: PACKING_TITLE, url: origin + PACKING_ROUTE, applicationCategory: 'TravelApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', isAccessibleForFree: true }
   ] }));
   setRegionalReviewDate($, PACKING_MODIFIED);
@@ -42,10 +44,11 @@ export async function finalizePackingDiscovery(root = process.cwd()) {
   home('#ss-home-packing-promo,#ss-home-packing-style').remove();
   home('#ss-home-directory').after(`<section id="ss-home-packing-promo" class="ss-home-band" aria-labelledby="ss-home-packing-title"><div><p class="ss-eyebrow">준비물 · 무게 배분</p><h2 id="ss-home-packing-title">가방을 나누면, 짐도 가벼워질까요?</h2><p>빈 가방과 물품을 합산하고, 개별 한도와 합산 한도를 따로 살펴보세요.</p><a class="ss-action" href="${PACKING_ROUTE}"><img src="/assets/icons/calculator.svg" width="18" height="18" alt="">짐 무게 배분기 열기</a></div><div class="ss-home-packing-sample"><p><strong>가상 예시 · A 6.20 kg + B 2.40 kg</strong></p><div class="sample-bar" aria-hidden="true"><span></span><span></span></div><p>합계 8.60 kg · 합산 한도 8 kg 가정 시 <strong>0.60 kg 초과</strong></p><p>가방 사이로 옮겨도 합계는 줄지 않습니다.</p></div></section>`);
   home('#ss-home-photo-style').before('<link id="ss-home-packing-style" rel="stylesheet" href="/assets/packing-weight.css">');
+  home('#ss-home-packing-promo>div>p').eq(1).text('빈 가방과 물품의 개별·합산 무게를 살펴보고, 개인 파일에 저장해 다음 준비를 이어가세요.');
   setRegionalReviewDate(home, PACKING_MODIFIED); await writeFileUtf8(file, serialize(home));
   const policyFile = path.join(root, 'privacy-policy/index.html'); const privacy = load((await fs.readFile(policyFile, 'utf8')).trimEnd());
   privacy('#packing-weight-privacy').remove();
-  privacy('.ss-page').first().append('<section id="packing-weight-privacy"><h2>짐 무게 배분기 입력</h2><p>가방·물품의 이름, 무게, 수량과 한도는 이 페이지 메모리에서만 계산하며, 이 도구의 코드는 별도 API·페이지 주소·브라우저 저장소로 보내거나 저장하지 않습니다. 새로고침·페이지 닫기 시 초기화됩니다. 계산 코드가 준비되기 전과 자바스크립트가 꺼진 상태에서는 입력이 비활성화됩니다. 준비표 다운로드를 선택하면 현재 입력과 미확인 조건이 담긴 텍스트 파일이 내 기기에 생성됩니다. 인쇄와 다운로드 파일의 보관·공유는 이용자가 관리합니다. 예약번호·여권·결제정보 등 개인정보를 입력하지 마세요. 일반 호스팅 접속·성능 정보는 이 방침의 외부 서비스 항목에 따릅니다.</p></section>');
+  privacy('.ss-page').first().append('<section id="packing-weight-privacy"><h2>짐 무게 배분기 입력</h2><p>가방·물품의 이름, 무게, 수량과 한도는 이 페이지 메모리에서만 계산하며, 이 도구의 코드는 별도 API·페이지 주소·브라우저 저장소로 보내거나 저장하지 않습니다. 새로고침·페이지 닫기 시 초기화됩니다. 계산 코드가 준비되기 전과 자바스크립트가 꺼진 상태에서는 입력이 비활성화됩니다. 준비표 다운로드는 현재 입력과 미확인 조건을 담은 텍스트 파일, 개인 파일 저장은 입력값·가방 배정·포함 여부와 가상 예시 구분을 담은 복원용 JSON 파일을 내 기기에 생성합니다. 개인 파일 불러오기는 사용자가 직접 선택한 64KB 이하의 파일을 브라우저 안에서만 읽으며 서버로 업로드하지 않습니다. 내용을 미리 본 뒤 적용하기 전까지 현재 입력을 대체하지 않습니다. 저장한 파일은 암호화되지 않으므로 공개 공유하지 마세요. 인쇄와 파일의 보관·공유는 이용자가 관리합니다. 예약번호·여권·결제정보 등 개인정보를 입력하지 마세요. 일반 호스팅 접속·성능 정보는 이 방침의 외부 서비스 항목에 따릅니다.</p></section>');
   setRegionalReviewDate(privacy, PACKING_MODIFIED); await writeFileUtf8(policyFile, serialize(privacy));
   const hubFile = path.join(root, 'guides/index.html'); const hub = load((await fs.readFile(hubFile, 'utf8')).trimEnd()); setRegionalReviewDate(hub, PACKING_MODIFIED); await writeFileUtf8(hubFile, serialize(hub));
   const mapFile = path.join(root, 'page-sitemap.xml'); const map = load(await fs.readFile(mapFile, 'utf8'), { xml: true });
