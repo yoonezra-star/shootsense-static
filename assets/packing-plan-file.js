@@ -22,12 +22,15 @@ export function normalizePackingInput(value) {
   return data;
 }
 export function normalizePackingPlan(value) {
-  record(value, ['format', 'version', 'provenance', 'input']);
-  if (value.format !== PACKING_FILE_FORMAT || value.version !== 1 || !provenanceValues.includes(value.provenance)) throw new Error('지원하는 짐 무게 개인 준비 파일이 아닙니다.');
-  return { format: PACKING_FILE_FORMAT, version: 1, provenance: value.provenance, input: normalizePackingInput(value.input) };
+  const legacy = value?.version === 1;
+  record(value, legacy ? ['format', 'version', 'provenance', 'input'] : ['format', 'version', 'provenance', 'input', 'measurements']);
+  if (value.format !== PACKING_FILE_FORMAT || ![1, 2].includes(value.version) || !provenanceValues.includes(value.provenance)) throw new Error('지원하는 짐 무게 개인 준비 파일이 아닙니다.');
+  const measurements = legacy ? { a: '', b: '' } : value.measurements;
+  record(measurements, ['a', 'b']);
+  return { format: PACKING_FILE_FORMAT, version: 2, provenance: value.provenance, input: normalizePackingInput(value.input), measurements: { a: text(measurements.a, 7), b: text(measurements.b, 7) } };
 }
-export function serializePackingPlan(input, provenance = 'manual') {
-  const data = normalizePackingPlan({ format: PACKING_FILE_FORMAT, version: 1, provenance, input });
+export function serializePackingPlan(input, provenance = 'manual', measurements = { a: '', b: '' }) {
+  const data = normalizePackingPlan({ format: PACKING_FILE_FORMAT, version: 2, provenance, input, measurements });
   const value = JSON.stringify(data, null, 2) + '\n';
   if (new TextEncoder().encode(value).length > MAX_PACKING_FILE_BYTES) throw new Error('개인 준비 파일은 64KB 이하여야 합니다.');
   return value;

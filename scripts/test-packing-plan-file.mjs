@@ -13,7 +13,7 @@ test('versioned files round-trip input and all provenance states without embeddi
   for (const provenance of ['manual', 'example', 'example-edited']) {
     const saved = serializePackingPlan(sample(), provenance); const restored = parsePackingPlan(saved);
     assert.deepEqual(restored.input, sample()); assert.equal(restored.provenance, provenance);
-    assert.deepEqual(Object.keys(restored), ['format', 'version', 'provenance', 'input']);
+    assert.deepEqual(Object.keys(restored), ['format', 'version', 'provenance', 'input', 'measurements']);
     assert.equal(calculatePacking(restored.input).known, 8600);
     assert.equal(serializePackingPlan(restored.input, restored.provenance), saved);
   }
@@ -31,10 +31,10 @@ test('no file validation mutates its source and restored objects do not alias th
 });
 test('UTF-8 byte boundary is checked before parsing and a UTF-8 BOM is accepted', () => {
   const text = serializePackingPlan(sample()); const bytes = new TextEncoder().encode(text).length;
-  assert.equal(parsePackingPlan(text + ' '.repeat(MAX_PACKING_FILE_BYTES - bytes)).version, 1);
+  assert.equal(parsePackingPlan(text + ' '.repeat(MAX_PACKING_FILE_BYTES - bytes)).version, 2);
   assert.throws(() => parsePackingPlan(text + ' '.repeat(MAX_PACKING_FILE_BYTES - bytes + 1)), /64KB/);
   assert.throws(() => parsePackingPlan('한'.repeat(22000)), /64KB/);
-  assert.equal(parsePackingPlan('\uFEFF' + text).version, 1);
+  assert.equal(parsePackingPlan('\uFEFF' + text).version, 2);
 });
 test('a maximum-length 100-row Unicode draft fits the file cap and preserves every row', () => {
   const data = sample(); data.items = Array.from({ length: 100 }, () => ({ name: '한'.repeat(80), grams: '99999', quantity: '99', bag: 'a', included: true }));
