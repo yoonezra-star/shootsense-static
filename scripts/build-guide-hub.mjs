@@ -46,6 +46,7 @@ export async function readHubEntries(root = process.cwd()) {
   const sitemap = load(await fs.readFile(path.join(root, 'post-sitemap.xml'), 'utf8'), { xml: true });
   const indexed = new Set(sitemap('loc').toArray().map(node => decodeURI(new URL(sitemap(node).text()).pathname)));
   const definitions = [
+    ['tools/destination-compare', 'regional', 'general', '치비타 투이호아 아르타 여행지 비교 숙박 도착 귀환 조건', '지역 도구'],
     ['tools/packing-weight', 'prepare', 'general', '가방 짐 무게 배분 수하물 물품 kg g 한도 계량', '무게 도구'],
     ['tools/reservation-deadlines', 'stay', 'general', '예약 변경 취소 마감 캘린더 시간대 서머타임 일정 ICS 확인 알림', '마감 도구'],
     ['tools/trip-board', 'prepare', 'japan', '일본 도쿄 Tokyo 여행 준비판 숙소 도착 출발 통합 준비표 파일', '준비 도구'],

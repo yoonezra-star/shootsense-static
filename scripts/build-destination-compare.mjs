@@ -1,0 +1,72 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { load } from 'cheerio';
+import { escapeHtml as e, writeFileUtf8 } from './lib/static-site-utils.mjs';
+import { protectToolLinks } from './preserve-tool-navigation.mjs';
+import { setRegionalReviewDate } from './finalize-regional-decisions.mjs';
+import { DESTINATION_ROUTE, COMPARE_CRITERIA } from '../assets/destination-compare-model.js';
+import { DESTINATION_PUBLISHED, DESTINATION_TITLE, DESTINATION_DESCRIPTION, DESTINATIONS } from './destination-compare-content.mjs';
+const origin = 'https://shootsense.com';
+const serialize = $ => $.html().replace(/^[\t ]+$/gm, '').trimEnd() + '\n';
+const icon = name => `<img src="/assets/icons/${name}.svg" alt="" width="18" height="18">`;
+export async function buildDestinationCompare(root = process.cwd(), verifySources = true) {
+  const photos = JSON.parse(await fs.readFile(path.join(root, 'assets/home-photos/credits.json'), 'utf8')).photos;
+  const records = [];
+  for (const definition of DESTINATIONS) {
+    const p = load((await fs.readFile(path.join(root, definition.slug, 'index.html'), 'utf8')).trimEnd());
+    if (/noindex/.test(p('meta[name=robots]').attr('content') || '')) throw new Error('Comparison includes a held guide');
+    const reviewedAt = p('meta[property="article:modified_time"]').attr('content');
+    const source = p('#ss-' + definition.id + '-source-review'); const official = source.find('a').first();
+    if (!reviewedAt || !Number.isFinite(Date.parse(reviewedAt))) throw new Error('Missing article review timestamp');
+    if (verifySources && (source.length !== 1 || !official.attr('href') || definition.criteria.some(c => p('[id]').filter((_, n) => p(n).attr('id') === c.anchor).length !== 1))) throw new Error('Comparison source or fragment missing: ' + definition.id);
+    const photo = photos.find(photo => photo.id === definition.photo); if (!photo) throw new Error('Missing licensed photograph');
+    records.push({ ...definition, reviewedAt, articleUrl: origin + '/' + definition.slug + '/', officialUrl: official.attr('href') || null, officialLabel: official.text(), photo });
+  }
+  const $ = load((await fs.readFile(path.join(root, 'contact/index.html'), 'utf8')).trimEnd());
+  $('.entry-header').remove(); $('article').first().attr('id', 'page-destination-compare'); $('body').removeClass('home').addClass('ss-destination-page');
+  $('.current-menu-item,.current_page_item').removeClass('current-menu-item current_page_item'); $('a[aria-current]').removeAttr('aria-current');
+  $('.ss-breadcrumb').html(`<a href="/">홈</a><span class="sep">›</span><a href="/guides/?type=tools">여행 도구</a><span class="sep">›</span><span class="here">${DESTINATION_TITLE}</span>`);
+  $('.entry-content').html(`<div class="ss-destination"><header><p class="ss-eyebrow">여행정보엑스퍼트 · 지역별 준비</p><h1>${DESTINATION_TITLE}</h1><p>사진 다음에는 숙소 위치와 왕복 동선을 봅니다. 방문 후기·실시간 예약 확인·안전 판정이나 추천 순위가 아닌, 공개 자료 기반 준비 조건입니다.</p></header><form id="destination-form"><fieldset id="destination-controls" disabled><legend>비교할 여행지</legend><div class="ss-destination-choices">${records.map(record => {
+    const photo = record.photo; const image = photo.variants.find(v => v.width === 400);
+    return `<article><img class="ss-destination-photo" src="${e(image.src)}" srcset="${photo.variants.map(v => `${e(v.src)} ${v.width}w`).join(', ')}" sizes="(max-width:640px) calc((100vw - 64px) / 3), 330px" alt="${e(photo.alt)}" width="${image.width}" height="${image.height}" loading="lazy" decoding="async"><label for="destination-${record.id}"><input id="destination-${record.id}" type="checkbox" data-destination value="${record.id}"><span><strong>${e(record.name)}</strong><small>${e(record.country)}</small></span></label><p class="ss-destination-photo-note">${e(photo.year)}년 사진 · <a href="#destination-photo-${record.id}">출처</a></p><p><a href="${e(record.articleUrl)}">${e(record.name)} 원문</a></p><details><summary>조건·근거</summary><dl>${record.criteria.map((criterion, index) => `<dt>${COMPARE_CRITERIA[index]}</dt><dd>${e(criterion.text)} <a href="${e(record.articleUrl + '#' + criterion.anchor)}">원문 근거</a></dd>`).join('')}</dl><p>원문 자료 검토 ${record.reviewedAt.slice(0, 10)} · ${e(record.scope)}</p></details></article>`;
+  }).join('')}</div><button type="reset">${icon('rotate-ccw')}선택 초기화</button></fieldset></form><noscript><p>선택 비교에는 자바스크립트가 필요합니다. 각 여행지의 조건·근거와 원문 링크는 그대로 열 수 있습니다. 선택 정보는 제출되지 않습니다.</p></noscript><p id="destination-status" role="status" aria-live="polite">0개 선택 · 비교할 여행지를 2개 이상 선택하세요.</p><div id="destination-table-wrap" class="ss-destination-table-wrap" role="region" aria-label="여행지 준비 조건 비교표" tabindex="0" hidden><table><caption>목적과 확인 조건 비교 · 우열이나 비용 순위가 아닙니다</caption><thead id="destination-head"></thead><tbody id="destination-body"></tbody></table></div><div class="ss-destination-actions"><button id="destination-download" type="button" disabled>${icon('download')}준비표 다운로드</button><button id="destination-copy" type="button" disabled>${icon('copy')}비교 주소 복사</button><button id="destination-print" type="button" disabled>${icon('printer')}인쇄</button></div><p id="destination-message" role="status"></p><label id="destination-copy-fallback" hidden>비교 주소<input id="destination-copy-value" type="text" readonly aria-label="복사할 비교 주소"></label><section class="ss-destination-scope"><h2>날짜별 운행과 예약은 별도 확인</h2><p>각 원문의 자료 검토일을 표시합니다. 이 도구의 추가일이 모든 요금·운행·개방 상태를 새로 검증한 날짜는 아닙니다. 실제 날짜의 양방향 교통, 숙소·운영자 회신과 현지 공지를 대조하세요.</p><ul>${records.map(record => `<li><strong>${e(record.name)}</strong> · <a href="${e(record.articleUrl + '#ss-' + record.id + '-source-review')}">원문 출처와 확인 범위</a>${record.officialUrl ? ` · <a href="${e(record.officialUrl)}">${e(record.officialLabel)}</a>` : ''}<p>${e(record.scope)}</p></li>`).join('')}</ul><p><a href="/guides/?type=tools">다른 여행 도구</a> · <a href="/privacy-policy/#destination-compare-privacy">선택 정보 처리</a> · <a href="/contact/">오류 제보</a></p></section><details class="ss-destination-credits"><summary>사진 출처와 이용조건</summary><p>직접 촬영·방문 기록이 아닌 외부 저작자의 장소 사진입니다. 촬영 당시의 모습은 현재 시설·교통·안전 상태를 보증하지 않습니다. 원본 비율로 축소·WebP 변환했으며 화면에 따라 일부가 잘려 보입니다.</p><ul>${records.map(record => `<li id="destination-photo-${record.id}"><strong>${e(record.photo.place)} · ${e(record.photo.year)}년</strong> · <a href="${e(record.photo.sourcePage)}">${e(record.photo.author)} · 원본</a> · <a href="${e(record.photo.licenseUrl)}">${e(record.photo.license)}</a>${record.photo.license === 'CC BY-SA 4.0' ? ' · 변환본에도 같은 라이선스 적용' : ''}</li>`).join('')}</ul></details></div>`);
+  const credits = $('.ss-destination-credits'); credits.children('summary').remove();
+  credits.replaceWith($('<section class="ss-destination-credits" aria-labelledby="destination-credits-title"></section>').append('<h2 id="destination-credits-title">사진 출처와 이용조건</h2>', credits.contents()));
+  $('[href],[src]').each((_, node) => { for (const attr of ['href', 'src']) { const value = $(node).attr(attr); if (!value || value.startsWith('/') || value.startsWith('#') || /^[a-z][a-z\d+.-]*:/i.test(value)) continue; const url = new URL(value, origin + '/contact/'); $(node).attr(attr, url.pathname + url.search + url.hash); } });
+  $('title').text(DESTINATION_TITLE + ' | 여행정보엑스퍼트'); $('meta[property="og:title"],meta[name="twitter:title"]').attr('content', DESTINATION_TITLE);
+  $('meta[name="description"],meta[property="og:description"],meta[name="twitter:description"]').attr('content', DESTINATION_DESCRIPTION);
+  $('link[rel=canonical]').attr('href', origin + DESTINATION_ROUTE); $('meta[property="og:url"]').attr('content', origin + DESTINATION_ROUTE); $('meta[name=robots]').attr('content', 'index, follow'); $('meta[property="og:type"]').attr('content', 'website');
+  $('meta[property^="article:"],meta[name^="twitter:label"],meta[name^="twitter:data"],script[src*="googlesyndication"],ins.adsbygoogle,script[type=module]').remove();
+  $('script.rank-math-schema').text(JSON.stringify({ '@context': 'https://schema.org', '@graph': [
+    { '@type': 'WebPage', '@id': origin + DESTINATION_ROUTE + '#webpage', url: origin + DESTINATION_ROUTE, name: DESTINATION_TITLE, description: DESTINATION_DESCRIPTION, datePublished: DESTINATION_PUBLISHED, dateModified: DESTINATION_PUBLISHED, inLanguage: 'ko-KR' },
+    { '@type': 'WebApplication', name: DESTINATION_TITLE, url: origin + DESTINATION_ROUTE, applicationCategory: 'TravelApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', isAccessibleForFree: true }
+  ] }));
+  $('#masthead .ss-tools-link a').attr({ target: '_blank', rel: 'noopener', 'aria-current': 'location' }).closest('.menu-item').addClass('current-menu-item');
+  const cover = records[0].photo.variants.at(-1);
+  $('meta[property="og:image"],meta[property="og:image:secure_url"],meta[name="twitter:image"]').attr('content', origin + cover.src);
+  $('meta[property="og:image:width"]').attr('content', String(cover.width)); $('meta[property="og:image:height"]').attr('content', String(cover.height)); $('meta[property="og:image:alt"]').attr('content', records[0].photo.alt);
+  setRegionalReviewDate($, DESTINATION_PUBLISHED); $('head').append('<link id="ss-destination-style" rel="stylesheet" href="/assets/destination-compare.css"><script id="ss-destination-script" type="module" src="/assets/destination-compare.js"></script>');
+  $('head').append('<script id="destination-data" type="application/json">' + JSON.stringify(records).replaceAll('<', '\\u003c') + '</script>');
+  protectToolLinks($, DESTINATION_ROUTE); await writeFileUtf8(path.join(root, 'tools/destination-compare/index.html'), serialize($));
+  return { route: DESTINATION_ROUTE, destinations: records.length, criteria: COMPARE_CRITERIA.length };
+}
+export async function finalizeDestinationDiscovery(root = process.cwd()) {
+  await buildDestinationCompare(root, true);
+  for (const relative of ['index.html', 'guides/index.html', 'privacy-policy/index.html']) {
+    const file = path.join(root, relative); const p = load((await fs.readFile(file, 'utf8')).trimEnd());
+    if (relative === 'privacy-policy/index.html') { p('#destination-compare-privacy').remove(); p('.ss-page').first().append('<section id="destination-compare-privacy"><h2>여행지 준비 조건 비교의 선택 정보</h2><p>여행지 선택은 브라우저에서 처리하며 자동 저장하거나 별도 비교 API로 보내지 않습니다. 선택한 공개 여행지 식별자는 페이지 주소의 places 항목에 포함되고, 비교 주소 복사·공유·다시 열기 때도 전달될 수 있습니다. 호스팅 접속·성능 분석 기능이 해당 주소를 받을 수 있습니다. 주소에는 이름·예약번호 등 개인정보를 넣지 마세요. 준비표 다운로드는 선택한 공개 자료를 담은 내 기기의 텍스트 파일이며 비교 주소 복사는 사용자 명령으로만 클립보드를 사용합니다. 파일·인쇄본과 주소의 보관·공유는 이용자가 관리합니다.</p></section>'); }
+    setRegionalReviewDate(p, DESTINATION_PUBLISHED); await writeFileUtf8(file, serialize(p));
+  }
+  const mapFile = path.join(root, 'page-sitemap.xml'); const map = load(await fs.readFile(mapFile, 'utf8'), { xml: true });
+  for (const route of ['/', '/guides/', '/privacy-policy/', DESTINATION_ROUTE]) {
+    const item = map('url').filter((_, node) => map(node).find('loc').text() === origin + route);
+    if (!item.length) map('urlset').append(`<url><loc>${origin + route}</loc><lastmod>${DESTINATION_PUBLISHED}</lastmod></url>`);
+    else if (item.length === 1) { if (!item.find('lastmod').length) item.append('<lastmod/>'); item.find('lastmod').text(DESTINATION_PUBLISHED); }
+    else throw new Error('Duplicate destination sitemap entry');
+  }
+  await writeFileUtf8(mapFile, map.xml().trimEnd() + '\n');
+  const indexFile = path.join(root, 'sitemap_index.xml'); const index = load(await fs.readFile(indexFile, 'utf8'), { xml: true }); index('sitemap').filter((_, node) => index(node).find('loc').text() === origin + '/page-sitemap.xml').find('lastmod').text(DESTINATION_PUBLISHED); await writeFileUtf8(indexFile, index.xml().trimEnd() + '\n');
+  return { tools: 7, directoryEntries: 28 };
+}
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) console.log(JSON.stringify(await buildDestinationCompare()));

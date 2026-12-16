@@ -235,6 +235,8 @@ const { buildDeadlineCalendar } = await import('./build-deadline-calendar.mjs');
 await buildDeadlineCalendar();
 const { buildPackingWeight } = await import('./build-packing-weight.mjs');
 await buildPackingWeight();
+const { buildDestinationCompare } = await import('./build-destination-compare.mjs');
+await buildDestinationCompare(root, false);
 await buildGuideHub();
 const { buildArticleCases } = await import('./build-article-cases.mjs');
 await buildArticleCases();
@@ -290,3 +292,5 @@ const { finalizeHomePhotography } = await import('./finalize-home-photography.mj
 await finalizeHomePhotography();
 const { finalizePackingDiscovery } = await import('./build-packing-weight.mjs');
 await finalizePackingDiscovery();
+const { finalizeDestinationDiscovery } = await import('./build-destination-compare.mjs');
+await finalizeDestinationDiscovery();

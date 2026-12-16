@@ -19,9 +19,9 @@ async function publicPages(dir = '.') {
   return files;
 }
 
-test('directory separates six tools, three analyses and eighteen guides without creating duplicate pages', async () => {
+test('directory separates seven tools, three analyses and eighteen guides without creating duplicate pages', async () => {
   const entries = await readHubEntries();
-  assert.equal(entries.filter(entry => entry.type === 'tools').length, 6);
+  assert.equal(entries.filter(entry => entry.type === 'tools').length, 7);
   assert.equal(entries.filter(entry => entry.type === 'analysis').length, 3);
   assert.equal(entries.filter(entry => entry.type === 'guides').length, 18);
   const $ = await read('guides/index.html');
@@ -29,14 +29,14 @@ test('directory separates six tools, three analyses and eighteen guides without 
   assert.equal($('#guide-type').attr('aria-label'), '자료 종류');
   assert.deepEqual($('#guide-type option').toArray().map(node => $(node).attr('value')), CONTENT_TYPES);
   assert.deepEqual($('[data-guide-row]').toArray().map(node => $(node).attr('data-type')), entries.map(entry => entry.type));
-  assert.equal($('[data-guide-row]').length, 27);
+  assert.equal($('[data-guide-row]').length, 28);
   assert.equal($('link[rel=canonical]').attr('href'), 'https://shootsense.com/guides/');
 });
 test('type is allowlisted in URL and composes with search, region and topic', async () => {
   assert.deepEqual(readGuideFilters('?type=tools&topic=stay&region=general&q=취소'), { type: 'tools', topic: 'stay', region: 'general', query: '취소' });
   assert.equal(readGuideFilters('?type=%3Cscript%3E').type, 'all');
   const entries = (await readHubEntries()).map(entry => ({ ...entry, text: `${entry.title} ${entry.summary} ${entry.keywords}` }));
-  assert.equal(entries.filter(entry => matchesGuide(entry, { type: 'tools' })).length, 6);
+  assert.equal(entries.filter(entry => matchesGuide(entry, { type: 'tools' })).length, 7);
   assert.equal(entries.filter(entry => matchesGuide(entry, { type: 'tools', region: 'japan' })).length, 3);
   assert.equal(entries.filter(entry => matchesGuide(entry, { type: 'tools', region: 'general', topic: 'stay' })).length, 2);
   assert.equal(entries.filter(entry => matchesGuide(entry, { type: 'analysis', region: 'japan' })).length, 3);
@@ -44,7 +44,7 @@ test('type is allowlisted in URL and composes with search, region and topic', as
 });
 test('public pages have consistent desktop/mobile navigation and 404 has matching recovery links', async () => {
   const files = await publicPages();
-  assert.equal(files.length, 51);
+  assert.equal(files.length, 52);
   for (const file of files) {
     const $ = await read(file);
     if (file === '404.html') {
@@ -89,7 +89,7 @@ test('contextual tool links cover the five relevant articles outside source body
   assert.equal(new Set(all).size, 6);
   const home = await read('index.html');
   assert.equal(home('#ss-home-tools-directory').attr('href'), TOOL_DIRECTORY_ROUTE);
-  assert.match(home('#ss-home-tools-directory').text(), /6개/);
+  assert.match(home('#ss-home-tools-directory').text(), /7개/);
 });
 test('navigation additions do not reindex held pages or claim new source verification dates', async () => {
   let held = 0;

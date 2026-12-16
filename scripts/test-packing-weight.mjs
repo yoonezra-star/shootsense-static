@@ -85,7 +85,7 @@ test('new tool is linked once in home, directory and packing article without cha
   const article = await read('honja-yeohaeng-junbimul-checklist/index.html');
   assert.equal(article('#ss-related-tools a[href="' + PACKING_ROUTE + '"]').length, 1);
   assert.notEqual(article('meta[property="article:modified_time"]').attr('content'), PACKING_MODIFIED);
-  assert.equal(home('meta[property="og:updated_time"]').attr('content'), PACKING_MODIFIED);
+  assert.ok(Date.parse(home('meta[property="og:updated_time"]').attr('content')) >= Date.parse(PACKING_MODIFIED));
   const map = load(await fs.readFile('page-sitemap.xml', 'utf8'), { xml: true });
   assert.equal(map('url').filter((_, n) => map(n).find('loc').text() === 'https://shootsense.com' + PACKING_ROUTE).length, 1);
 });

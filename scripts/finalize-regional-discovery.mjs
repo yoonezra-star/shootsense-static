@@ -31,7 +31,7 @@ export async function finalizeRegionalDiscovery(root = process.cwd()) {
   band.children('h2').html('<span id="home-regions-title">지역별로 달라지는 방문·이동 판단</span>');
   home('#ss-home-regional-directory').remove();
   home('#ss-home-directory').append(`<p id="ss-home-regional-directory"><a href="${escapeHtml(regionalDirectoryUrl())}">지역별 자료 8개 모아보기</a></p>`);
-  const regionalRows = hub('[data-guide-row][data-topic="regional"]');
+  const regionalRows = hub('[data-guide-row][data-topic="regional"][data-type="guides"]');
   if (regionalRows.length !== REGIONAL_DISCOVERY_ARTICLES.length) throw new Error('Expected eight regional directory rows');
   hub('#regional-guides').removeAttr('id'); regionalRows.first().attr('id', 'regional-guides');
   for (const a of REGIONAL_DISCOVERY_ARTICLES) {

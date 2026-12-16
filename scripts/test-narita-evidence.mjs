@@ -86,7 +86,7 @@ test('source code preserves input privacy and reports validation errors without 
 });
 test('directory keeps the existing analysis URL and makes Narita research discoverable', async () => {
   const entries = await readHubEntries();
-  assert.equal(entries.length, 27);
+  assert.equal(entries.length, 28);
   const entry = entries.find(item => item.href === NARITA_ROUTE);
   assert.match(entry.title, /나리타/); assert.match(entry.keywords, /NEX/); assert.match(entry.summary, /성인 편도 공식 운임/);
   const page = await read('guides/index.html');

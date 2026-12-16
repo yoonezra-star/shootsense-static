@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { load } from 'cheerio';
 import { writeFileUtf8 } from './lib/static-site-utils.mjs';
 
-export const TOOL_NAV_ROUTES = ['stay-compare', 'arrival-check', 'departure-check', 'trip-board', 'reservation-deadlines', 'packing-weight'].map(name => `/tools/${name}/`);
+export const TOOL_NAV_ROUTES = ['stay-compare', 'arrival-check', 'departure-check', 'trip-board', 'reservation-deadlines', 'packing-weight', 'destination-compare'].map(name => `/tools/${name}/`);
 const ORIGIN = 'https://shootsense.com';
 
 export function leavesToolPage(href, route, download = false) {

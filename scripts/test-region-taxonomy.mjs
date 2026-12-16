@@ -17,7 +17,7 @@ const records = entries => entries.map(entry => ({ ...entry, text: `${entry.titl
 test('country regions identify Morocco and UAE while retaining the mena group URL', async () => {
   const entries = records(await readHubEntries());
   const find = region => entries.filter(entry => matchesGuide(entry, { region })).map(entry => entry.href).sort();
-  assert.equal(entries.length, 27);
+  assert.equal(entries.length, 28);
   assert.deepEqual(find('morocco'), [`/${SAFI_SLUG}/`]);
   assert.deepEqual(find('uae'), [`/${MLEIHA_SLUG}/`]);
   assert.deepEqual(find('mena'), [`/${SAFI_SLUG}/`, `/${MLEIHA_SLUG}/`].sort());
@@ -42,7 +42,7 @@ test('country filters compose with type, topic and multilingual search without l
 test('directory options and visible country labels match data while canonical remains unfiltered', async () => {
   const page = await read('guides/index.html');
   assert.equal(page('link[rel="canonical"]').attr('href'), 'https://shootsense.com/guides/');
-  assert.equal(page('[data-guide-row]').length, 27);
+  assert.equal(page('[data-guide-row]').length, 28);
   for (const region of ['morocco', 'uae', 'mena']) assert.equal(page(`#guide-region option[value="${region}"]`).length, 1);
   assert.equal(page('[data-guide-row][data-region="morocco"]').length, 1);
   assert.equal(page('[data-guide-row][data-region="uae"]').length, 1);
