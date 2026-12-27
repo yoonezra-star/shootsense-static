@@ -62,7 +62,7 @@ export const SAFI_MLEIHA_GUIDES = [
     coverNote: 'UAE 여행경보 우선 · 예약 보류 참고',
     categoryWarning: { path: 'middle-east-travel/index.html', id: 'ss-uae-review-note', text: UAE_CAUTION, url: UAE_SAFETY_URL },
     homeTeaser: 'UAE 전 지역 출국권고 확인. 관광 예약보다 취소·연기와 최신 안전공지 확인을 우선합니다.',
-    summary: '2026-12-14 재확인: UAE 전 지역 출국권고. 관광 예약보다 취소·연기와 최신 안전공지 확인이 먼저입니다. 항공·숙소·체험·차량의 접수·취소 확정·반환 결과를 계약별로 나눠 기록합니다.',
+    summary: '2026-12-14 외교부 국가정보에서 UAE 전 지역 출국권고를 확인했습니다. 샤르자·믈레이하 현장 상황이나 업체별 취소·환급 결과를 확인한 글은 아닙니다. 예약 변경 전 최신 안전공지와 개별 계약 조건을 확인하세요.',
     body: `
 <aside class="ss-review-notice" role="note"><p><strong>${UAE_CAUTION}</strong> <a href="${UAE_SAFETY_URL}">외교부 UAE 국가정보</a>와 <a href="https://www.0404.go.kr/main/mainPage">중동 관련 공지·행동요령</a>를 먼저 확인하세요. 도심 박물관으로 바꾸는 것도 현재 관광을 권하는 대안이 아닙니다.</p></aside>
 <p>이 글은 현장 여행기가 아닙니다. 샤르자 도심 전시와 중부 사막 지역을 혼동하지 않기 위한 자료였으나, 현재 확인한 여행경보를 반영해 예약 보류·변경 기준을 우선하도록 개편했습니다. 관광 시설의 게시 시간은 입국·지역 안전·항공편 정상 운항을 보장하지 않습니다.</p>
