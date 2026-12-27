@@ -22,7 +22,7 @@ export const MLEIHA_DECISION_SOURCES = [
 
 export const SAFI_DECISION_BODY = `<p class="ss-place-answer"><strong>사피에서는 전시를 볼지, 제작을 볼지, 물건을 받을지부터 고르세요.</strong> 박물관 입장권은 공방 작업 공개나 포장·배송 예약이 아닙니다. 짧은 경유에 세 목적을 모두 넣으면 관람보다 수령과 귀환이 일정을 결정할 수 있습니다.</p><p>2026-12-14 운영기관·관광청 자료 대조입니다. 현장 방문·공방 구매·열차 이용 후기가 아닙니다.</p>
 <h2 id="safi-museum-workshop">도자기 도시라는 소개와 방문할 실제 입구를 구분합니다</h2>
-<p><a href="${SAFI_DECISION_SOURCES[1][1]}">모로코 관광청</a>은 사피의 도자기 지구·메디나·Kechla를 소개합니다. 반면 <a href="${SAFI_DECISION_SOURCES[0][1]}">FNM 국립 도자기 박물관</a>의 실제 주소는 <strong>Avenue Al Medina El Mounawara, Cité des arts, Safi 46000</strong>입니다. 옛 요새 소개를 보고 현재 박물관도 그 지점에 있다고 자동 배치하지 마세요.</p>
+<p><a href="${SAFI_DECISION_SOURCES[1][1]}">모로코 관광청</a>은 사피의 도자기 지구·메디나·Kechla를 소개합니다. 전시를 보려는 여행자에게 필요한 것은 지구 이름이 아니라 박물관 주소입니다. <a href="${SAFI_DECISION_SOURCES[0][1]}">FNM 국립 도자기 박물관 안내</a>에 게시된 주소는 <strong>Avenue Al Medina El Mounawara, Cité des arts, Safi 46000</strong>입니다. 관광청의 옛 요새 소개는 박물관 입구 안내가 아닙니다. 입구 위치나 역에서 걸리는 시간은 현장에서 확인하지 않았습니다.</p>
 ${table('이번 방문에서 먼저 정할 목적', ['원하는 일', '맞출 장소·상대', '확정으로 보지 않을 것'], [
   ['도자기 역사·작품 관람', 'FNM 박물관 입구와 해당 날짜 개관', '관광 지구 전체와 같은 위치·입장권'],
   ['제작 과정·공방 방문', '방문을 허락한 실제 공방과 작업 시각', '상점 영업이 작업장 출입·촬영 허가라는 가정'],
