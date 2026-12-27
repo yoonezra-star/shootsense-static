@@ -26,7 +26,17 @@ if (publishLog.lastPublishedAt) {
   }
 }
 
-entries.sort();
+const approved = [];
+for (const name of entries.sort()) {
+  const post = JSON.parse(await fs.readFile(path.join(queueDir, name), 'utf8'));
+  const review = post.editorialReview;
+  if (review?.status === 'approved' && review.reviewer?.trim() &&
+      Number.isFinite(Date.parse(review.reviewedAt)) && Date.parse(review.reviewedAt) <= Date.now() &&
+      Array.isArray(review.sources) && review.sources.some(url => /^https:\/\//.test(url)) &&
+      review.distinctQuestion?.trim()) approved.push(name);
+}
+if (!approved.length) { console.log('No reviewed posts ready.'); process.exit(0); }
+entries.splice(0, entries.length, ...approved);
 const nextFile = path.join("content", "queue", entries[0]);
 
 try {

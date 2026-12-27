@@ -64,6 +64,8 @@ export async function finalizeDestinationDiscovery(root = process.cwd()) {
     if (relative === 'index.html') {
       p('#ss-return-example').remove();
       const anchor = p('#ss-home-packing-promo');
+      p('#ss-condition-updates').remove();
+      if (anchor.length) anchor.before(`<section id="ss-condition-updates" class="ss-home-band" aria-labelledby="ss-condition-heading"><div><h2 id="ss-condition-heading">최근 달라진 여행 조건</h2><p>운영 공지의 적용 시점과 여행 전에 다시 확인할 조건을 함께 표시합니다.</p></div><div><p><time datetime="2026-11-08">2026.11.08</time> · 마쓰다이 가을 행사 게시 기간 종료</p><p>가을 사토야마 워크의 마지막 날입니다. 행사 종료가 모든 야외 작품의 폐쇄를 뜻하지는 않습니다. 겨울 개별 작품 공개와 셔틀 운행은 방문일 기준으로 확인해야 합니다.</p><a href="https://matsudai-nohbutai-fieldmuseum.jp/faq/">운영자 FAQ</a></div></section>`);
       if (anchor.length) anchor.before(`<section id="ss-return-example" class="ss-home-band" aria-labelledby="ss-return-title"><div><p class="ss-eyebrow">일정 판단 · 가상 사례</p><h2 id="ss-return-title">숙소가 가까워도 막차를 놓칠 수 있을까요?</h2><p>관람을 17시에 마치고 17시 40분 버스를 타는 일정입니다. 정류장까지 15분, 짐을 찾는 데 10분, 승차 전 여유 10분을 잡으면 남는 시간은 5분입니다.</p></div><div><p><strong>짐을 찾는 데 20분이 걸리면 5분 부족합니다.</strong> 숙소가 정류장과 가까워도 짐을 찾으러 돌아가는 시간이 빠져 있다면 계산이 달라집니다.</p><p>이 경우 관람을 10분 일찍 끝내거나, 짐을 맡기지 않는 동선을 비교합니다. 실제 시간표가 아닌 예시입니다.</p><a href="/tools/destination-compare/">세 여행지의 귀환 동선 비교하기</a></div></section>`);
     }
     setRegionalReviewDate(p, modified); modifiedByRoute.set(relative === 'index.html' ? '/' : '/' + relative.replace(/index\.html$/, ''), modified);
