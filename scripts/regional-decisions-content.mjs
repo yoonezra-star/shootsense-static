@@ -3,8 +3,8 @@ export const REGIONAL_DECISION_MODIFIED = '2026-12-14T00:09:00+09:00';
 export const REGIONAL_DECISION_DATE = '2026-12-14';
 export const table = (caption, headings, rows) => `<figure class="wp-block-table ss-place-table"><table><caption>${caption}</caption><thead><tr>${headings.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(row => `<tr><th scope="row">${row[0]}</th>${row.slice(1).map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody></table></figure>`;
 export const route = stages => `<ol class="ss-place-route" aria-label="이동 구간">${stages.map(([title, note]) => `<li><strong>${title}</strong><span>${note}</span></li>`).join('')}</ol>`;
-export const ARTA_DECISION_SUMMARY = '이오아니나 운영사의 양방향 게시표와 박물관 시간을 대조합니다. 일요일 첫 버스의 도착 계산이 무료입장일 관람에 맞는지 살피고, 화요일 휴관·파리고리티사 공사와 실제 예약을 구분합니다.';
-export const CIVITA_DECISION_SUMMARY = '치비타 당일 방문·다리 안팎 숙박을 비교합니다. 입장권 5유로와 시 운송 서비스의 운행당 5유로는 다른 비용입니다. 짐 운반의 실제 견적과 입장 면제를 분리해 추가 숙박비를 계산합니다.';
+export const ARTA_DECISION_SUMMARY = '이오아니나와 아르타 사이의 버스 게시표를 박물관 운영 안내와 대조했습니다. 일요일 관람에 쓸 수 있는 시간은 계산 예시입니다. 방문일의 실제 도착·입장 여부와 석교 주변의 혼잡도는 확인하지 않았습니다.';
+export const CIVITA_DECISION_SUMMARY = '치비타 입장권의 5유로와 시 운송 요금표의 운행당 5유로는 서로 다른 항목입니다. 어느 쪽도 내 숙소까지 짐을 옮겨 준다는 견적은 아닙니다. 다리 안팎 숙소의 비용을 비교할 때 따로 확인할 조건을 정리했습니다.';
 export const ARTA_DECISION_SOURCES = [
   ['박물관 시간·요금·공통 방문 안내', 'https://archaeologicalmuseums.culture.gov.gr/en/museum/5df34af3deca5e2d79e8c123/archaeological-museum-of-arta', '원문 열람. 개별 박물관 표와 페이지 하단 공통 안내를 구분.'],
   ['파리고리티사 2026-02-02 공지', 'https://efaart.gr/conference-event/parigoritissa_2026_2/', '원문 열람. 공사 휴관 연장과 재개관 별도 공지 방침.'],
@@ -24,7 +24,7 @@ export const CIVITA_DECISION_SOURCES = [
   ['반뇨레조 시 운송 서비스 2026 요금 의결', CIVITA_TRANSPORT_TARIFF_URL, '제118호, 의결 2025-11-11. PDF 1~3쪽의 서비스 범위·운행당 5유로·여러 요청의 묶음 운행을 화면 대조. 가방당·승객당 요금이나 개별 숙소의 최종 청구·배정 확정 아님.']
 ];
 
-export const ARTA_DECISION_BODY = `<p class="ss-place-answer"><strong>박물관이 주목적이면 화요일을 피하고, 실제 박물관 도착 시각부터 정하세요.</strong> 석교 외부 경관이 목적이면 실내 전시 휴관과 별개로 이동을 검토할 수 있습니다. 파리고리티사 내부는 관리기관의 공사 휴관 안내가 남아 있어 확정 관람 코스에서 뺍니다.</p><p>2026-12-14 공개 자료 대조·편집 분석입니다. 직접 방문하거나 버스·입장권을 예약한 후기는 아닙니다.</p>
+export const ARTA_DECISION_BODY = `<p class="ss-place-answer"><strong>박물관이 주목적이면 버스의 아르타 도착과 박물관 입구 도착을 나눠 계산하세요.</strong> 석교 외부를 보는 일정에는 박물관 휴관일이 그대로 적용되지 않습니다. 반대로 석교에 갈 수 있다고 해서 파리고리티사 내부도 볼 수 있는 것은 아닙니다. 자료 검토 당시 관리기관은 공사 휴관을 안내했습니다.</p><p>2026-12-14 공개 자료 대조·편집 분석입니다. 직접 방문하거나 버스·입장권을 예약한 후기는 아닙니다. 석교와 구시가지의 관광객 수를 조사하지 않았으므로 어느 시간대가 한적한지는 이 자료로 판단할 수 없습니다.</p>
 <h2 id="arta-three-places">석교와 두 전시는 같은 대체 코스가 아닙니다</h2>
 ${table('원하는 경험에 따른 선택', ['목적', '남길 장소', '판단'], [
   ['강변의 석교·외부 경관', '아르타 석교', '실내 전시와 다른 방문 목적. 하차 지점과 현장 접근 경로를 먼저 연결'],

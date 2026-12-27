@@ -2,7 +2,7 @@ import { table, route } from './regional-decisions-content.mjs';
 import { KODAI_ROAD_NOTICE_URL, KODAI_ROAD_PDF_URL, KODAI_TOLL_GAZETTE_URL, VIETNAM_RAIL_TIMETABLE_URL, TUYHOA_AIRPORT_ROUTE_URL } from './regional-source-followup.mjs';
 export const ASIA_DECISION_MODIFIED = '2026-12-14T00:35:00+09:00';
 export const TUYHOA_DECISION_SUMMARY = '항공사 자료에서 확인한 투이호아 공항 코드(TBB)와 철도 게시표의 역 출발시각을 구분합니다. 주민과 여행객의 비율은 조사하지 않았습니다. 여행일의 실제 도착시각과 픽업 가능 여부는 예약처에 확인해야 합니다.';
-export const KODAI_DECISION_SUMMARY = '관측소 방문 회신과 산 위 이동을 연결합니다. 공식 관보의 차종별 통행료를 e-pass 발급비와 구분하고, 지정 도로의 12m 초과 차량 제한·견적 포함 범위를 따로 대조합니다.';
+export const KODAI_DECISION_SUMMARY = '코다이카날 태양관측소의 공개 안내는 방문 승인서가 아닙니다. 실제 신청·승인·차량 예약은 하지 않았습니다. 공식 관보의 차종별 통행료와 e-pass 발급비를 구분하고, 차량 견적에서 확인할 항목을 정리했습니다.';
 export const TUYHOA_DECISION_SOURCES = [
   ['국가관광청 Phu Yen 소개', 'https://vietnam.travel/place-to-go/south-central-coast-central-highlands/phu-yen/', '원문과 직접 HTTP 200 확인. 현재 제목은 Phu Yen, 본문은 닥락성의 푸옌 해안으로 설명.'],
   ['닥락성 2025-07-01 통합 발표', 'https://daklak.gov.vn/web/english/-/announcement-of-resolutions-and-decisions-on-the-reorganization-of-administrative-units-in-dak-lak-province-new-', '원문 열람. 개별 숙소 주소를 행정구역별로 변환·인증한 것은 아님.'],
