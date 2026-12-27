@@ -61,6 +61,11 @@ export async function finalizeDestinationDiscovery(root = process.cwd()) {
     if (relative === 'privacy-policy/index.html') { p('#destination-compare-privacy').remove(); p('.ss-page').first().append('<section id="destination-compare-privacy"><h2>여행지 준비 조건 비교의 선택 정보</h2><p>여행지 선택은 브라우저에서 처리하며 자동 저장하거나 별도 비교 API로 보내지 않습니다. 선택한 공개 여행지 식별자는 페이지 주소의 places 항목에 포함되고, 비교 주소 복사·공유·다시 열기 때도 전달될 수 있습니다. 호스팅 접속·성능 분석 기능이 해당 주소를 받을 수 있습니다. 주소에는 이름·예약번호 등 개인정보를 넣지 마세요. 준비표 다운로드는 선택한 공개 자료를 담은 내 기기의 텍스트 파일이며 비교 주소 복사는 사용자 명령으로만 클립보드를 사용합니다. 파일·인쇄본과 주소의 보관·공유는 이용자가 관리합니다.</p></section>'); }
     const prior = p('meta[property="og:updated_time"]').attr('content');
     const modified = Date.parse(prior) > Date.parse(DESTINATION_MODIFIED) ? prior : DESTINATION_MODIFIED;
+    if (relative === 'index.html') {
+      p('#ss-return-example').remove();
+      const anchor = p('#ss-home-packing-promo');
+      if (anchor.length) anchor.before(`<section id="ss-return-example" class="ss-home-band" aria-labelledby="ss-return-title"><div><p class="ss-eyebrow">일정 판단 · 가상 사례</p><h2 id="ss-return-title">숙소가 가까워도 막차를 놓칠 수 있을까요?</h2><p>관람을 17시에 마치고 17시 40분 버스를 타는 일정입니다. 정류장까지 15분, 짐을 찾는 데 10분, 승차 전 여유 10분을 잡으면 남는 시간은 5분입니다.</p></div><div><p><strong>짐을 찾는 데 20분이 걸리면 5분 부족합니다.</strong> 숙소가 정류장과 가까워도 짐을 찾으러 돌아가는 시간이 빠져 있다면 계산이 달라집니다.</p><p>이 경우 관람을 10분 일찍 끝내거나, 짐을 맡기지 않는 동선을 비교합니다. 실제 시간표가 아닌 예시입니다.</p><a href="/tools/destination-compare/">세 여행지의 귀환 동선 비교하기</a></div></section>`);
+    }
     setRegionalReviewDate(p, modified); modifiedByRoute.set(relative === 'index.html' ? '/' : '/' + relative.replace(/index\.html$/, ''), modified);
     await writeFileUtf8(file, serialize(p));
   }
