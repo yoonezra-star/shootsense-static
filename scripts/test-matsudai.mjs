@@ -30,7 +30,8 @@ test('specific suspended works override an evergreen deck-viewing course without
   const body = await bodyText();
   assert.match(body, /2026\/09\/05 갱신/);
   assert.match(body, /테라스에서의 작품 공개를 중단/);
-  assert.match(body, /외부나 식당에서는 조형물 자체를 볼 수/);
+  assert.match(body, /외부나 식당에서 조형물을 볼 수 있다는 설명도 당시 운영자의 안내/);
+  assert.match(body, /편집자가 그 자리에서 시야를 확인한 것은 아니며/);
   assert.match(body, /D184 Reverse City, D001 棚田/);
   assert.match(body, /마을 전체 폐쇄나 조형물 전면 철거로 확대하지도 않습니다/);
   assert.match(body, /운영자에게 재개 답변을 받았다고 주장하지 않습니다/);
