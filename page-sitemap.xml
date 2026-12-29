@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://shootsense.com/</loc>
-  <lastmod>2026-12-16T23:09:46+09:00</lastmod></url>
+  </url>
   <url>
     <loc>https://shootsense.com/about/</loc>
   </url>
@@ -17,13 +17,13 @@
   </url>
   <url>
     <loc>https://shootsense.com/privacy-policy/</loc>
-  <lastmod>2026-12-16T23:09:46+09:00</lastmod></url>
+  </url>
   <url>
     <loc>https://shootsense.com/terms-of-service/</loc>
   </url>
   <url>
     <loc>https://shootsense.com/travel-tips/</loc>
-  <lastmod>2026-11-25T00:20:00+09:00</lastmod></url>
+  </url>
   <url>
     <loc>https://shootsense.com/asia-travel/</loc>
   </url>
@@ -32,8 +32,35 @@
   </url>
   <url>
     <loc>https://shootsense.com/middle-east-travel/</loc>
-  <lastmod>2026-12-14T12:52:00+09:00</lastmod></url>
+  </url>
   <url>
     <loc>https://shootsense.com/southeast-asia-travel/</loc>
   </url>
-<url><loc>https://shootsense.com/tools/stay-compare/</loc><lastmod>2026-11-24T21:50:00+09:00</lastmod></url><url><loc>https://shootsense.com/analysis/tokyo-stay-cost/</loc><lastmod>2026-12-13T22:56:00+09:00</lastmod></url><url><loc>https://shootsense.com/guides/</loc><lastmod>2026-12-16T23:09:46+09:00</lastmod></url><url><loc>https://shootsense.com/tools/departure-check/</loc><lastmod>2026-11-24T14:10:00+09:00</lastmod></url><url><loc>https://shootsense.com/analysis/tokyo-late-checkin/</loc><lastmod>2026-12-13T20:36:00+09:00</lastmod></url><url><loc>https://shootsense.com/analysis/room-extension-or-baggage/</loc><lastmod>2026-12-13T22:56:00+09:00</lastmod></url><url><loc>https://shootsense.com/tools/arrival-check/</loc><lastmod>2026-12-13T20:36:00+09:00</lastmod></url><url><loc>https://shootsense.com/tools/trip-board/</loc><lastmod>2026-11-24T21:50:00+09:00</lastmod></url><url><loc>https://shootsense.com/tools/reservation-deadlines/</loc><lastmod>2026-11-24T10:43:00+09:00</lastmod></url><url><loc>https://shootsense.com/tools/packing-weight/</loc><lastmod>2026-12-16T23:09:46+09:00</lastmod></url><url><loc>https://shootsense.com/tools/destination-compare/</loc><lastmod>2026-12-16T23:09:46+09:00</lastmod></url></urlset>
+  <url>
+    <loc>https://shootsense.com/guides/</loc>
+  </url>
+  <url>
+    <loc>https://shootsense.com/analysis/tokyo-stay-cost/</loc>
+  </url>
+  <url>
+    <loc>https://shootsense.com/analysis/tokyo-late-checkin/</loc>
+  </url>
+  <url>
+    <loc>https://shootsense.com/analysis/room-extension-or-baggage/</loc>
+  </url>
+  <url>
+    <loc>https://shootsense.com/tools/stay-compare/</loc>
+  </url>
+  <url>
+    <loc>https://shootsense.com/tools/departure-check/</loc>
+  </url>
+  <url>
+    <loc>https://shootsense.com/tools/arrival-check/</loc>
+  </url>
+  <url>
+    <loc>https://shootsense.com/tools/trip-board/</loc>
+  </url>
+  <url>
+    <loc>https://shootsense.com/tools/reservation-deadlines/</loc>
+  </url>
+</urlset>

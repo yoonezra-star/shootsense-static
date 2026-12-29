@@ -1,19 +1,12 @@
 {
   "slug": "tokaido-shinkansen-suitcase-seat",
   "title": "도쿄에서 교토까지, 내 캐리어에는 어떤 신칸센 좌석이 필요할까?",
-  "category": "asia-travel",
   "description": "도카이도 신칸센 일반 객차에서 일반 캐리어의 세 변을 더해 160cm 경계를 판단하고, 특대 수하물 공간이 포함된 좌석인지 확인하는 방법입니다.",
   "summary": "도쿄에서 교토로 가는 도카이도 신칸센을 예로 듭니다. 캐리어가 가볍거나 승객이 지정석을 샀다는 사실만으로 큰 짐을 놓을 공간까지 확보된 것은 아닙니다. 일반 캐리어 한 개를 기준으로 치수와 좌석 종류를 차례로 확인하세요.",
+  "category": "asia-travel",
+  "categoryName": "아시아",
+  "image": null,
   "reviewNote": "2026-12-27 JR 도카이 공식 수하물 안내 대조. 특정 열차의 잔여 좌석이나 실제 발권 결과는 확인하지 않았습니다.",
-  "editorialReview": {
-    "status": "approved",
-    "reviewer": "Codex 편집 검토",
-    "reviewedAt": "2026-12-27T23:05:00+09:00",
-    "sources": [
-      "https://global.jr-central.co.jp/en/info/oversized-baggage/"
-    ],
-    "distinctQuestion": "도카이도 신칸센 일반 객차에서 내 캐리어 치수에 따라 어떤 좌석을 예약할까?"
-  },
   "sections": [
     {
       "heading": "캐리어 두 개가 모두 12kg이어도 답은 다릅니다",
@@ -47,5 +40,7 @@
         "운영사가 게시한 일반 짐의 크기 구분과 예약 공간 사용 조건을 검토했습니다. 위 두 캐리어는 계산을 설명하기 위한 예시이며 직접 승차하거나 역무원의 판단을 받은 사례가 아닙니다. 실제 열차 편성·남은 좌석·특수 장비의 개별 반입 가능 여부는 예약 전에 운영사 안내에서 확인하세요."
       ]
     }
-  ]
+  ],
+  "publishedAt": "2026-12-29T06:07:05.635Z",
+  "modifiedAt": "2026-12-29T06:07:05.635Z"
 }
