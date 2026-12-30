@@ -1,14 +1,12 @@
+import { refreshPublishedGuide } from "./lib/refresh-published-guide.mjs";
+import { TOPIC_LABELS, REGION_LABELS } from "./build-guide-hub.mjs";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { CATEGORY_MAP } from "./lib/site-config.mjs";
 import {
   buildPostPage,
-  loadPosts,
   readJson,
   savePostMeta,
-  updateCategoryPage,
-  updateHomePage,
-  updateSitemaps,
   writeFileUtf8
 } from "./lib/static-site-utils.mjs";
 
@@ -29,6 +27,10 @@ if (!category) {
   process.exit(1);
 }
 
+if (!Object.hasOwn(TOPIC_LABELS, raw.directory?.topic) || !Object.hasOwn(REGION_LABELS, raw.directory?.region)) {
+  throw new Error("Queue entry requires directory.topic and directory.region");
+}
+
 const now = new Date().toISOString();
 const post = {
   slug: raw.slug,
@@ -36,6 +38,7 @@ const post = {
   description: raw.description,
   summary: raw.summary,
   category: raw.category,
+  directory: raw.directory,
   categoryName: category.name,
   image: raw.image || null,
   reviewNote: raw.reviewNote || "공식 채널 재확인 권장",
@@ -53,14 +56,7 @@ const postHtml = await buildPostPage(rootDir, post);
 await writeFileUtf8(path.join(rootDir, post.slug, "index.html"), postHtml);
 await savePostMeta(rootDir, post);
 
-const posts = await loadPosts(rootDir);
-await updateHomePage(rootDir, posts);
-
-for (const key of Object.keys(CATEGORY_MAP)) {
-  await updateCategoryPage(rootDir, key, posts);
-}
-
-await updateSitemaps(rootDir, posts);
+await refreshPublishedGuide(rootDir, post);
 
 const donePath = sourcePath.replace(/\.json$/i, ".done.json");
 await fs.rename(sourcePath, donePath);

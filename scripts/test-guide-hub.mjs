@@ -10,9 +10,10 @@ const read = async file => load(await fs.readFile(file, 'utf8'));
 
 test('all indexed posts, three analyses and seven tools appear exactly once and held articles never enter the directory', async () => {
   const entries = await readHubEntries();
-  assert.equal(entries.length, 28);
-  assert.equal(new Set(entries.map(entry => entry.href)).size, 28);
-  assert.equal(entries.filter(entry => entry.kind === '가이드').length, 18);
+  const sitemap = load(await fs.readFile('post-sitemap.xml', 'utf8'), { xml: true });
+  assert.equal(entries.length, sitemap('loc').length + 10);
+  assert.equal(new Set(entries.map(entry => entry.href)).size, entries.length);
+  assert.equal(entries.filter(entry => entry.kind === '가이드').length, sitemap('loc').length);
   assert.equal(entries.filter(entry => entry.kind === '계산 분석').length, 3);
   assert.equal(entries.filter(entry => entry.kind === '일정 도구').length, 2);
   assert.equal(entries.filter(entry => entry.kind === '준비 도구').length, 1);
@@ -59,8 +60,8 @@ test('directory identity, canonical and structured list agree with its actual co
   const list = graph.find(node => node['@type'] === 'ItemList');
   assert.equal(collection.datePublished, HUB_PUBLISHED);
   assert.ok(Date.parse(collection.dateModified) >= Date.parse(EVIDENCE_MODIFIED));
-  assert.equal(list.numberOfItems, 28);
-  assert.deepEqual(list.itemListElement.map(node => node.position), Array.from({ length: 28 }, (_, i) => i + 1));
+  assert.equal(list.numberOfItems, (await readHubEntries()).length);
+  assert.deepEqual(list.itemListElement.map(node => node.position), Array.from({ length: list.numberOfItems }, (_, i) => i + 1));
 });
 
 test('controls retain native labels, status and complete fallback content without a search API', async () => {
@@ -103,6 +104,6 @@ test('directory sitemap entry is unique and no indexed post dates are churned', 
   assert.equal(item.length, 1);
   assert.ok(Date.parse(item.find('lastmod').text()) >= Date.parse(EVIDENCE_MODIFIED));
   const post = load(await fs.readFile('post-sitemap.xml', 'utf8'), { xml: true });
-  assert.equal(post('loc').length, 18);
+  assert.equal(post('loc').length, 19);
   assert.equal(post('lastmod').toArray().filter(node => post(node).text().startsWith('2026-11-23')).length, 0);
 });

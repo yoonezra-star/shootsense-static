@@ -277,6 +277,7 @@ export async function buildPostPage(rootDir, post) {
   setMeta($, 'meta[property="og:type"]', "content", "article");
   setMeta($, 'meta[property="article:section"]', "content", post.categoryName);
   setMeta($, 'meta[property="article:published_time"]', "content", post.publishedAt);
+  setMeta($, 'meta[property="og:updated_time"]', "content", post.modifiedAt);
   setMeta($, 'meta[property="article:modified_time"]', "content", post.modifiedAt);
   setMeta($, 'meta[name="twitter:title"]', "content", post.title);
   setMeta($, 'meta[name="twitter:description"]', "content", post.description);
@@ -610,7 +611,13 @@ export async function updateHomePage(rootDir, posts) {
 }
 
 export async function updateSitemaps(rootDir, posts) {
-  const postSitemapEntries = posts
+  const indexablePosts = [];
+  for (const post of posts) {
+    const directory = post.slug || decodeURI(toUrlPath(post.href || ""));
+    const $ = load(await fs.readFile(path.join(rootDir, directory, "index.html"), "utf8"));
+    if (!/\bnoindex\b/i.test($('meta[name="robots"]').attr("content") || "")) indexablePosts.push(post);
+  }
+  const postSitemapEntries = indexablePosts
     .map(
       (post) => {
         const loc = post.slug ? `${SITE_URL}/${post.slug}/` : `${SITE_URL}/${toUrlPath(post.href || "")}`;

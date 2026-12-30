@@ -45,6 +45,14 @@ const origin = 'https://shootsense.com';
 export async function readHubEntries(root = process.cwd()) {
   const sitemap = load(await fs.readFile(path.join(root, 'post-sitemap.xml'), 'utf8'), { xml: true });
   const indexed = new Set(sitemap('loc').toArray().map(node => decodeURI(new URL(sitemap(node).text()).pathname)));
+  const classified = [...META];
+  for (const route of indexed) {
+    const slug = route.slice(1, -1);
+    if (META.some(([known]) => known === slug)) continue;
+    const { directory } = JSON.parse(await fs.readFile(path.join(root, slug, 'meta.json'), 'utf8'));
+    if (!directory || !Object.hasOwn(TOPIC_LABELS, directory.topic) || !Object.hasOwn(REGION_LABELS, directory.region)) throw new Error('Missing guide classification: ' + slug);
+    classified.push([slug, directory.topic, directory.region, directory.keywords || '']);
+  }
   const definitions = [
     ['tools/destination-compare', 'regional', 'general', '치비타 투이호아 아르타 여행지 비교 숙박 도착 귀환 조건', '지역 도구'],
     ['tools/packing-weight', 'prepare', 'general', '가방 짐 무게 배분 수하물 물품 kg g 한도 계량', '무게 도구'],
@@ -56,7 +64,7 @@ export async function readHubEntries(root = process.cwd()) {
     ['analysis/tokyo-late-checkin', 'stay', 'japan', '나리타 Narita NEX N’EX TYO-NRT 공항 버스 철도 운임 짐 도쿄 Tokyo 자정 늦은 체크인 24시 25시 날짜', '계산 분석'],
     ['analysis/room-extension-or-baggage', 'stay', 'japan', '도쿄 Tokyo 객실 연장 짐 보관 체크아웃 비용', '계산 분석'],
     ['analysis/tokyo-stay-cost', 'stay', 'japan', '도쿄 東京 Tokyo 숙박세 2박 가격 역전 분석', '계산 분석'],
-    ...META.map(item => [...item, '가이드'])
+    ...classified.map(item => [...item, '가이드'])
   ];
   const entries = [];
   for (const [slug, topic, region, keywords, kind] of definitions) {
@@ -65,11 +73,11 @@ export async function readHubEntries(root = process.cwd()) {
     if (/noindex/.test($('meta[name="robots"]').attr('content') || '')) throw new Error(`Held page must not enter directory: ${slug}`);
     entries.push({ href: `/${slug}/`, title: $('h1').first().text(), summary: $('.ss-post-summary p').first().text() || $('meta[name="description"]').attr('content'), topic, region, keywords, kind, type: kind.endsWith('도구') ? 'tools' : kind === '계산 분석' ? 'analysis' : 'guides' });
   }
-  if (META.length !== indexed.size) throw new Error('Classify every indexed guide before publishing the directory');
+  if (classified.length !== indexed.size) throw new Error('Classify every indexed guide before publishing the directory');
   return entries;
 }
 
-function hubContent(entries) {
+export function hubContent(entries) {
   const options = labels => `<option value="all">전체</option>${Object.entries(labels).map(([key, label]) => `<option value="${key}">${label}</option>`).join('')}`;
   return `<div class="ss-guide-hub"><header><p class="ss-eyebrow">여행정보엑스퍼트 자료실</p><h1>혼자 여행 가이드</h1><p>숙소 예약, 출발 준비, 현지 이동과 일정 변경에 필요한 자료를 모았습니다. 지역 글은 직접 방문 후기가 아닌 공개 자료 기반 안내입니다.</p></header><form id="guide-filter-form" class="ss-guide-filter" action="/guides/" method="get" role="search"><label for="guide-query">키워드<input id="guide-query" type="search" name="q" maxlength="80" placeholder="예: 도쿄, 취소, 짐 보관" autocomplete="off"></label><label for="guide-topic">주제<select id="guide-topic" name="topic">${options(TOPIC_LABELS)}</select></label><label for="guide-region">지역<select id="guide-region" name="region">${options(REGION_LABELS)}</select></label><button type="reset">초기화</button></form><p id="guide-result-count" class="ss-guide-status" role="status" aria-live="polite" aria-atomic="true">${entries.length}개 자료</p><div id="guide-empty" class="ss-directory-empty" hidden><p>조건에 맞는 가이드가 없습니다.</p></div><ul class="ss-directory-list">${entries.map(entry => `<li class="ss-directory-row" data-guide-row data-topic="${entry.topic}" data-region="${entry.region}" data-keywords="${escapeHtml(entry.keywords)}"><div class="ss-directory-label"><strong>${entry.kind}</strong><span>${REGION_LABELS[entry.region]} · ${TOPIC_LABELS[entry.topic]}</span></div><div><h2><a href="${escapeHtml(entry.href)}">${escapeHtml(entry.title)}</a></h2><p>${escapeHtml(entry.summary)}</p></div></li>`).join('')}</ul><section class="ss-directory-footnote"><h2>자료의 확인 범위</h2><p>원문마다 자료 확인일과 적용 조건을 구분합니다. 이 목록의 추가일이 모든 글의 요금·운행을 새로 검증한 날짜는 아닙니다. <a href="/editorial-policy/">편집 원칙</a> · <a href="/contact/">오류 제보</a></p></section></div>`;
 }

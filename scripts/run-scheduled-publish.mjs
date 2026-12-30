@@ -44,6 +44,7 @@ try {
     cwd: rootDir
   });
   const result = publish.stdout.trim();
+  await execFileAsync("node", ["scripts/validate-static-site.mjs"], { cwd: rootDir });
 
   await fs.writeFile(
     logPath,

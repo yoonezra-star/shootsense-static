@@ -19,3 +19,4 @@
 - `europe-travel`
 - `middle-east-travel`
 - `southeast-asia-travel`
+새 글에는 가이드 검색 분류 directory를 포함합니다. 예: {"topic":"prepare","region":"japan","keywords":"철도 수하물"}. 허용 키는 scripts/build-guide-hub.mjs의 TOPIC_LABELS와 REGION_LABELS를 따릅니다.
