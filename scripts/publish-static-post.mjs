@@ -22,13 +22,24 @@ const sourcePath = path.resolve(rootDir, sourceArg);
 const raw = await readJson(sourcePath);
 const category = CATEGORY_MAP[raw.category];
 
-if (!category) {
+if (!Object.hasOwn(CATEGORY_MAP, raw.category)) {
   console.error(`Unknown category: ${raw.category}`);
   process.exit(1);
 }
 
 if (!Object.hasOwn(TOPIC_LABELS, raw.directory?.topic) || !Object.hasOwn(REGION_LABELS, raw.directory?.region)) {
   throw new Error("Queue entry requires directory.topic and directory.region");
+}
+
+if (typeof raw.slug !== "string" || !/^[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)*$/u.test(raw.slug)) {
+  throw new Error("Expected a single article slug");
+}
+const target = path.join(rootDir, raw.slug);
+try {
+  await fs.lstat(target);
+  throw new Error("Article path already exists: " + raw.slug);
+} catch (error) {
+  if (error.code !== "ENOENT") throw error;
 }
 
 const now = new Date().toISOString();
@@ -39,6 +50,7 @@ const post = {
   summary: raw.summary,
   category: raw.category,
   directory: raw.directory,
+  editorialReview: raw.editorialReview,
   categoryName: category.name,
   image: raw.image || null,
   reviewNote: raw.reviewNote || "공식 채널 재확인 권장",

@@ -30,11 +30,8 @@ export async function readHtml(filePath) {
 }
 
 export function formatDate(input) {
-  const date = new Date(input);
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
+  if (typeof input === "string" && /^\d{4}-\d{2}-\d{2}(?:T|$)/.test(input)) return input.slice(0, 10);
+  return new Date(input).toISOString().slice(0, 10);
 }
 
 export function ensureArray(value) {
@@ -131,6 +128,7 @@ export function buildPostBodyHtml(post) {
         <h1>${escapeHtml(post.title)}</h1>
         <div class="ss-post-meta">
           <span>발행일 ${escapeHtml(formatDate(post.publishedAt))}</span>
+          <span>최종 수정 ${escapeHtml(reviewedAt)}</span>
           <span>작성자 ${escapeHtml(AUTHOR_NAME)}</span>
           <span>검토 기준 ${escapeHtml(post.reviewNote || "공식 채널 재확인 권장")}</span>
         </div>

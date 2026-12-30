@@ -32,7 +32,7 @@ for (const name of entries.sort()) {
   const review = post.editorialReview;
   if (review?.status === 'approved' && review.reviewer?.trim() &&
       Number.isFinite(Date.parse(review.reviewedAt)) && Date.parse(review.reviewedAt) <= Date.now() &&
-      Array.isArray(review.sources) && review.sources.some(url => /^https:\/\//.test(url)) &&
+      Array.isArray(review.sources) && review.sources.length > 0 && review.sources.every(isHttpsSource) &&
       review.distinctQuestion?.trim()) approved.push(name);
 }
 if (!approved.length) { console.log('No reviewed posts ready.'); process.exit(0); }
@@ -71,6 +71,12 @@ try {
     console.error(error.stderr);
   }
   process.exit(1);
+}
+
+function isHttpsSource(value) {
+  if (typeof value !== "string" || !URL.canParse(value)) return false;
+  const url = new URL(value);
+  return url.protocol === "https:" && Boolean(url.hostname);
 }
 
 async function readPublishLog(filePath) {
