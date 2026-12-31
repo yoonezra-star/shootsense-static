@@ -1,7 +1,7 @@
 export const SOURCE_FOLLOWUP_MODIFIED = '2026-12-14T18:12:00+09:00';
 export const ACCESS_FOLLOWUP_MODIFIED = '2026-12-14T19:15:59+09:00';
 export const CIVITA_FOLLOWUP_MODIFIED = '2026-12-14T20:53:18+09:00';
-export const TUYHOA_FOLLOWUP_MODIFIED = '2026-12-14T21:16:11+09:00';
+export const TUYHOA_FOLLOWUP_MODIFIED = '2026-12-31T22:01:00+09:00';
 export const BANPONG_FOLLOWUP_MODIFIED = '2026-12-14T22:39:34+09:00';
 export const SRT_RETURN_STATION_NAMES_URL = 'https://ttsview.railway.co.th/SRT_Schedule2022.php?line=4&ln=en&trip=2';
 export const MAEKLONG_TAT_URL = 'https://www.tourismthailand.org/Attraction/mae-klong-railway-market-hoop-rom-market';
