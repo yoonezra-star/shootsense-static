@@ -1,6 +1,7 @@
 export const BUSAN_SLUG = 'honja-busan-yeohaeng-course';
-export const BUSAN_MODIFIED = '2026-10-20T09:10:00+09:00';
+export const BUSAN_MODIFIED = '2026-12-31T21:31:00+09:00';
 export const BUSAN_SOURCES = {
+  holiday: 'https://data.humetro.busan.kr/homepage/default/board/view.do?board_no=2612IPYFOX&conf_no=80&menu_no=10010401',
   map: 'https://work.humetro.busan.kr/homepage/cyberstation/mapeng.do',
   fare: 'https://data.humetro.busan.kr/homepage/default/page/subLocation.do?menu_no=1001010501',
   tickets: 'https://www2.humetro.busan.kr/homepage/chs/page/subLocation.do?menu_no=100101060101',
@@ -16,6 +17,7 @@ export const BUSAN_GUIDES = [{
   previousTitle: '혼자 부산 여행: 부산역·남포동·해운대를 하루 권역으로 나누는 기준',
   summary: '철도 부산역 도착을 기준으로 남포 직행과 서면 경유 해운대 이동을 비교합니다. 성인 도시철도 운임·1일권 계산, 공식 안내의 유효일 표현 차이, 1·2호선 보관함 기본요금을 개인용 이동표로 정리했습니다.',
   body: `
+<p><strong>부산 연말연시 특별 운행 · 2026년 12월 31일 확인</strong> · <a href="https://data.humetro.busan.kr/homepage/default/board/view.do?board_no=2612IPYFOX&conf_no=80&menu_no=10010401">부산교통공사 12월 28일 공지</a>는 12월 31일 타종 행사와 1월 1일 해맞이에 맞춰 1~4호선 증편과 영업 연장을 안내합니다. 31일 밤 막차 연장은 최대 104분입니다. 서면에서 갈아타는 경우 첫 열차의 연장 시간만큼 다음 열차도 늦어지는 것으로 계산하지 말고 두 방향의 역별 출발 시각을 확인하세요. 실제 환승 성공과 보관함 이용 가능 시간은 미확인입니다.</p>
 <p>부산역에 도착한 뒤 남포와 해운대를 모두 넣을 수 있는지는 장소 수만으로 정할 수 없습니다. 같은 1호선에 있는 남포와, 서면에서 2호선으로 갈아타는 해운대는 이동 구조가 다릅니다. 이 글은 <strong>철도로 부산역에 도착해 도시철도 1·2호선을 이용하는 성인 1명</strong>의 선택에 범위를 좁힙니다. 버스로 부산에 들어오는 경우의 터미널이나 김해공항 출발 경로를 부산역 도착과 같게 취급하지 않습니다.</p>
 <p><strong>자료 확인일: 2026-10-20.</strong> 부산교통공사의 노선·운임·승차권·환승·보관함 안내를 대조했습니다. 직접 방문·승차·보관함 사용 후기가 아니며 실제 소요시간·막차·당일 빈자리·현재 시설 가동 여부는 확인하지 않았습니다. 이 원고는 개편 후에도 색인·광고 제외 상태로 유지합니다.</p>
 <h2 id="busan-arrival">1. 철도 부산역 도착과 도시철도 승차를 다른 단계로 적기</h2>

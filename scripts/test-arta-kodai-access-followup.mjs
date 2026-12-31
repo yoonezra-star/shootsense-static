@@ -51,8 +51,8 @@ test('Kodai gazette rates remain vehicle tolls with bounded scope, not e-pass pr
 test('the newer evidence date is restricted to Arta and Kodai, not Safi or unrelated pages', async () => {
   for (const id of ['arta', 'kodai']) {
     const { article, p } = await get(id);
-    assert.equal(sourceFollowupReviewDate(article.slug, 'old'), ACCESS_FOLLOWUP_MODIFIED);
-    assert.equal(p('meta[property="article:modified_time"]').attr('content'), ACCESS_FOLLOWUP_MODIFIED);
+    assert.equal(sourceFollowupReviewDate(article.slug, 'old'), id === 'arta' ? '2026-12-31T21:31:00+09:00' : ACCESS_FOLLOWUP_MODIFIED);
+    assert.equal(p('meta[property="article:modified_time"]').attr('content'), id === 'arta' ? '2026-12-31T21:31:00+09:00' : ACCESS_FOLLOWUP_MODIFIED);
   }
   assert.equal(sourceFollowupReviewDate((await get('safi')).article.slug, 'old'), SOURCE_FOLLOWUP_MODIFIED);
   assert.equal(sourceFollowupReviewDate('unrelated', 'old'), 'old');
