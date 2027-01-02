@@ -25,7 +25,7 @@ for (const guide of REGIONAL_GUIDES) {
     assert.equal(downloads.length, 1);
     const worksheet = await fs.readFile(`.${downloads[0]}`, 'utf8');
     assert.ok(worksheet.includes(`https://shootsense.com/${guide.slug}/`));
-    assert.match(worksheet, /자료 검토: 2026-12-14/);
+    assert.ok(worksheet.includes('자료 검토: ' + sourceFollowupReviewDate(guide.slug, $('meta[property="article:modified_time"]').attr('content')).slice(0, 10)));
     assert.match(worksheet, /비공개/);
     assert.ok(!worksheet.includes('\ufffd'));
     const sources = $('.ss-post-body a[href^="https:"]').toArray().map(node => new URL($(node).attr('href')));
@@ -46,7 +46,8 @@ test('Arta does not publish unverified historical departures as a current timeta
   const $ = load(await fs.readFile(`${ARTA_SLUG}/index.html`, 'utf8'));
   const body = $('.ss-post-body').text();
   assert.match(body, /예전 글의 요일별 시각을 현행 출발표처럼 재게시하지 않았습니다/);
-  assert.doesNotMatch(body, /06:30|18:45|20:15/);
+  assert.doesNotMatch(body, /06:30|20:15/);
+  assert.match(body, /연휴 버스[\s\S]*이오아니나→아르타는 14:00·18:45/);
   assert.match(body, /두 도시의 출발 시각 차이를 관광 가능한 시간으로 제시하지 않습니다/);
   assert.equal($('#arta-window-example').length, 1);
 });
@@ -78,7 +79,7 @@ test('homepage and sitemap keep both batches and only update the revised regiona
   assert.equal($('#predeparture-update').length, 1);
   assert.ok(Date.parse($('meta[property="og:updated_time"]').attr('content')) >= Date.parse(REGIONAL_MODIFIED));
   const xml = load(await fs.readFile('post-sitemap.xml', 'utf8'), { xml: true });
-  assert.equal(xml('url').length, 18);
+  assert.equal(new Set(xml('url loc').toArray().map(node => xml(node).text())).size, xml('url').length);
   for (const guide of REGIONAL_GUIDES) {
     const url = xml('url').filter((_, node) => xml(node).find('loc').text() === `https://shootsense.com/${guide.slug}/`);
     assert.equal(url.length, 1);

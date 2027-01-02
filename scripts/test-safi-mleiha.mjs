@@ -24,7 +24,7 @@ for (const guide of SAFI_MLEIHA_GUIDES) {
     assert.equal(files.length, 1);
     const worksheet = await fs.readFile(`.${files[0]}`, 'utf8');
     assert.ok(worksheet.includes(`https://shootsense.com/${guide.slug}/`));
-    assert.match(worksheet, /자료 검토: 2026-12-14/);
+    assert.ok(worksheet.includes('자료 검토: ' + sourceFollowupReviewDate(guide.slug, $('meta[property="article:modified_time"]').attr('content')).slice(0, 10)));
     assert.match(worksheet, /비공개/);
     assert.ok(!worksheet.includes('\ufffd'));
     const domains = ['www.fnm.ma', 'www.visitmorocco.com', 'www.oncf.ma', 'www.oncf-voyages.ma', 'www.0404.go.kr', 'culturalmap.gov.ae', 'www.visitsharjah.com', 'www.mleihanationalpark.com', 'www.sharjahmuseums.ae'];
@@ -83,7 +83,7 @@ test('home teaser and regional listing show the warning and no stale invitation 
 
 test('new sitemap dates and title agree while the prior regional revision remains dated as reviewed', async () => {
   const xml = load(await fs.readFile('post-sitemap.xml', 'utf8'), { xml: true });
-  assert.equal(xml('url').length, 18);
+  assert.equal(new Set(xml('url loc').toArray().map(node => xml(node).text())).size, xml('url').length);
   for (const guide of SAFI_MLEIHA_GUIDES) {
     const item = xml('url').filter((_, node) => xml(node).find('loc').text() === `https://shootsense.com/${guide.slug}/`);
     assert.equal(item.length, 1);

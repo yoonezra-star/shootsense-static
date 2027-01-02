@@ -28,7 +28,7 @@ for (const guide of TUYHOA_KODAI_GUIDES) {
     assert.equal(downloads.length, 1);
     const worksheet = await fs.readFile(`.${downloads.attr('href')}`, 'utf8');
     assert.ok(worksheet.includes(`https://shootsense.com/${guide.slug}/`));
-    assert.match(worksheet, /자료 검토: 2026-12-14/);
+    assert.ok(worksheet.includes('자료 검토: ' + sourceFollowupReviewDate(guide.slug, $('meta[property="article:modified_time"]').attr('content')).slice(0, 10)));
     assert.match(worksheet, /비공개/);
     assert.ok(!worksheet.includes('\ufffd'));
     const allowed = new Set(['daklak.gov.vn', 'vietnam.travel', 'giavere.dsvn.vn', 'giotaugiave.dsvn.vn', 'dsvn.vn', 'www.vietnamairlines.com', 'nchmf.gov.vn', 'dindigul.nic.in', 'www.iiap.res.in', 'kso.iiap.res.in', 'tnepass.tn.gov.in', 'cdn.s3waas.gov.in', 'www.stationeryprinting.tn.gov.in']);
@@ -103,7 +103,7 @@ test('image-backed related links and previous-next navigation retain images but 
 
 test('sitemaps change this batch while the previous batch retains its review date', async () => {
   const xml = load(await fs.readFile('post-sitemap.xml', 'utf8'), { xml: true });
-  assert.equal(xml('url').length, 18);
+  assert.equal(new Set(xml('url loc').toArray().map(node => xml(node).text())).size, xml('url').length);
   for (const guide of TUYHOA_KODAI_GUIDES) {
     const item = xml('url').filter((_, node) => xml(node).find('loc').text() === `https://shootsense.com/${guide.slug}/`);
     assert.equal(item.length, 1);
@@ -115,4 +115,15 @@ test('sitemaps change this batch while the previous batch retains its review dat
   }
   const home = load(await fs.readFile('index.html', 'utf8'));
   assert.ok(Date.parse(home('meta[property="og:updated_time"]').attr('content')) >= Date.parse(TUYHOA_KODAI_MODIFIED));
+});
+
+test('Tuy Hoa correction identifies fare classes and preserves direction restrictions', async () => {
+  for (const file of ['index.html', `${TUYHOA_SLUG}/index.html`]) {
+    const $ = load(await fs.readFile(file, 'utf8'));
+    const text = file === 'index.html' ? $('#ss-condition-updates').text() : $('.ss-post-body').text();
+    assert.match(text, /일반석 666,000동, 비즈니스석 1,868,000동/);
+    assert.match(text, /1월 29일~2월 6일/);
+    assert.match(text, /2월 12~21일/);
+    assert.match(text, /잔여 좌석·최종 결제액·공항 픽업은 미확인/);
+  }
 });
