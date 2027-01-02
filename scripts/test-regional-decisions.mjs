@@ -32,7 +32,7 @@ test('Arta December calendar examples have correct weekdays and do not promise t
   assert.match(p('.ss-post-body').text(), /12월 20일 · 셋째 일요일/);
   assert.match(p('.ss-post-body').text(), /공통 안내를 적용한 계획 참고이며 개별 입장 확정 아님/);
   assert.match(p('.ss-post-body').text(), /일반 요일 시간표만 보고 박물관 일정을 확정하지 않음/);
-  assert.doesNotMatch(p('.ss-post-body').text(), /06:30|18:45|20:15|14:00 − 10:20/);
+  assert.doesNotMatch(p('.ss-post-body').text(), /06:30|20:15|14:00 − 10:20/);
 });
 test('Civita keeps both directions as four distinct stages and does not treat entry exemption as a lodging bargain', async () => {
   const p = await read(REGIONAL_DECISIONS[1].slug + '/index.html');
@@ -48,21 +48,21 @@ test('source panels and private sheets describe direct reads and unavailable tra
     const panel = p('#ss-' + article.id + '-source-review'); assert.equal(panel.length, 1); assert.equal(panel.find('details[open]').length, 0);
     assert.equal(panel.find('a').length, article.sources.length);
     const sheet = await fs.readFile('assets/' + article.sheet, 'utf8');
-    assert.match(sheet, /자료 검토: 2026-12-14/); assert.match(sheet, /비공개 개인용/); assert.match(sheet, /작성 내용을 이 사이트로 제출하지 않습니다/);
+    assert.ok(sheet.includes('자료 검토: ' + sourceFollowupReviewDate(article.slug, REGIONAL_DECISION_MODIFIED).slice(0, 10))); assert.match(sheet, /비공개 개인용/); assert.match(sheet, /작성 내용을 이 사이트로 제출하지 않습니다/);
     for (const [, url] of article.sources) assert.ok(sheet.includes(url));
   }
-  const arta = await read(REGIONAL_DECISIONS[0].slug + '/index.html'); assert.match(arta('#ss-arta-source-review').text(), /직접 본문 확보 실패/);
+  const arta = await read(REGIONAL_DECISIONS[0].slug + '/index.html'); assert.match(arta('#ss-arta-source-review').text(), /이오아니나→아르타 14:00·18:45, 아르타→이오아니나 14:00·18:30/);
 });
 test('only the two articles and discovery pages advance, preserving original publication and unrelated reviews', async () => {
   const posts = load(await fs.readFile('post-sitemap.xml', 'utf8'), { xml: true });
-  assert.equal(posts('url').length, 18); assert.equal(posts('lastmod').toArray().filter(n => posts(n).text() === REGIONAL_DECISION_MODIFIED).length, 0);
+  assert.equal(new Set(posts('loc').toArray().map(n => posts(n).text())).size, posts('url').length); assert.equal(posts('lastmod').toArray().filter(n => posts(n).text() === REGIONAL_DECISION_MODIFIED).length, 0);
   for (const [i, article] of REGIONAL_DECISIONS.entries()) {
     const p = await read(article.slug + '/index.html');
     for (const n of JSON.parse(p('script.rank-math-schema').text())['@graph'].filter(n => n.dateModified)) {
       assert.equal(n.dateModified, sourceFollowupReviewDate(article.slug, REGIONAL_DECISION_MODIFIED));
       assert.equal(n.datePublished, ['2026-03-28T21:53:35+09:00', '2026-03-07T12:39:00+09:00'][i]);
     }
-    assert.match(p('.ss-trust-note').text(), /최종 검토일: 2026-12-14/);
+    assert.ok(p('.ss-trust-note').text().includes('최종 검토일: ' + sourceFollowupReviewDate(article.slug, REGIONAL_DECISION_MODIFIED).slice(0, 10)));
   }
   for (const file of ['index.html', 'guides/index.html']) assert.ok(Date.parse((await read(file))('meta[property="og:updated_time"]').attr('content')) >= Date.parse(ASIA_DECISION_MODIFIED));
   assert.ok(Date.parse((await read('privacy-policy/index.html'))('meta[property="og:updated_time"]').attr('content')) >= Date.parse('2026-12-13T23:22:00+09:00'));

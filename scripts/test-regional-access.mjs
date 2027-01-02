@@ -45,7 +45,7 @@ for (const guide of REGIONAL_GUIDES) {
 test('Arta does not publish unverified historical departures as a current timetable', async () => {
   const $ = load(await fs.readFile(`${ARTA_SLUG}/index.html`, 'utf8'));
   const body = $('.ss-post-body').text();
-  assert.match(body, /예전 글의 요일별 시각을 현행 출발표처럼 재게시하지 않았습니다/);
+  assert.match(body, /연휴 공지와 양방향 일요일 출발표를 확인했습니다/);
   assert.doesNotMatch(body, /06:30|20:15/);
   assert.match(body, /연휴 버스[\s\S]*이오아니나→아르타는 14:00·18:45/);
   assert.match(body, /두 도시의 출발 시각 차이를 관광 가능한 시간으로 제시하지 않습니다/);

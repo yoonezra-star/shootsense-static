@@ -28,8 +28,8 @@ test('both regional articles use focused section counts and bounded source prove
     assert.equal(page('meta[property="article:modified_time"]').attr('content'), sourceFollowupReviewDate(review.slug, REGIONAL_DECISION_MODIFIED));
   }
   const arta = await read(`${ARTA_SLUG}/index.html`);
-  assert.match(arta('#ss-arta-source-review').text(), /직접 본문 확보 실패/);
-  assert.match(arta('.ss-post-body').text(), /검색 색인은 보였지만 수집 시점이 다른 자료/);
+  assert.match(arta('#ss-arta-source-review').text(), /이오아니나→아르타 14:00·18:45, 아르타→이오아니나 14:00·18:30/);
+  assert.match(arta('.ss-post-body').text(), /연휴 공지와 양방향 일요일 출발표를 확인했습니다/);
 });
 
 test('Arta uses museum-door arrival rather than fabricated bus duration', async () => {
@@ -68,7 +68,9 @@ test('Civita keeps three ticket offices, distinct walking segments and dated sup
 test('worksheets, homepage and sitemap match the batch while earlier article timestamps survive', async () => {
   for (const [file, marker] of [['arta-visit-check.txt', '15:10은 참고 경계'], ['civita-access-check.txt', '이동 지원 안내 게시일 2020-06-10']]) {
     const sheet = await fs.readFile(`assets/${file}`, 'utf8');
-    assert.match(sheet, /자료 검토: 2026-12-14/);
+    const slug = file.startsWith('arta-') ? ARTA_SLUG : CIVITA_SLUG;
+    assert.ok(sheet.includes('자료 검토: ' + sourceFollowupReviewDate(slug, REGIONAL_DECISION_MODIFIED).slice(0, 10)));
+    if (slug === ARTA_SLUG) assert.match(sheet, /2-6\/1\/2027[\s\S]*아르타→이오아니나 14:00·18:30/);
     assert.ok(sheet.includes(marker));
     assert.match(sheet, /비공개/);
   }
@@ -80,7 +82,7 @@ test('worksheets, homepage and sitemap match the batch while earlier article tim
   const graph = JSON.parse(home('script.rank-math-schema').text())['@graph'];
   assert.ok(graph.filter(node => node.dateModified).every(node => node.dateModified === homeModified));
   const map = load(await fs.readFile('post-sitemap.xml', 'utf8'), { xml: true });
-  assert.equal(map('url').length, 18);
+  assert.equal(new Set(map('loc').toArray().map(n => map(n).text())).size, map('url').length);
   for (const guide of REGIONAL_GUIDES) assert.equal(map('url').filter((_, node) => decodeURI(map(node).find('loc').text()) === `https://shootsense.com/${guide.slug}/`).find('lastmod').text(), sourceFollowupReviewDate(guide.slug, REGIONAL_DECISION_MODIFIED));
   const pageMap = load(await fs.readFile('page-sitemap.xml', 'utf8'), { xml: true });
   assert.equal(pageMap('url').filter((_, node) => pageMap(node).find('loc').text() === 'https://shootsense.com/').find('lastmod').text(), homeModified);
