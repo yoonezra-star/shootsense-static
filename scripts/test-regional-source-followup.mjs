@@ -27,7 +27,7 @@ test('Kodai road notice retains issue and effective dates, exact length conditio
   assert.match(t, /12m 초과이지 좌석 수·무게가 아닙니다/);
   assert.match(t, /모든 차량·모든 도로의 일괄 금지로 옮기지 않습니다/);
   assert.match(t, /12m 이하라는 정보만으로 다른 도로 조건까지 충족했다고 판단하지 않습니다/);
-  assert.match(t, /e-pass 포털은 이번 조회에서 본문을 확보하지 못했습니다/);
+  assert.match(t, /이륜차도 e-pass 신청 대상/);
 });
 test('followup documents preserve publication, one TOC, static evidence and private records', async () => {
   for (const [i, a] of SOURCE_FOLLOWUP_ARTICLES.entries()) {

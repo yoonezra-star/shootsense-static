@@ -44,12 +44,12 @@ test('rail payment and old policy periods do not masquerade as issued tickets or
   assert.match(body, /여권번호·예약코드·결제 인증번호는 이 사이트나 공개 결정표에 보내지 않습니다/);
 });
 
-test('IIA primary text, failed form and e-pass access, lead time and Sunday window stay distinct', async () => {
+test('IIA primary text, unverified form and published e-pass eligibility, lead time and Sunday window stay distinct', async () => {
   const page = await read(`${KODAI_SLUG}/index.html`);
   const body = page('.ss-post-body').text();
   assert.match(body, /안내 원문과 신청 링크를 읽었지만/);
   assert.match(body, /연결 Google 양식의 본문을 열지 못했습니다/);
-  assert.match(body, /현재 쿼터·면제·요금·발급을 제시하지 않으며/);
+  assert.match(body, /현지 등록 차량은 지구에서 별도 허가/);
   assert.equal((Date.UTC(2027, 0, 10) - Date.UTC(2026, 11, 26)) / 86400000, 15);
   assert.equal(new Date('2027-01-10T12:00:00Z').getUTCDay(), 0);
   assert.match(body, /2027년 1월 10일 일요일.*2026년 12월 26일/);
@@ -57,7 +57,7 @@ test('IIA primary text, failed form and e-pass access, lead time and Sunday wind
   assert.match(body, /13:00까지는 40분/);
   assert.match(body, /13:50까지 머문다고 해석할 수 없습니다/);
   assert.match(body, /신청 준비의 참고 계산/);
-  assert.match(body, /조회 실패가 의무 폐지나 진입 허가를 뜻하지도 않습니다/);
+  assert.match(body, /공개 안내에서 e-pass 발급비는 확인되지 않았습니다/);
 });
 
 test('updated worksheets and sitemaps agree while earlier regional revisions remain independent', async () => {

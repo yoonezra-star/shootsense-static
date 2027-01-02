@@ -43,7 +43,7 @@ test('Kodai gazette rates remain vehicle tolls with bounded scope, not e-pass pr
   assert.match(body, /시 지역 주민 소유의 비상업용 차량/);
   assert.match(body, /현지 번호판 전체나 관광 택시의 면제로 넓히지 않습니다/);
   assert.match(body, /편도 요금을 두 배 하거나 총여행비에 확정 반영하지 않습니다/);
-  assert.match(body, /포털은 이번 조회에서 본문을 확보하지 못했습니다/);
+  assert.match(body, /이륜차도 e-pass 신청 대상/);
   const sheet = await fs.readFile('assets/' + article.sheet, 'utf8');
   assert.ok(sheet.includes(KODAI_TOLL_GAZETTE_URL)); assert.match(sheet, /통행료이며 e-pass 발급비가 아닙니다/);
 });

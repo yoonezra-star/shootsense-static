@@ -31,7 +31,7 @@ for (const guide of TUYHOA_KODAI_GUIDES) {
     assert.ok(worksheet.includes('자료 검토: ' + sourceFollowupReviewDate(guide.slug, $('meta[property="article:modified_time"]').attr('content')).slice(0, 10)));
     assert.match(worksheet, /비공개/);
     assert.ok(!worksheet.includes('\ufffd'));
-    const allowed = new Set(['daklak.gov.vn', 'vietnam.travel', 'giavere.dsvn.vn', 'giotaugiave.dsvn.vn', 'dsvn.vn', 'www.vietnamairlines.com', 'nchmf.gov.vn', 'dindigul.nic.in', 'www.iiap.res.in', 'kso.iiap.res.in', 'tnepass.tn.gov.in', 'cdn.s3waas.gov.in', 'www.stationeryprinting.tn.gov.in']);
+    const allowed = new Set(['daklak.gov.vn', 'vietnam.travel', 'giavere.dsvn.vn', 'giotaugiave.dsvn.vn', 'dsvn.vn', 'www.vietnamairlines.com', 'nchmf.gov.vn', 'dindigul.nic.in', 'www.iiap.res.in', 'kso.iiap.res.in', 'epass.tnega.org', 'cdn.s3waas.gov.in', 'www.stationeryprinting.tn.gov.in']);
     const external = $('.ss-post-body a[href^="https:"]').toArray().map(node => new URL($(node).attr('href')));
     assert.ok(external.length >= 4);
     assert.ok(external.every(url => allowed.has(url.hostname)));
@@ -65,11 +65,11 @@ test('Kodaikanal exposes old-source conflict and does not equate application wit
   assert.match(text, /2018-07-03/);
   assert.match(text, /갱신 표시는 2024-11-20/);
   assert.match(text, /연결 Google 양식의 본문을 열지 못했습니다/);
-  assert.match(text, /e-pass 포털은 이번 조회에서 본문을 확보하지 못했습니다/);
+  assert.match(text, /이륜차도 e-pass 신청 대상/);
   assert.match(text, /적어도 15일 전/);
   assert.match(text, /Rs. 50/);
   assert.match(text, /최대 90분/);
-  assert.match(text, /현재 쿼터·면제·요금·발급을 제시하지 않으며/);
+  assert.match(text, /공개 안내에서 e-pass 발급비는 확인되지 않았습니다/);
   assert.equal($('.ss-place-route>li').length, 4);
   assert.match($('#kodai-late-arrival-case').text(), /비공개 보관용/);
   assert.ok(!text.includes('입장 보장'));
