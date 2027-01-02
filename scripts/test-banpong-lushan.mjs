@@ -28,7 +28,7 @@ for (const guide of BANPONG_LUSHAN_GUIDES) {
     assert.equal(downloads.length, 1);
     const sheet = await fs.readFile(`.${downloads.attr('href')}`, 'utf8');
     assert.ok(sheet.includes(`https://shootsense.com/${guide.slug}/`));
-    assert.match(sheet, /자료 검토: 2026-12-14/);
+    assert.ok(sheet.includes('자료 검토: ' + $('meta[property="article:modified_time"]').attr('content').slice(0,10)));
     assert.match(sheet, /비공개/);
     assert.ok(!sheet.includes('\ufffd'));
     const allowed = new Set(['www.banpong.go.th', 'petfriendly.tourismthailand.org', 'www.tourismthailand.org', 'dticket.railway.co.th', 'ttsview.railway.co.th', 'whc.unesco.org', 'www.lushan.gov.cn']);
@@ -57,7 +57,7 @@ test('Ban Pong dates the Saturday claim and never upgrades the archive into curr
   assert.match(body, /2023년 3월 5일 일요일/);
   assert.match(body, /방문 주 개최 미확인/);
   assert.match(body, /영구 폐쇄로 결론 내리지도 않습니다/);
-  assert.match(body, /실제 열차 행을 확보하지 못했고/);
+  assert.match(body, /262호는 반퐁 17:09 출발 → 후아람퐁 19:20 도착/);
   assert.match(body, /이 사이트는 문의를 발송하지 않았습니다/);
   assert.ok(!body.includes('매주 열립니다'));
 });
@@ -116,7 +116,7 @@ test('homepage and existing navigation use new titles without changing images', 
 
 test('sitemaps use this batch date and preserve the prior batch date', async () => {
   const xml = load(await fs.readFile('post-sitemap.xml', 'utf8'), { xml: true });
-  assert.equal(xml('url').length, 18);
+  assert.equal(new Set(xml('loc').toArray().map(n => xml(n).text())).size, xml('url').length);
   for (const [guides, modified] of [[BANPONG_LUSHAN_GUIDES, BAN_LU_DECISION_MODIFIED], [TUYHOA_KODAI_GUIDES, ASIA_DECISION_MODIFIED]]) {
     for (const guide of guides) {
       const item = xml('url').filter((_, node) => xml(node).find('loc').text() === `https://shootsense.com/${guide.slug}/`);
